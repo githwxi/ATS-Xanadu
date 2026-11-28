@@ -286,8 +286,7 @@ envxcc0_nind$get(env0)
 in//let
 //
 nindfpr(filr, nind);
-strnfpr
-(filr, "// I0Dabstype\n");
+strnfpr(filr, "// I0Dabstype\n");
 nindstrnfpr(filr, nind, "// ");
 i0dcl_fprint(dcl0, filr);endlnfpr(filr)
 //
@@ -536,14 +535,49 @@ val ityp = i0fundcl_ityp$get(ifun)
 val fias = i0fundcl_farg$get(ifun)
 val tdxp = i0fundcl_tdxp$get(ifun)
 //
+fun
+tresfpr
+(filr: FILR
+,tdxp: teqi0exp): void =
+(
+case+ tdxp of
+|
+TEQI0EXPnone
+( (*void*) ) => ()
+|
+TEQI0EXPsome
+(tkeq, iexp) =>
+let
+val
+tres =
+i0exp_ityp$get(iexp)
+in//let
+nindfpr(filr, nind);
+i0typcc0(filr, tres);endlnfpr(filr)
+end//let
+)(*case+*)//end-of-[tresfpr(filr,tdxp)]
+//
 val (  ) =
 (
-nindfpr(filr, nind);
-strnfpr(filr, "// I0FUNDCL\n");
+//
+nindstrnfpr
+(filr, nind, "// ");
+lctnfpr(filr, loc0);endlnfpr(filr);
+nindstrnfpr
+(filr, nind, "// I0FUNDCL\n");
+nindstrnfpr(filr, nind, "static\n");
+//
+(*
 nindfpr(filr, nind);
 d2varfpr(
 filr, dpid);strnfpr(filr, ": ");
-i0typcc0(filr, ityp);endlnfpr(filr))
+i0typcc0(filr, ityp);endlnfpr(filr);
+*)
+//
+tresfpr(filr, tdxp);
+nindfpr(filr, nind);
+d2varfpr(filr, dpid);endlnfpr(filr);
+fias1cc0(filr, nind, fias);endlnfpr(filr))
 //
 }(*where*)//end(i0fundcl_xc0emit(ivar,env0))
 //

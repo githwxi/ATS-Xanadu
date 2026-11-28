@@ -67,6 +67,7 @@ xats2xc_dynexp.dats \
 xats2xc_decl00.dats \
 xats2xc_tmplib.dats \
 xc0emit.dats \
+xc0emit_utils0.dats \
 xc0emit_statyp.dats \
 xc0emit_dynexp.dats \
 xc0emit_decl00.dats \

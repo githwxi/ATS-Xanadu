@@ -189,6 +189,16 @@ i0expopt_xc0emit(
 (* ****** ****** *)
 //
 fun
+fias1cc0
+(filr: FILR
+,nind: sint, fias: fiarglst): void
+fun
+fias2cc0
+(filr: FILR
+,nind: sint
+,fias: fiarglst, i0ws: i0varlst): void
+//
+fun
 fiarglst_xc0emit(
   fias: fiarglst, env0: !envxcc0): void
 //
