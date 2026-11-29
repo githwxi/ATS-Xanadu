@@ -424,14 +424,16 @@ val
 loc0 = dcl0.lctn((*0*))
 val-
 I0Dvaldclst
-(tknd, i0vs) = dcl0.node()
+(lvl0
+,tknd, i0vs) = dcl0.node()
 //
 val
 i1vs =
 i0valdclist_trxi0i1(i0vs, env0)
 //
 in//let
-  i1dcl(loc0, I1Dvaldclst(tknd, i1vs))
+i1dcl_make_node(
+loc0, I1Dvaldclst(lvl0, tknd, i1vs))
 end where
 {
 //
@@ -458,14 +460,18 @@ val
 loc0 = dcl0.lctn((*0*))
 val-
 I0Dvardclst
-(tknd, i0vs) = dcl0.node()
+(lvl0
+,tknd, i0vs) = dcl0.node()
 //
 val
 i0vs =
 i0vardclist_trxi0i1(i0vs, env0)
 //
 in//let
-  i1dcl(loc0, I1Dvardclst(tknd, i0vs))
+//
+i1dcl_make_node(
+loc0, I1Dvardclst(lvl0, tknd, i0vs))
+//
 end where
 {
 //

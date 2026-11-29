@@ -372,7 +372,8 @@ let
 val loc0 = idcl.lctn()
 val-
 I0Dvaldclst
-(tknd, i0vs) = idcl.node()
+(lvl0
+,tknd, i0vs) = idcl.node()
 //
 val
 i0vs =
@@ -380,7 +381,8 @@ i0valdclist_tryd3i0(i0vs, enw0)
 //
 in//let
 (
-i0dcl(loc0, I0Dvaldclst(tknd, i0vs)))
+i0dcl(
+loc0, I0Dvaldclst(lvl0, tknd, i0vs)))
 end where
 {
 //
@@ -404,7 +406,8 @@ let
 val loc0 = idcl.lctn()
 val-
 I0Dvardclst
-(tknd, i0vs) = idcl.node()
+(lvl0
+,tknd, i0vs) = idcl.node()
 //
 val
 i0vs =
@@ -412,7 +415,8 @@ i0vardclist_tryd3i0(i0vs, enw0)
 //
 in//let
 (
-i0dcl(loc0, I0Dvardclst(tknd, i0vs)))
+i0dcl(
+loc0, I0Dvardclst(lvl0, tknd, i0vs)))
 end where
 {
 //

@@ -1047,13 +1047,13 @@ tknd,";",gsrc,";",fopt,";","...",")"))
 (* ****** ****** *)
 //
 |I0Dsexpdef
-( s2c1, sexp) =>
+(s2c1, sexp) =>
 (
 prints
 ("I0Dsexpdef(", s2c1, ";", sexp, ")"))
 //
 |I0Dabstype
-( s2c1, atdf) =>
+(s2c1, atdf) =>
 (
 prints
 ("I0Dabstype(", s2c1, ";", atdf, ")"))
@@ -1062,46 +1062,47 @@ prints
 (* ****** ****** *)
 //
 |I0Dvaldclst
-( tknd, dcls) =>
+(lvl0
+,tknd, dcls) =>
 (
-prints
-("I0Dvaldclst(", tknd, ";", dcls, ")"))
+print("I0Dvaldclst(");
+prints(lvl0, ";", tknd, ";", dcls, ")"))
 //
 |I0Dvardclst
-( tknd, dcls) =>
+(lvl0
+,tknd, dcls) =>
 (
-prints
-("I0Dvardclst(", tknd, ";", dcls, ")"))
+print("I0Dvardclst(");
+prints(lvl0, ";", tknd, ";", dcls, ")"))
 //
 (* ****** ****** *)
 //
 |I0Dfundclst
-( lvl0
-, tknd, tqas
-, d2cs, i0fs) =>
+(lvl0
+,tknd, tqas
+,d2cs, i0fs) =>
 (
 print("I0Dfundclst(");
-prints(tknd, ";", lvl0, ";");
+prints(lvl0, ";", tknd, ";");
 prints(tqas, ";", d2cs, ";", i0fs, ")"))
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
 |I0Dimplmnt0
-( lvl0
-, tknd, stmp
-, dimp, fias
-, iexp, i0vs) =>
-( prints
-  ("I0Dimplmnt0(", tknd, ";")
-; prints(lvl0, ";", stmp, ";", dimp, ";")
-; prints(fias, ";", iexp, ";", i0vs, ")"))
+(lvl0
+,tknd, stmp
+,dimp, fias
+,iexp, i0vs) =>
+(
+prints("I0Dimplmnt0(", lvl0, ";");
+prints(tknd, ";", stmp, ";", dimp, ";");
+prints(fias, ";", iexp, ";", i0vs, ")"))
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
-|
-I0Dnone0() =>
+|I0Dnone0() =>
 let
 val
 loc0 = idcl.lctn() in//let

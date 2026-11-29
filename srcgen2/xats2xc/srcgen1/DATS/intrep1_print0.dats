@@ -508,8 +508,8 @@ prints
 (* ****** ****** *)
 //
 |I1Dinclude
-( knd0, tknd
-, gsrc, fopt, dopt ) =>
+(knd0, tknd
+,gsrc, fopt, dopt ) =>
 (
 print("I1Dinclude(");
 prints
@@ -521,24 +521,28 @@ tknd,";",gsrc,";",fopt,";","...",")"))
 //
 |
 I1Dvaldclst
-(tknd, i1vs) =>
-prints
-("I1Dvaldclst(", tknd, ";", i1vs, ")")
+(lvl0
+,tknd, i1vs) =>
+(
+print("I1Dvaldclst(");
+prints(lvl0, ";", tknd, ";", i1vs, ")"))
 |
 I1Dvardclst
-(tknd, i1vs) =>
-prints
-("I1Dvardclst(", tknd, ";", i1vs, ")")
+(lvl0
+,tknd, i1vs) =>
+(
+print("I1Dvardclst(");
+prints(lvl0, ";", tknd, ";", i1vs, ")"))
 //
 |
 I1Dfundclst
-( lvl0
-, tknd, tqas
-, d2cs, i1fs) =>
+(lvl0
+,tknd, tqas
+,d2cs, i1fs) =>
 (
 print("I1Dfundclst(");
 prints(lvl0, ";", tknd, ";");
-prints(tqas, ";", d2cs, ";", i1fs,")"))
+prints(tqas, ";", d2cs, ";", i1fs, ")"))
 //
 (* ****** ****** *)
 //

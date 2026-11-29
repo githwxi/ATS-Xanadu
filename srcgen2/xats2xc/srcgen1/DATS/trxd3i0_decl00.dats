@@ -495,6 +495,10 @@ val-
 D3Cvaldclst
 (tknd, d3vs) = d3cl.node()
 //
+val lvl0 =
+(
+  envd3i0_getlvl0(  env0  ))
+//
 val
 i0vs =
 d3valdclist_trxd3i0(d3vs, env0)
@@ -502,7 +506,8 @@ d3valdclist_trxd3i0(d3vs, env0)
 in//let
 (
 i0dcl_make_node(
-  loc0, I0Dvaldclst(tknd, i0vs)))
+loc0, I0Dvaldclst(lvl0, tknd, i0vs)))
+
 end where
 {
 //
@@ -528,6 +533,10 @@ val-
 D3Cvardclst
 (tknd, d3vs) = d3cl.node()
 //
+val lvl0 =
+(
+  envd3i0_getlvl0(  env0  ))
+//
 val
 i0vs =
 d3vardclist_trxd3i0(d3vs, env0)
@@ -535,7 +544,7 @@ d3vardclist_trxd3i0(d3vs, env0)
 in//let
 (
 i0dcl_make_node(
-  loc0, I0Dvardclst(tknd, i0vs)))
+loc0, I0Dvardclst(lvl0, tknd, i0vs)))
 end where
 {
 //

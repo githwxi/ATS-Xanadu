@@ -323,7 +323,8 @@ let
 val loc0 = dcl0.lctn()
 val-
 I0Dvaldclst
-(tknd, i0vs) = dcl0.node()
+(lvl0
+,tknd, i0vs) = dcl0.node()
 //
 in//let
 i0valdclist_xc0emit(i0vs, env0)
@@ -351,7 +352,8 @@ let
 val loc0 = dcl0.lctn()
 val-
 I0Dvardclst
-(tknd, i0vs) = dcl0.node()
+(lvl0
+,tknd, i0vs) = dcl0.node()
 //
 in//let
 i0vardclist_xc0emit(i0vs, env0)

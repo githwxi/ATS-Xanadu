@@ -1129,9 +1129,11 @@ I0Dinclude of
 (* ****** ****** *)
 //
 |I0Dvaldclst of
-(token(*VAL(vlk)*), i0valdclist)
+(sint(*lvl0*)
+,token(*VAL(vlk)*), i0valdclist)
 |I0Dvardclst of
-(token(*VAR(vlk)*), i0vardclist)
+(sint(*lvl0*)
+,token(*VAR(vlk)*), i0vardclist)
 //
 (* ****** ****** *)
 //

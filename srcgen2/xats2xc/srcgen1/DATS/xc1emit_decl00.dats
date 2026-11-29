@@ -411,7 +411,8 @@ val loc0 =
 //
 val-
 I1Dvaldclst
-(tknd, i1vs) = dcl0.node()
+(lvl0
+,tknd, i1vs) = dcl0.node()
 //
 val
 prvq =

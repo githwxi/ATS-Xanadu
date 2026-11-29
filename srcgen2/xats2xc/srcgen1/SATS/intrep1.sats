@@ -660,24 +660,27 @@ I1Dinclude of
 //
 |
 I1Dvaldclst of
-(token(*VAL(vlk)*), i1valdclist)
+(sint(*lvl0*)
+,token(*VAL(vlk)*), i1valdclist)
 |
 I1Dvardclst of
-(token(*VAR(vlk)*), i1vardclist)
+(sint(*lvl0*)
+,token(*VAR(vlk)*), i1vardclist)
 //
 |
 I1Dfundclst of
-( sint(*lvl0*)
-, token(*FUNknd*)
-, t2qaglst, d2cstlst, i1fundclist)
+(sint(*lvl0*)
+,token(*FUNknd*)
+,t2qaglst, d2cstlst, i1fundclist)
 //
 (* ****** ****** *)
 //
-|I1Dimplmnt0 of
-( sint(*lvl0*)
-, token(*IMPknd*)
-, stamp(*unicity*)
-, dimpl, fjarglst, i1cmp, i0varlst)
+|
+I1Dimplmnt0 of
+(sint(*lvl0*)
+,token(*IMPknd*)
+,stamp(*unicity*)
+,dimpl, fjarglst, i1cmp, i0varlst)
 //
 (* ****** ****** *)
 //
