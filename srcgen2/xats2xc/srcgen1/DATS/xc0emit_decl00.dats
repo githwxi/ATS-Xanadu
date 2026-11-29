@@ -595,7 +595,7 @@ i0typcc0(filr, ityp);endlnfpr(filr);
 tresfpr(filr, tdxp);
 nindfpr(filr, nind);
 d2varfpr(filr, dpid);endlnfpr(filr);
-fias1cc0(filr, nind, fias);endlnfpr(filr))
+fias1cc0(filr, nind, fias);smclnfpr(filr))
 //
 }(*where*)//end(i0fundcl_xc0emit(ifun,env0))
 //
@@ -788,7 +788,7 @@ tresfpr(filr, tdxp);
 nindfpr(filr, nind);
 d2varfpr(filr, dpid);endlnfpr(filr);
 fias2cc0(
-  filr, nind, fias, i0ws);endlnfpr(filr)))
+  filr, nind, fias, i0ws);smclnfpr(filr)))
 //
 }(*where*)//end(i0fundcl_i0ws$xc0emit(dcl0,i0ws,env0))
 //
