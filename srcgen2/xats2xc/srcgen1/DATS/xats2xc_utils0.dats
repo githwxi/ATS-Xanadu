@@ -54,12 +54,12 @@ Authoremail: gmhwxiATgmailDOTcom
 //
 #staload // STM =
 "./../../../SATS/xstamp0.sats"
-//
 #staload // SYM =
 "./../../../SATS/xsymbol.sats"
-//
 #staload // LOC =
 "./../../../SATS/locinfo.sats"
+#staload // LEX =
+"./../../../SATS/lexing0.sats"
 //
 (* ****** ****** *)
 //
@@ -102,6 +102,29 @@ Authoremail: gmhwxiATgmailDOTcom
 //
 #symload lctn with d2exp_get_lctn
 #symload node with d2exp_get_node
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+valtok_prvq
+(   tok   ) =
+(
+case-
+tok.node() of
+|T_VAL
+( vlk ) => valkind_prvq(vlk))
+(* end-of-[valtok_prvq( tok )] *)
+//
+#implfun
+funtok_prfq
+(   tok   ) =
+(
+case-
+tok.node() of
+|T_FUN
+( fnk ) => funkind_prfq(fnk))
+(* end-of-[funtok_prfq( tok )] *)
 //
 (* ****** ****** *)
 (* ****** ****** *)

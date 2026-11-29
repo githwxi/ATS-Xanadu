@@ -204,13 +204,13 @@ filr," arg");sintfpr(filr,i0)
 val (  ) = nindfpr(filr, nind)
 val (  ) =
 i0typcc0(filr, i0pat_ityp$get(ipat))
-}
+}(*where*)//end-of-[f0_i0pat(i0,ipat)]
 //
 in//let
 //
 print("(\n");loop1(1(*i0*),fias);print(")")
 //
-end(*let*)//end-of-[fias1cc0(filr,fias)]
+end(*let*)//end-of-[fias1cc0(filr,nind,fias)]
 //
 (* ****** ****** *)
 //
@@ -232,15 +232,14 @@ loop1
 case+ fias of
 |list_nil
 ((*void*)) =>
-( if
-  (i0 >= 2)
-  then print(",\n")
-; loop4(1(*i0*), i0ws))
+(
+loop4(
+  i0-1, 1(*j0*), i0ws))
 |list_cons
 (fia1, fias) =>
 (
   loop2(i0, fia1, fias))
-)
+)(*case+*)//end-of-[loop1()]
 //
 and
 loop2
@@ -255,7 +254,7 @@ fia1.node() of
 (
 loop3
 (i0, npf1, i0ps, fias))
-)
+)(*case+*)//end-of-[loop2()]
 //
 and
 loop3
@@ -293,6 +292,7 @@ and
 loop4
 (
 i0: sint,
+j0: sint,
 i0ws: i0varlst): void =
 (
 case+ i0ws of
@@ -300,33 +300,31 @@ case+ i0ws of
 ( (*void*) ) => ()
 |list_cons
 (i0w1, i0ws) =>
-( if
-  (i0 >= 2)
-  then print(",\n")
-; f0_i0ivar(i0, i0w1)
-; loop4(i0+1, i0ws(*envs*)))
-)
+(
+if
+(i0+j0>=2)
+then print(",\n");
+f0_j0ivar(j0, i0w1);
+loop4(
+  i0, j0+1, i0ws(*envs*)))
+)(*case+*)//end-of-[loop4(...)]
 //
 and
 f0_i0ipat
 (i0: sint
 ,ipat: i0pat): void =
-let
-//
-val ityp =
-i0pat_ityp$get(ipat)
-//
-in//let
-//
-nindfpr(filr,nind);
-i0typcc0(filr,ityp);endlnfpr(filr)
-;nindfpr(filr,nind)
-;strnfpr(filr,"arg");sintfpr(filr,i0)
-//
-end(*let*)//end-of-[f0_i0pat(i0,ipat)]
+(
+strnfpr(
+filr," arg");sintfpr(filr,i0)
+) where
+{
+val (  ) = nindfpr(filr, nind)
+val (  ) =
+i0typcc0(filr, i0pat_ityp$get(ipat))
+}(*where*)//end-of-[f0_i0pat(i0,ipat)]
 //
 and
-f0_i0ivar
+f0_j0ivar
 (i0: sint
 ,ivar: i0var): void =
 let
@@ -336,10 +334,13 @@ i0var_ityp$get(ivar)
 //
 in//let
 //
-nindfpr(filr,nind);
-i0typcc0(filr,ityp);endlnfpr(filr)
-;nindfpr(filr,nind)
-;strnfpr(filr,"env");sintfpr(filr,i0)
+(
+strnfpr(
+filr," env");sintfpr(filr,i0)
+) where
+{
+val (  ) = nindfpr(filr,nind)
+val (  ) = i0typcc0(filr,ityp)}
 //
 end(*let*)//end-of-[f0_i0var(i0,ivar)]
 //

@@ -206,6 +206,14 @@ fiarglst_xc0emit(
 (* ****** ****** *)
 //
 fun
+i0dclenv_xc0emit(
+  dcl0: i0dcl,
+  i0ws: i0varlst, env0: !envxcc0): void
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
 i0dclist_xc0emit(
   dcls: i0dclist, env0: !envxcc0): void
 //
@@ -257,6 +265,32 @@ i0dclistopt_xc0emit(
 (* ****** ****** *)
 (* ****** ****** *)
 //
+fun
+i0fundcl_i0ws$xc0emit
+(ifun
+:i0fundcl, i0ws: i0varlst, env0: !envxcc0): void
+fun
+i0tfndcl_i0ws$xc0emit
+(ifun
+:i0fundcl, i0ws: i0varlst, env0: !envxcc0): void
+//
+(* ****** ****** *)
+//
+fun
+i0fundclist_i0ws$xc0emit
+(i0fs
+:i0fundclist, i0ws: i0varlst, env0: !envxcc0): void
+//
+fun
+i0tfndclist_i0ws$xc0emit
+(i0fs
+:i0fundclist, i0ws: i0varlst, env0: !envxcc0): void
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+(***********************************************************************)
 (***********************************************************************)
 (* end of [ATS3/XANADU_srcgen1_xats2xc_srcgen1_SATS_xc0emit.sats] *)
+(***********************************************************************)
 (***********************************************************************)

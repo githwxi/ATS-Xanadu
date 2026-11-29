@@ -205,6 +205,43 @@ i0dclistopt_xc0emit
 (* ****** ****** *)
 (* ****** ****** *)
 //
+#implfun
+i0fundclist_i0ws$xc0emit
+  (i0fs, i0ws, env0) =
+(
+list_foritm$e1nv<x0><e1>(i0fs, env0)
+) where
+{
+#vwtpdef e1 = envxcc0
+#typedef x0 = i0fundcl
+#impltmp
+foritm$e1nv$work
+<x0><e1>(ifun, env0) =
+(
+  i0fundcl_i0ws$xc0emit(ifun, i0ws, env0))//impltmp
+}(*where*)//end-of-[i0fundclist_i0ws$xc0emit(i0fs,...)]
+//
+(* ****** ****** *)
+//
+#implfun
+i0tfndclist_i0ws$xc0emit
+  (i0fs, i0ws, env0) =
+(
+list_foritm$e1nv<x0><e1>(i0fs, env0)
+) where
+{
+#vwtpdef e1 = envxcc0
+#typedef x0 = i0fundcl
+#impltmp
+foritm$e1nv$work
+<x0><e1>(ifun, env0) =
+(
+  i0tfndcl_i0ws$xc0emit(ifun, i0ws, env0))//impltmp
+}(*where*)//end-of-[i0tfndclist_i0ws$xc0emit(i0fs,...)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 (***********************************************************************)
 (***********************************************************************)
 (* end of [ATS3/XANADU_srcgen2_xats2xc_srcgen1_DATS_xc0emit.dats] *)

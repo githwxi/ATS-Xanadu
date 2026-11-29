@@ -153,36 +153,6 @@ dimpl_fprint(dimp,filr))//endfun
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#static0
-fun
-valtok_prvq(token): bool
-#static0
-fun
-funtok_prfq(token): bool
-//
-#implfun
-valtok_prvq
-(   tok   ) =
-(
-case-
-tok.node() of
-|T_VAL
-( vlk ) => valkind_prvq(vlk))
-(* end-of-[valtok_prvq( tok )] *)
-//
-#implfun
-funtok_prfq
-(   tok   ) =
-(
-case-
-tok.node() of
-|T_FUN
-( fnk ) => funkind_prfq(fnk))
-(* end-of-[funtok_prfq( tok )] *)
-//
-(* ****** ****** *)
-(* ****** ****** *)
-//
 #implfun
 i1dcl_xc1emit
 (dcl0, env0) =
@@ -1032,6 +1002,8 @@ _(*otherwise*) => i1dcl_xc1emit(dcl0, env0)
 end where
 {
 //
+(* ****** ****** *)
+//
 fun
 f0_fundclst
 (
@@ -1104,6 +1076,8 @@ i1fundclist_i0ws$xc1emit(i1fs, i0ws, env0))
 i1tfndclist_i0ws$xc1emit(i1fs, i0ws, env0)))
 //
 end(*let*)//end-of-[f0_fundclst(dcl0,i0ws,env0)]
+//
+(* ****** ****** *)
 //
 }(*where*)//end-of-[i1dclenv_xc1emit(dcl0,i0ws,env0)]
 //

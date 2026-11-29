@@ -56,6 +56,14 @@ Authoremail: gmhwxiATgmailDOTcom
 (* ****** ****** *)
 //
 fun
+valtok_prvq(token): bool
+fun
+funtok_prfq(token): bool
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
 endlfpr(filr: FILR): void
 //
 (* ****** ****** *)

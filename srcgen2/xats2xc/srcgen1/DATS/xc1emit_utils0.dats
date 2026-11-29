@@ -710,15 +710,14 @@ loop1
 case+ fjas of
 |list_nil
 ((*void*)) =>
-( if
-  (i0 >= 2)
-  then print(",\n")
-; loop4(1(*i0*), i0ws))
+(
+loop4(
+  i0-1, 1(*j0*), i0ws))
 |list_cons
 (fja1, fjas) =>
 (
   loop2(i0, fja1, fjas))
-)
+)(*case+*)//end-of-[loop1()]
 //
 and
 loop2
@@ -731,7 +730,7 @@ fja1.node() of
 |FJARGdarg(i1bs) =>
 (
   loop3(i0, i1bs, fjas))
-)
+)(*case+*)//end-of-[loop2()]
 //
 and
 loop3
@@ -748,17 +747,19 @@ list_nil
 |
 list_cons
 (i1b1, i1bs) =>
-( if
-  (i0 >= 2)
-  then print(",\n")
-; f0_i0ibnd(i0, i1b1)
-; loop3(i0+1, i1bs, fjas))
-)
+(
+if
+(i0 >= 2)
+then print(",\n");
+f0_i0ibnd(i0, i1b1);
+loop3(i0+1, i1bs, fjas))
+)(*case+*)//end-of-[loop3(...)]
 //
 and
 loop4
 (
 i0: sint,
+j0: sint,
 i0ws: i0varlst): void =
 (
 case+ i0ws of
@@ -766,12 +767,14 @@ case+ i0ws of
 ( (*void*) ) => ()
 |list_cons
 (i0w1, i0ws) =>
-( if
-  (i0 >= 2)
-  then print(",\n")
-; f0_i0ivar(i0, i0w1)
-; loop4(i0+1, i0ws(*envs*)))
-)
+(
+if
+(i0+j0>=2)
+then print(",\n");
+f0_j0ivar(j0, i0w1);
+loop4(
+  i0, j0+1, i0ws(*envs*)))
+)(*case+*)//end-of-[loop4(...)]
 //
 and
 f0_i0ibnd
@@ -792,7 +795,7 @@ i0typcc0(filr,ityp);endlnfpr(filr)
 end(*let*)//end-of-[f0_i1bnd(i0,ibnd)]
 //
 and
-f0_i0ivar
+f0_j0ivar
 (i0: sint
 ,ivar: i0var): void =
 let
