@@ -180,8 +180,8 @@ if // if
 (npf1 >= 1)
 then // then
 (
-loop3
-(i0, npf1, i0ps, fias))
+loop3(i0,
+  npf1-1, i0ps, fias))
 else // else
 (
 if
@@ -211,6 +211,144 @@ in//let
 print("(\n");loop1(1(*i0*),fias);print(")")
 //
 end(*let*)//end-of-[fias1cc0(filr,fias)]
+//
+(* ****** ****** *)
+//
+#implfun
+fias2cc0
+(filr
+,nind
+,fias, i0ws) =
+let
+//
+#impltmp
+g_print$out<>() = filr
+//
+fnx
+loop1
+(i0: sint
+,fias: fiarglst): void =
+(
+case+ fias of
+|list_nil
+((*void*)) =>
+( if
+  (i0 >= 2)
+  then print(",\n")
+; loop4(1(*i0*), i0ws))
+|list_cons
+(fia1, fias) =>
+(
+  loop2(i0, fia1, fias))
+)
+//
+and
+loop2
+(i0: sint
+,fia1: fiarg
+,fias: fiarglst): void =
+(
+case+
+fia1.node() of
+|FIARGdapp
+(npf1, i0ps) =>
+(
+loop3
+(i0, npf1, i0ps, fias))
+)
+//
+and
+loop3
+(i0: sint
+,npf1: sint
+,i0ps: i0patlst
+,fias: fiarglst): void =
+(
+case+ i0ps of
+|
+list_nil
+( (*void*) ) =>
+(
+  loop1(i0, fias))
+|
+list_cons
+(i0p1, i0ps) =>
+if // if
+(npf1 >= 1)
+then
+(
+loop3(i0,
+  npf1-1, i0ps, fias))
+else
+(
+if
+(i0 >= 2)
+then print(",\n");
+f0_i0ipat(i0, i0p1);
+loop3(i0+1,
+  0(*npf1*), i0ps, fias))
+)(*case+*)//end-of-[loop3(...)]
+//
+and
+loop4
+(
+i0: sint,
+i0ws: i0varlst): void =
+(
+case+ i0ws of
+|list_nil
+( (*void*) ) => ()
+|list_cons
+(i0w1, i0ws) =>
+( if
+  (i0 >= 2)
+  then print(",\n")
+; f0_i0ivar(i0, i0w1)
+; loop4(i0+1, i0ws(*envs*)))
+)
+//
+and
+f0_i0ipat
+(i0: sint
+,ipat: i0pat): void =
+let
+//
+val ityp =
+i0pat_ityp$get(ipat)
+//
+in//let
+//
+nindfpr(filr,nind);
+i0typcc0(filr,ityp);endlnfpr(filr)
+;nindfpr(filr,nind)
+;strnfpr(filr,"arg");sintfpr(filr,i0)
+//
+end(*let*)//end-of-[f0_i0pat(i0,ipat)]
+//
+and
+f0_i0ivar
+(i0: sint
+,ivar: i0var): void =
+let
+//
+val ityp =
+i0var_ityp$get(ivar)
+//
+in//let
+//
+nindfpr(filr,nind);
+i0typcc0(filr,ityp);endlnfpr(filr)
+;nindfpr(filr,nind)
+;strnfpr(filr,"env");sintfpr(filr,i0)
+//
+end(*let*)//end-of-[f0_i0var(i0,ivar)]
+//
+in//
+//
+nindfpr(filr, nind);
+print("(\n");loop1(1(*i0*),fias);print(")")
+//
+end(*let*)//end-of-[fias2cc0(filr,nind,fias,i0ws)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

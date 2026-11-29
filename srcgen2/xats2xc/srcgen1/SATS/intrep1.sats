@@ -642,7 +642,7 @@ i1dcl_node =
 (* ****** ****** *)
 //
 |I1Ddclenv of
-(i1dcl, i0varlst(*env*))
+(i1dcl, i0varlst(*envs*))
 //
 |I1Dtmpsub of
 (s2vts(*tmpsub*), i1dcl)

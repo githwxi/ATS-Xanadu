@@ -315,7 +315,7 @@ val ilts =
   envi0i1_poplam0(env0))
 val (  ) =
 (
-i1dclenv_fenvins(dcl1, i0ws, env0))
+i1dclenv_fenvins(dcl1,i0ws,env0))
 //
 in//let
   i1dcl(loc0, I1Ddclenv(dcl1, i0ws))

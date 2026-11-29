@@ -182,10 +182,10 @@ end(*let*)//end-of-[I0Dlocal0(...)]
 (* ****** ****** *)
 //
 |I0Ddclenv
-(dcl1, i0vs) =>
+(dcl1, i0ws) =>
 let
 val () = i0dcl_xc0emit(dcl1, env0)
-end//let//end-of-[I0Ddclenv(dcl1,i0vs)]
+end//let//end-of-[I0Ddclenv(dcl1,i0ws)]
 //
 (* ****** ****** *)
 //

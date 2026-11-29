@@ -523,7 +523,8 @@ val (  ) =
 enwd3i0_dfix$insert
 ( enw0, dpid, i0ws )
 in
-  f1_i0fs$i0ws(i0fs, i0ws)
+(
+  f1_i0fs$i0ws(i0fs, i0ws))
 end//let//endof(list_cons(...))
 )
 //

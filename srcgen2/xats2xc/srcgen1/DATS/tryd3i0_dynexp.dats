@@ -1174,10 +1174,12 @@ end(*let*)//end-of-[i0cls_tryd3i0(d3c0,enw0)]
 lvl0$i0vs_tryd3i0
 (lvl0, i0vs, enw0) =
 let
+//
 val i0ws =
 i0varfst_mknil((*0*))
 val i0ws =
 f0_main(i0vs, i0ws, enw0)
+//
 in//let
 list_vt2t(i0varfst_listize(i0ws))
 end where

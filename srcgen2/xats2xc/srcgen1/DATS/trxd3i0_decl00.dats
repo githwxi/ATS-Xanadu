@@ -862,10 +862,14 @@ d3fundcl_trxd3i0: i0vs = ", i0vs)
 *)
 //
 in//let
+//
 (
 i0fundcl_make_args
-( loc0, lvl0,
-  dpid, ityp, d2vs, fias, tdxp, i0vs))
+(
+loc0,
+lvl0,
+dpid,ityp,d2vs, fias, tdxp, i0vs))
+//
 end//let
 //
 end where
