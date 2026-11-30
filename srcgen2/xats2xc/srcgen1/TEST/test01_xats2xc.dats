@@ -46,8 +46,12 @@ loop(0, 1)) where
 fun
 loop
 (i: sint, r: sint): sint =
-if//if
-(i < n) then loop(i+1, (i+1)*r) else r
+let
+val i1 = i+1
+in//let
+if // if
+(i < n) then loop(i1, (i1)*r) else r
+end//let
 }
 //
 (* ****** ****** *)

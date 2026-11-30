@@ -196,12 +196,18 @@ dcl0.node() of
 (* ****** ****** *)
 (* ****** ****** *)
 //
-|I1Dvaldclst _ =>
+|I1Dvaldclst
+( lvl0
+, tknd, i1vs) =>
 (
+if lvl0 >= 1 then
   f0_valdclst(dcl0, env0))
 (*
-|I1Dvardclst _ =>
+|I1Dvardclst
+( lvl0
+, tknd, i1vs) =>
 (
+if lvl0 >= 1 then
   f0_vardclst(dcl0, env0))
 *)
 //
@@ -427,15 +433,21 @@ g_print$out<>() = filr
 //
 in//let
 //
-(
-  nindfpr(filr, nind));
-//
 if
 prvq
-then prints
-("// I1Dprvdclist(",loc0,")\n")
-else prints
-("// I1Dvaldclist(",loc0,")\n")
+then
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dprvdclist(",loc0,")\n"))
+else
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dvaldclist(",loc0,")\n");
+nindfpr(filr, nind);
+prints("\
+// I1Dvaldclist(",lvl0,")\n"))
 //
 end//let
 //
@@ -486,25 +498,34 @@ g_print$out<>() = filr
 //
 in//let
 //
-(
-  nindfpr(filr, nind));
-//
 if
 prfq
 then//then
-prints
-("// I1Dprfdclist(",loc0,")\n")
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dprfdclist(",loc0,")\n"))
 else//else
 (
 case+ tqas of
 |
 list_nil() =>
-prints
-("// I1Dfundclist(",loc0,")\n")
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dfundclist(",loc0,")\n");
+nindfpr(filr, nind);
+prints("\
+// I1Dfundclist(",lvl0,")\n"))
 |
 list_cons _ =>
-prints
-("// I1Dtfndclist(",loc0,")\n"))
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dtfndclist(",loc0,")\n");
+nindfpr(filr, nind);
+prints("\
+// I1Dtfndclist(",lvl0,")\n")))
 //
 end//let
 //
@@ -749,6 +770,8 @@ endlet(*TEQI1CMPsome*))(*case+(tdxp)*)
 end where//end-of-(i1valdcl_xc1emit(...)]
 {
 //
+(* ****** ****** *)
+//
 val (  ) =
 let
 val filr =
@@ -794,6 +817,8 @@ strnfpr(filr, " = ");i1valcc1(filr, ival);smclnfpr(filr)
 end//let
 //
 end//let//end-of-[f0_i1tnmcmp(...)]
+//
+(* ****** ****** *)
 //
 }(*where*)//end-of-[i1valdcl_xc1emit(dcl0,env0)]
 //
@@ -1038,25 +1063,34 @@ g_print$out<>() = filr
 //
 in//let
 //
-(
-  nindfpr(filr, nind));
-//
 if
 prfq
 then//then
-prints
-("// I1Dprfdclist(",loc0,")\n")
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dprfdclist(",loc0,")\n"))
 else//else
 (
 case+ tqas of
 |
 list_nil() =>
-prints
-("// I1Dfundclist(",loc0,")\n")
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dfundclist(",loc0,")\n");
+nindfpr(filr, nind);
+prints("\
+// I1Dfundclist(",lvl0,")\n"))
 |
 list_cons _ =>
-prints
-("// I1Dtfndclist(",loc0,")\n"))
+(
+nindfpr(filr, nind);
+prints("\
+// I1Dtfndclist(",loc0,")\n");
+nindfpr(filr, nind);
+prints("\
+// I1Dtfndclist(",lvl0,")\n")))
 //
 end//let
 //
