@@ -83,6 +83,27 @@ l0i0tcc0
 (* ****** ****** *)
 (* ****** ****** *)
 //
+fun
+d2concc0
+(filr
+:FILR, dcon: d2con): void
+fun
+d2cstcc0
+(filr
+:FILR, dcst: d2cst): void
+fun
+d2varcc0
+(filr
+:FILR, dvar: d2var): void
+//
+fun
+dicstcc0
+(filr
+:FILR, dimp: dimpl): void
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 #vwtpdef
 envxcc0 = envx2cc_vtbx
 //
@@ -167,6 +188,9 @@ fiarg_xc0emit(
 //
 fun
 i0dcl_xc0emit(
+  idcl: i0dcl, env0: !envxcc0): void
+fun
+i0dcl_timp$xc0emit(
   idcl: i0dcl, env0: !envxcc0): void
 //
 (* ****** ****** *)

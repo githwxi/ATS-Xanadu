@@ -65,6 +65,8 @@ Authoremail: gmhwxiATgmailDOTcom
 //
 (* ****** ****** *)
 //
+#staload // S1E =
+"./../../../SATS/staexp1.sats"
 #staload // D2E =
 "./../../../SATS/dynexp2.sats"
 //
@@ -124,39 +126,18 @@ strn_fprint(";\n", filr))//endfun
 (* ****** ****** *)
 (* ****** ****** *)
 //
-(*
-fun
-xsymcc1
-( filr: FILR
-, xsym: symbl): void =
-symbl_fprint(xsym, filr)
-*)
-fun
-xsymcc1
-( filr: FILR
-, xsym: symbl): void =
-let
-(
-  strn_foritm(name)
-) where
-{
-//
-val
-name =
-symbl_get_name(xsym)
-//
-#impltmp
-foritm$work<char>(c0) =
-let
-val c0 =
-(
-case+ c0 of
-|'\'' => '$'| _ => c0)
-in//let
-(
-  char_fprint(c0, filr)) end
-}(*where*)
-end(*let*)//endof[xsymcc1(filr,xsym)]
+#implfun
+d2concc1
+(*filr,dcon*) = d2concc0(*none*)
+#implfun
+d2cstcc1
+(*filr,dcst*) = d2cstcc0(*none*)
+#implfun
+d2varcc1
+(*filr,dvar*) = d2varcc0(*none*)
+#implfun
+dicstcc1
+(*filr,dvar*) = dicstcc0(*none*)
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -206,113 +187,6 @@ symbl_get_name(sym) in//let
 #impltmp g_print$out<>((*0*)) = filr
 //
 }(*where*)//end-of-[labelcc1(filr,lab0)]
-//
-(* ****** ****** *)
-(* ****** ****** *)
-//
-#implfun
-d2concc1
-(filr, dcon) =
-let
-//
-val
-name = dcon.name((*0*))
-//
-in//let
-(
-xsymcc1
-(filr, name);
-strnfpr(filr, "_");
-fprint_loctn_as_stamp
-(filr, dcon.lctn((*void*))))
-end(*let*)//endof[d2concc1(filr,dcon)]
-//
-(* ****** ****** *)
-//
-#implfun
-d2cstcc1
-(filr, dcst) =
-let
-//
-val stmp =
-d2cst_get_stmp(dcst)
-val xopt =
-the_d2cstmap_xnmfind(stmp)
-//
-in//let
-(
-case+
-xopt of
-| ~
-optn_vt_nil
- ( (*0*) ) => f0_none(dcst)
-| ~
-optn_vt_cons
- (  xnam  ) =>
-(
-case+ xnam of
-|X2NAMnone
- ( (*0*) ) => f0_none(dcst)
-|X2NAMsome
- (  dexp  ) => f0_some(dcst, dexp)
-)
-) where
-{
-//
-fun
-f0_none
-(dcst: d2cst): void =
-let
-val lctn = dcst.lctn((*0*))
-val name = dcst.name((*0*))
-//
-in//let
-(
-xsymcc1
-(filr, name);
-strnfpr(filr, "_");
-fprint_loctn_as_stamp(filr,lctn))
-end(*let*)//end-of-[f0_none(dcst)]
-//
-fun
-f0_some
-(dcst: d2cst
-,dexp: d2exp): void =
-let
-//
-val name = dcst.name((*0*))
-//
-val-
-D2Eextnam
-(tknd, gnam) = dexp.node((*0*))
-//
-in//let
-(
-case+ gnam of
-|
-_(* else *) => xsymcc1(filr, name))
-end(*let*)//endof[f0_some(dcst,dexp)]
-//
-}(*where*)
-end(*let*)//endof[d2cstcc1(filr,dcst)]
-//
-(* ****** ****** *)
-//
-#implfun
-d2varcc1
-(filr, dvar) =
-let
-//
-val name = dvar.name((*0*))
-//
-in//let
-(
-xsymcc1
-(filr, name);
-strnfpr(filr, "_");
-fprint_loctn_as_stamp
-(filr, dvar.lctn((*void*))))
-end(*let*)//endof[d2varcc1(filr,dvar)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

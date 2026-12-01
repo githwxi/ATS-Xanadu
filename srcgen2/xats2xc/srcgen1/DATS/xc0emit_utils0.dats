@@ -65,6 +65,8 @@ Authoremail: gmhwxiATgmailDOTcom
 //
 (* ****** ****** *)
 //
+#staload // S1E =
+"./../../../SATS/staexp1.sats"
 #staload // D2E =
 "./../../../SATS/dynexp2.sats"
 //
@@ -117,6 +119,167 @@ smclnfpr
 (filr: FILR): void =
 (
 strn_fprint(";\n", filr))//endfun
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
+xsymfpr
+(filr: FILR
+,xsym: symbl): void =
+let
+(
+  strn_foritm(name)
+) where
+{
+//
+val
+name =
+symbl_get_name(xsym)
+//
+#impltmp
+foritm$work<char>(c0) =
+let
+val c0 =
+(
+case+ c0 of
+|'\'' => '$'| _ => c0)
+in//let
+(
+  char_fprint(c0, filr)) end
+}(*where*)
+end(*let*)//endof[xsymfpr(filr,xsym)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+//
+#implfun
+d2concc0
+(filr, dcon) =
+let
+//
+val
+name = dcon.name((*0*))
+//
+in//let
+(
+xsymfpr
+(filr, name);
+strnfpr(filr, "_");
+fprint_loctn_as_stamp
+(filr, dcon.lctn((*void*))))
+end(*let*)//endof[d2concc0(filr,dcon)]
+//
+(* ****** ****** *)
+//
+#implfun
+d2cstcc0
+(filr, dcst) =
+let
+//
+val stmp =
+d2cst_get_stmp(dcst)
+val xopt =
+the_d2cstmap_xnmfind(stmp)
+//
+in//let
+(
+case+
+xopt of
+| ~
+optn_vt_nil
+ ( (*0*) ) => f0_none(dcst)
+| ~
+optn_vt_cons
+ (  xnam  ) =>
+(
+case+ xnam of
+|X2NAMnone
+ ( (*0*) ) => f0_none(dcst)
+|X2NAMsome
+ (  dexp  ) => f0_some(dcst, dexp)
+)
+) where
+{
+//
+fun
+f0_none
+(dcst: d2cst): void =
+let
+val lctn = dcst.lctn((*0*))
+val name = dcst.name((*0*))
+//
+in//let
+(
+xsymfpr
+(filr, name);
+strnfpr(filr, "_");
+fprint_loctn_as_stamp(filr,lctn))
+end(*let*)//end-of-[f0_none(dcst)]
+//
+fun
+f0_some
+(dcst: d2cst
+,dexp: d2exp): void =
+let
+//
+val name = dcst.name((*0*))
+//
+val-
+D2Eextnam
+(tknd, gnam) = dexp.node((*0*))
+//
+in//let
+(
+case+ gnam of
+|
+_(* else *) => xsymfpr(filr, name))
+end(*let*)//endof[f0_some(dcst,dexp)]
+//
+}(*where*)
+end(*let*)//endof[d2cstcc0(filr,dcst)]
+//
+(* ****** ****** *)
+//
+#implfun
+d2varcc0
+(filr, dvar) =
+let
+//
+val name = dvar.name((*0*))
+//
+in//let
+(
+xsymfpr
+(filr, name);
+strnfpr(filr, "_");
+fprint_loctn_as_stamp
+(filr, dvar.lctn((*void*))))
+end(*let*)//endof[d2varcc0(filr,dvar)]
+//
+(* ****** ****** *)
+//
+#implfun
+dicstcc0
+(filr, dimp) =
+(
+case+
+dimp.node() of
+|DIMPLone1
+(  dcst  ) =>
+(
+  d2cstcc0(filr, dcst))
+|DIMPLone2
+(dcst, svts) =>
+(
+  d2cstcc0(filr, dcst))
+//
+|DIMPLnon1
+(  dqid  ) =>
+(
+  d1qid_fprint(dqid, filr))
+)(*case+*)//end-of-[dicstcc0(filr,dimp)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

@@ -347,11 +347,28 @@ val-
 I0Etimp
 (i0f0, timp) = iexp.node()
 //
-val () =
-(
-  i0exp_xc0emit(i0f0, env0))
+in//let
 //
-end(*ent*)//end-of-[f0_timp(iexp,env0)]
+case+
+timp.node() of
+//
+|T0IMPall1
+(dcst
+,tjas, dopt) => ((*void*))
+|T0IMPallx
+(dcst
+,tjas, dopt) =>
+(
+case+ dopt of
+|optn_nil
+( (*void*) ) => ((*void*))
+|optn_cons
+(   dcl0   ) =>
+(
+  i0dcl_timp$xc0emit(dcl0, env0))
+)(*case+*)//end-of-[T0IMPallx(...)]
+//
+end(*let*)//end-of-[f0_timp(iexp,env0)]
 //
 (* ****** ****** *)
 //
@@ -375,7 +392,7 @@ val () =
   i0exp_xc0emit(i0f0, env0))
 *)
 //
-end(*ent*)//end-of-[f0_tapq(iexp,env0)]
+end(*let*)//end-of-[f0_tapq(iexp,env0)]
 //
 (* ****** ****** *)
 //

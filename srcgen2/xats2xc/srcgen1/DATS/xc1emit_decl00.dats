@@ -120,30 +120,6 @@ loctn_fprint(loc0,filr))//endfun
 (* ****** ****** *)
 //
 fun
-dicstcc1
-(filr: FILR
-,dimp: dimpl): void =
-(
-case+
-dimp.node() of
-|DIMPLone1
-(  dcst  ) =>
-(
-  d2cstcc1(filr, dcst))
-|DIMPLone2
-(dcst, svts) =>
-(
-  d2cstcc1(filr, dcst))
-//
-|DIMPLnon1
-(  dqid  ) =>
-(
-  d1qid_fprint(dqid, filr))
-)(*case+*)//end-of-(dicstcc1())
-//
-(* ****** ****** *)
-//
-fun
 dimplfpr
 (filr: FILR
 ,dimp: dimpl): void =

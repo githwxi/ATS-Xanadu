@@ -183,6 +183,8 @@ end(*let*)//end-of-[I0Dlocal0(...)]
 //
 |I0Ddclenv _ => f0_dclenv(dcl0, env0)
 //
+|I0Dtmpsub _ => f0_tmpsub(dcl0, env0)
+//
 (* ****** ****** *)
 //
 |I0Dsexpdef _ => f0_sexpdef(dcl0, env0)
@@ -232,6 +234,28 @@ i0dcl_xc0emit(dcl1, env0)
 i0dclenv_xc0emit(dcl1, i0ws, env0))
 //
 end(*let*)//end-of-[f0_dclenv(dcl0,i0ws)]
+//
+(* ****** ****** *)
+//
+fun
+f0_tmpsub
+(
+dcl0: i0dcl,
+env0: !envxcc0): void =
+let
+val-
+I0Dtmpsub
+(svts, dcl1) = dcl0.node()
+in
+//
+(
+  i0dcl_xc0emit(dcl1, env0))
+(*
+(
+i0dclsub_xc0emit(dcl1, svts, env0))
+*)
+//
+end(*let*)//end-of-[f0_tmpsub(dcl0,i0ws)]
 //
 (* ****** ****** *)
 //
@@ -412,6 +436,14 @@ i0exp_xc0emit(iexp, env0))
 where
 {
 //
+val loc0 =
+  dcl0.lctn((*void*))
+//
+val filr =
+envxcc0_filr$get(env0)
+val nind =
+envxcc0_nind$get(env0)
+//
 val-
 I0Dimplmnt0
 ( lvl0
@@ -420,7 +452,6 @@ I0Dimplmnt0
 , iexp, i0vs) = dcl0.node()
 //
 (*
-val loc0 = dcl0.lctn()
 val (  ) =
 prerrsln
 ("f0_implmnt0(xcc0): dcl0 = ", dcl0)
@@ -428,6 +459,26 @@ val (  ) =
 prerrsln
 ("f0_implmnt0(xcc0): i0vs = ", i0vs)
 *)
+//
+fun
+tresfpr
+(filr: FILR
+,iexp: i0exp): void =
+let
+val
+tres =
+i0exp_ityp$get(iexp)
+in//let
+nindfpr(filr, nind);
+i0typcc0(filr, tres);endlnfpr(filr)
+end(*let*)//end-of-[tresfpr(filr,iexp)]
+//
+val (  ) =
+(
+tresfpr(filr, iexp);
+nindfpr(filr, nind);
+dicstcc0(filr, dimp);endlnfpr(filr);
+fias1cc0(filr, nind, fias);smclnfpr(filr))
 //
 }(*where*)//end-of-[f0_implmnt0(dcl0,env0)]
 //
@@ -589,14 +640,14 @@ nindstrnfpr(filr, nind, "static\n");
 //
 (*
 nindfpr(filr, nind);
-d2varfpr(
+d2varcc0(
 filr, dpid);strnfpr(filr, ": ");
 i0typcc0(filr, ityp);endlnfpr(filr);
 *)
 //
 tresfpr(filr, tdxp);
 nindfpr(filr, nind);
-d2varfpr(filr, dpid);endlnfpr(filr);
+d2varcc0(filr, dpid);endlnfpr(filr);
 fias1cc0(filr, nind, fias);smclnfpr(filr))
 //
 }(*where*)//end(i0fundcl_xc0emit(ifun,env0))
@@ -621,10 +672,13 @@ in//let
 case+
 dcl0.node() of
 //
-|
-I0Dfundclst _ =>
+|I0Dfundclst _ =>
 (
   f0_fundclst(dcl0, i0ws, env0))
+//
+|I0Dimplmnt0 _ =>
+(
+  f0_implmnt0(dcl0, i0ws, env0))
 //
 |
 _(*otherwise*) => i0dcl_xc0emit(dcl0, env0)
@@ -712,15 +766,75 @@ end(*let*)//end-of-[f0_fundclst(dcl0,i0ws,env0)]
 //
 (* ****** ****** *)
 //
+fun
+f0_implmnt0
+(
+dcl0: i0dcl,
+i0ws: i0varlst,
+env0: !envxcc0): void =
+(
+i0exp_xc0emit(iexp, env0))
+where
+{
+//
+val loc0 =
+  dcl0.lctn((*void*))
+//
+val filr =
+envxcc0_filr$get(env0)
+val nind =
+envxcc0_nind$get(env0)
+//
+val-
+I0Dimplmnt0
+( lvl0
+, tknd, stmp
+, dimp, fias
+, iexp, i0vs) = dcl0.node()
+//
+fun
+tresfpr
+(filr: FILR
+,iexp: i0exp): void =
+let
+val
+tres =
+i0exp_ityp$get(iexp)
+in//let
+nindfpr(filr, nind);
+i0typcc0(filr, tres);endlnfpr(filr)
+end(*let*)//end-of-[tresfpr(filr,iexp)]
+//
+val () =
+(
+tresfpr(filr, iexp);
+nindfpr(filr, nind);
+dicstcc0(filr, dimp);endlnfpr(filr);
+fias2cc0(
+  filr, nind, fias, i0ws);smclnfpr(filr))
+//
+}(*where*)//end-of-[f0_implmnt0(dcl0,i0ws,env0)]
+//
+(* ****** ****** *)
+//
 }(*where*)//end-of-[i0dclenv_xc0emit(dcl0,i0ws,env0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
 #implfun
+i0dcl_timp$xc0emit
+(dcl0, env0) =
+(
+  i0dcl_xc0emit(dcl0, env0))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
 i0fundcl_i0ws$xc0emit
-( ifun
-, i0ws, env0) = let
+(
+ifun, i0ws, env0) = let
 //
 val (  ) =
 (
@@ -780,7 +894,7 @@ nindstrnfpr(filr, nind, "static\n");
 //
 (*
 nindfpr(filr, nind);
-d2varfpr(
+d2varcc0(
 filr, dpid);strnfpr(filr, ": ");
 i0typcc0(filr, ityp);endlnfpr(filr);
 *)
@@ -788,7 +902,7 @@ i0typcc0(filr, ityp);endlnfpr(filr);
 (
 tresfpr(filr, tdxp);
 nindfpr(filr, nind);
-d2varfpr(filr, dpid);endlnfpr(filr);
+d2varcc0(filr, dpid);endlnfpr(filr);
 fias2cc0(
   filr, nind, fias, i0ws);smclnfpr(filr)))
 //

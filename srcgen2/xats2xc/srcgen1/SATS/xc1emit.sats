@@ -109,19 +109,6 @@ envxcc1_poplet0
 (* ****** ****** *)
 //
 fun
-xtrcdcc1
-(filr
-:FILR,tknd: token): void
-//
-fun
-labelcc1
-(filr
-:FILR,lab0: label): void
-//
-(* ****** ****** *)
-(* ****** ****** *)
-//
-fun
 d2concc1
 (filr
 :FILR, dcon: d2con): void
@@ -129,11 +116,27 @@ fun
 d2cstcc1
 (filr
 :FILR, dcst: d2cst): void
-//
 fun
 d2varcc1
 (filr
 :FILR, dvar: d2var): void
+fun
+dicstcc1
+(filr
+:FILR, dimp: dimpl): void
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
+xtrcdcc1
+(filr
+:FILR, tknd: token): void
+//
+fun
+labelcc1
+(filr
+:FILR, lab0: label): void
 //
 (* ****** ****** *)
 (* ****** ****** *)
