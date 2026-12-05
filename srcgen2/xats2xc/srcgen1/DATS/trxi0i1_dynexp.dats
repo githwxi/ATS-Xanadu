@@ -208,7 +208,6 @@ end//let//end-of-[i1val_aexp(iexp)]
 (* ****** ****** *)
 (* ****** ****** *)
 //
-(*
 fun
 i1val_timp
 ( env0:
@@ -216,32 +215,10 @@ i1val_timp
 , loc0: loc_t
 , i0f0: i0exp
 , timp: t1imp
-  (* impltmp *)): i1val =
+, tmps: timplist): i1val =
 (
-i1val_tnm(loc0, itnm)) where
-{
-//
-val ityp = i0f0.ityp((*0*))
-val itnm = i1tnm_new1(ityp)
-//
-val iins = I1INStimp(i0f0, timp)
-val ilet = I1LETnew1(itnm, iins)
-//
-val (  ) =
-(
-  envi0i1_ilet$insert(env0, ilet) )
-  }(*where*)//end-of-[i1val_timp(env0,...)]
-*)
-//
-fun
-i1val_timp
-( env0:
-! envi0i1
-, loc0: loc_t
-, i0f0: i0exp
-, timp: t1imp): i1val =
-(
-i1val_make_node(loc0,I1Vtimp(i0f0,timp)))
+i1val_make_node(
+  loc0, I1Vtimp(i0f0, timp, tmps)))
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -850,7 +827,8 @@ i0exp_lctn$get(iexp)
 //
 val-
 I0Etimp
-(i0f0, timp) = iexp.node()
+(i0f0
+,timp, tmps) = iexp.node()
 //
 val
 timp =
@@ -859,7 +837,8 @@ timp =
 //
 in//let
 (
-i1val_timp(env0,loc0,i0f0,timp))
+i1val_timp(
+  env0, loc0, i0f0, timp, tmps))
 end where
 {
 //

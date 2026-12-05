@@ -589,6 +589,26 @@ D3Cimplmnt0
 , tias, f3as
 , sres, dexp) = d3cl.node()
 //
+val tempq =
+dimpl_tempq(dimp)
+val tempq =
+(
+if // if
+tempq
+then // then
+envd3i0_tmpsnilq
+(     env0     ) else false)
+//
+in//let
+//
+if // if
+tempq
+then (* if-then *)
+(
+  i0dcl(loc0, I0Dd3ecl(d3cl)))
+else (* if-else *)
+let
+//
 val fias =
 (
   trxd3i0_f3arglst(env0, f3as))
@@ -600,6 +620,8 @@ in//let
 i0dcl_make_node
 ( loc0
 , I0Dimplmnt0(tknd,stmp,dimp,fias,dexp))
+//
+end//let
 //
 end where // end-of-[let]
 {

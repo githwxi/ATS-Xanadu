@@ -455,7 +455,7 @@ f0_implmnt0(3c): dimp = ", dimp)
 //
 in//let
 //
-if
+if // if
 dimpl_tempq(dimp)
 then (* if-then *)
 (

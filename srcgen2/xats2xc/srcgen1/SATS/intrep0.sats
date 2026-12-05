@@ -210,6 +210,8 @@ trcdknd = trcdknd(*0*)
 #typedef d3gualst = list(d3gua)
 #typedef d3clslst = list(d3cls)
 (* ****** ****** *)
+#typedef timplist = list(timpl)
+(* ****** ****** *)
 #typedef d3eclist = list(d3ecl)
 (* ****** ****** *)
 #typedef teqd3exp = $D3E.teqd3exp
@@ -324,7 +326,6 @@ For funsets of i0var
 (* ****** ****** *)
 #typedef i0dclopt = optn(i0dcl)
 #typedef i0dclist = list(i0dcl)
-(* ****** ****** *)
 (* ****** ****** *)
 #typedef i0parsed = i0parsed_tbox
 (* ****** ****** *)
@@ -654,7 +655,9 @@ i0exp_node =
 (* ****** ****** *)
 //
 |I0Etimp of
-(i0exp(*tapp*), t0imp)
+(
+i0exp(*tapp*),
+t0imp(*impl*), timplist)
 //
 (* ****** ****** *)
 //

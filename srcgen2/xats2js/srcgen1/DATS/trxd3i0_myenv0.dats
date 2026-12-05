@@ -26,6 +26,7 @@
 *)
 
 (* ****** ****** *)
+(* ****** ****** *)
 //
 (*
 Author: Hongwei Xi
@@ -41,17 +42,26 @@ Authoremail: gmhwxiATgmailDOTcom
 XATSOPT "./../../.."
 *)
 (* ****** ****** *)
+#include
+"./../../..\
+/HATS/xatsopt_sats.hats"
+#include
+"./../../..\
+/HATS/xatsopt_dpre.hats"
+(* ****** ****** *)
+(* ****** ****** *)
 //
 #staload "./../SATS/intrep0.sats"
 #staload "./../SATS/trxd3i0.sats"
 //
+(* ****** ****** *)
 (* ****** ****** *)
 //
 local
 //
 datavwtp
 envd3i0 =
-ENVD3I0 of ()
+ENVD3I0 of timplist
 #absimpl envd3i0_vtbx = envd3i0
 //
 (* ****** ****** *)
@@ -60,7 +70,7 @@ in//local
 //
 #implfun
 envd3i0_make_nil
-  ((*void*)) = ENVD3I0( (*void*) )
+  ((*void*)) = ENVD3I0(list_nil())
 //
 (* ****** ****** *)
 //
@@ -68,9 +78,58 @@ envd3i0_make_nil
 envd3i0_free_nil
   (  env0  ) =
 (
-case+ env0 of ~ENVD3I0( (*0*) ) => ()
+case+ env0 of ~ENVD3I0( tmps ) => ()
 )
 (*case+*)//end-of-(envd3i0_free_nil(env0))
+//
+(* ****** ****** *)
+//
+#implfun
+envd3i0_timp$pop
+  ( env0 ) =
+let
+val+
+@ENVD3I0
+( !tmps ) = env0
+in//let
+(
+$fold(env0)) where
+{
+val () =
+(
+case-
+tmps of
+list_cons
+( x1, xs ) => (tmps := xs)) }
+end//let
+//
+#implfun
+envd3i0_timp$psh
+(env0, tmp0) =
+let
+val+
+@ENVD3I0(!tmps) = env0
+in//let
+(
+tmps :=
+list_cons(tmp0, tmps); $fold(env0))
+end//let
+//
+(* ****** ****** *)
+//
+#implfun
+envd3i0_tmps$get
+  (  env0  ) =
+let
+val @ENVD3I0(tmps) = env0 in tmps end
+//
+#implfun
+envd3i0_tmpsnilq
+  (  env0  ) =
+let
+val
+@ENVD3I0(tmps) = env0 in list_nilq(tmps)
+end
 //
 (* ****** ****** *)
 //

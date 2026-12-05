@@ -185,6 +185,23 @@ envd3i0_letenv$get
 (* ****** ****** *)
 //
 fun
+envd3i0_timp$pop
+  ( env0: !envd3i0 ): (void)
+fun
+envd3i0_timp$psh
+( env0:
+! envd3i0, timp: timpl): void
+//
+fun
+envd3i0_tmpsnilq
+  ( env0: !envd3i0 ): (bool)
+fun
+envd3i0_tmps$get
+  ( env0: !envd3i0 ): timplist
+//
+(* ****** ****** *)
+//
+fun
 envd3i0_ical$insert
 ( env0:
 ! envd3i0, ical: i0cal): void

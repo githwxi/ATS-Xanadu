@@ -260,7 +260,9 @@ i1val_node =
 (* ****** ****** *)
 //
 |I1Vtimp of
-(i0exp(*tapp*), t1imp)
+(
+i0exp(*tapp*),
+t1imp(*impl*), timplist)
 //
 (* ****** ****** *)
 //

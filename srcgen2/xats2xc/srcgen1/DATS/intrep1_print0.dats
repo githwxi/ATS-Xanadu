@@ -130,9 +130,11 @@ prints("I1Vtnm(",itnm,")")
 (* ****** ****** *)
 (* ****** ****** *)
 //
-|I1Vcon(dcon) =>
+|I1Vcon
+(   dcon   ) =>
 prints("I1Vcon(",dcon,")")
-|I1Vcst(dcst) =>
+|I1Vcst
+(   dcst   ) =>
 prints("I1Vcst(",dcst,")")
 (*
 |I1Vvar(dvar) =>
@@ -140,12 +142,14 @@ prints("I1Vvar(",dvar,")")
 *)
 //
 (* ****** ****** *)
-|I1Vfid(dvar) =>
+|I1Vfid
+(   dvar   ) =>
 prints("I1Vfid(",dvar,")")
 (* ****** ****** *)
 //
 |I1Vtimp
-(i0f0, timp) =>
+(i0f0
+,timp, tmps) =>
 (
 prints(
 "I1Vtimp(",

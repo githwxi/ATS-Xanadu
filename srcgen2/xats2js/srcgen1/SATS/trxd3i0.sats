@@ -72,10 +72,28 @@ i0parsed_of_trxd3i0
 (* ****** ****** *)
 //
 fun
-envd3i0_make_nil(): envd3i0
+envd3i0_make_nil
+  ( (*void*) ): envd3i0
+fun
+envd3i0_free_nil
+  (env0: ~envd3i0 ): void
+//
+(* ****** ****** *)
 //
 fun
-envd3i0_free_nil(envd3i0): void
+envd3i0_timp$pop
+  ( env0: !envd3i0 ): void
+fun
+envd3i0_timp$psh
+( env0:
+! envd3i0, timp: timpl): void
+//
+fun
+envd3i0_tmpsnilq
+  ( env0: !envd3i0 ): (bool)
+fun
+envd3i0_tmps$get
+  ( env0: !envd3i0 ): timplist
 //
 (* ****** ****** *)
 (* ****** ****** *)

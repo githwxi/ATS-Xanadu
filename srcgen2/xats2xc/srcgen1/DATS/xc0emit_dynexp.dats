@@ -80,7 +80,7 @@ XATSOPT "./../../.."
 (* ****** ****** *)
 //
 fun
-fprintln
+endlnfpr
 (filr: FILR): void =
 (
 strn_fprint("\n", filr))//endfun
@@ -112,7 +112,7 @@ strnfpr(filr, "#define ");
 strnfpr(filr, "_i0pat$typ_");
 fprint_lctn2_as_stamp(filr, lctn);
 strnfpr(filr, " ");
-i0typcc0(filr, ityp);fprintln(filr))
+i0typcc0(filr, ityp);endlnfpr(filr))
 end(*let*)//end-of-[i0pat$typcc0(...)]
 //
 (* ****** ****** *)
@@ -133,7 +133,7 @@ strnfpr(filr, "#define ");
 strnfpr(filr, "_i0exp$typ_");
 fprint_lctn2_as_stamp(filr, lctn);
 strnfpr(filr, " ");
-i0typcc0(filr, ityp);fprintln(filr))
+i0typcc0(filr, ityp);endlnfpr(filr))
 end(*let*)//end-of-[i0exp$typcc0(...)]
 //
 (* ****** ****** *)
@@ -216,7 +216,7 @@ filr, "// I0PAT(");
 lctnfpr(filr, lctn);
 strnfpr(filr, "): ");
 i0typcc0
-(filr, ityp); fprintln(filr)
+(filr, ityp); endlnfpr(filr)
 ) where
 {
 //
@@ -345,7 +345,8 @@ let
 //
 val-
 I0Etimp
-(i0f0, timp) = iexp.node()
+(i0f0
+,timp, tmps) = iexp.node()
 //
 in//let
 //
@@ -365,10 +366,24 @@ case+ dopt of
 |optn_cons
 (   dcl0   ) =>
 (
-  i0dcl_timp$xc0emit(dcl0, env0))
+i0dcl_timp$xc0emit
+  (dcl0, iexp(*I0Etimp*), env0))
 )(*case+*)//end-of-[T0IMPallx(...)]
 //
-end(*let*)//end-of-[f0_timp(iexp,env0)]
+end where
+{
+//
+val loc0 = i0exp_lctn$get(iexp)
+val filr = envxcc0_filr$get(env0)
+val nind = envxcc0_nind$get(env0)
+//
+val (  ) =
+(
+nindfpr(filr, nind);
+strnfpr(filr, "// I0Etimp(");
+lctnfpr(filr, loc0);endlnfpr(filr))
+//
+}(*where*)//end-of-[f0_timp(iexp,env0)]
 //
 (* ****** ****** *)
 //
@@ -642,7 +657,7 @@ strnfpr(
 filr, "// I0EXP(");
 lctnfpr(filr, lctn);
 strnfpr(filr, "): ");
-i0typcc0(filr, ityp); fprintln(filr))
+i0typcc0(filr, ityp); endlnfpr(filr))
 end(*let*)//end-of-[f0_otherwise(iexp,env0)]
 //
 (* ****** ****** *)

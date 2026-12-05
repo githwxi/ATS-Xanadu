@@ -222,7 +222,8 @@ i0t0 = i0e0.ityp((*0*))
 //
 val-
 I0Etimp
-(i0e1, timp) = i0e0.node()
+(i0e1
+,timp, tmps) = i0e0.node()
 //
 (*
 val i0e1 =
@@ -235,9 +236,8 @@ val timp =
 //
 in//let
 //
-(
-i0exp(
-loc0, i0t0, I0Etimp(i0e1, timp)))
+i0exp(loc0,
+  i0t0, I0Etimp(i0e1, timp, tmps))
 //
 end(*let*)//end-of-[f0_timp(i0e0,enw0)]
 //
@@ -267,8 +267,8 @@ val i0f0 =
 in//let
 //
 (
-i0exp(
-loc0, i0t0, I0Esapp(i0f0, s2es)))
+i0exp_make_ityp$node
+(loc0, i0t0, I0Esapp(i0f0, s2es)))
 //
 end(*let*)//end-of-[f0_sapp(i0e0,enw0)]
 //
@@ -297,8 +297,8 @@ val i0f0 =
 in//let
 //
 (
-i0exp(
-loc0, i0t0, I0Esapq(i0f0, i0ts)))
+i0exp_make_ityp$node
+(loc0, i0t0, I0Esapq(i0f0, i0ts)))
 //
 end(*let*)//end-of-[f0_sapq(i0e0,enw0)]
 //
@@ -328,8 +328,8 @@ val i0f0 =
 in//let
 //
 (
-i0exp(
-loc0, i0t0, I0Etapp(i0f0, s2es)))
+i0exp_make_ityp$node
+(loc0, i0t0, I0Etapp(i0f0, s2es)))
 //
 end(*let*)//end-of-[f0_tapp(i0e0,enw0)]
 //
@@ -358,8 +358,8 @@ val i0f0 =
 in//let
 //
 (
-i0exp(
-loc0, i0t0, I0Etapq(i0f0, i0js)))
+i0exp_make_ityp$node
+(loc0, i0t0, I0Etapq(i0f0, i0js)))
 //
 end(*let*)//end-of-[f0_tapq(i0e0,enw0)]
 //
@@ -388,7 +388,7 @@ val i0e1 =
 //
 in//let
 (
-i0exp(loc0, i0t0, I0Edap0(i0e1)))
+ i0exp(loc0, i0t0, I0Edap0(i0e1)))
 end(*let*)//end-of-[f0_dap0(i0e0,enw0)]
 //
 (* ****** ****** *)

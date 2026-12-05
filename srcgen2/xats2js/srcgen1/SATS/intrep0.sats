@@ -189,6 +189,8 @@ XATSOPT "./../../.."
 #typedef d3gualst = $D3E.d3gualst
 #typedef d3clslst = $D3E.d3clslst
 (* ****** ****** *)
+#typedef timplist = $D3E.timplist
+(* ****** ****** *)
 #typedef d3eclist = $D3E.d3eclist
 (* ****** ****** *)
 #typedef teqd3exp = $D3E.teqd3exp

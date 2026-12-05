@@ -815,10 +815,16 @@ D3Etimp
 val i0e1 =
 (
   trxd3i0_d3exp(env0, d3e1))
+//
+val (  ) =
+envd3i0_timp$psh(env0,timp)
 val timp =
 (
   trxd3i0_timpl(env0, timp))
-//
+val (  ) =
+(
+  envd3i0_timp$pop(  env0  ))
+//  
 in//let
 (
 i0exp(loc0,I0Etimp(i0e1, timp)))

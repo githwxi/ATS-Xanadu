@@ -163,6 +163,18 @@ dcl0.node() of
 //
 (* ****** ****** *)
 //
+|I0Dextern
+(tknd, dcl1) =>
+(
+  i0dcl_xc0emit(dcl1, env0))
+//
+|I0Dstatic
+(tknd, dcl1) =>
+(
+  i0dcl_xc0emit(dcl1, env0))
+//
+(* ****** ****** *)
+//
 |I0Ddclst0
 (   dcls   ) =>
 let
@@ -472,6 +484,14 @@ in//let
 nindfpr(filr, nind);
 i0typcc0(filr, tres);endlnfpr(filr)
 end(*let*)//end-of-[tresfpr(filr,iexp)]
+//
+val (  ) =
+(
+nindfpr(filr, nind);
+strnfpr(filr, "// I0DCLIMP\n");
+nindfpr(filr, nind);
+strnfpr(filr, "// ");
+loctn_fprint(loc0, filr);endlnfpr(filr))
 //
 val (  ) =
 (
@@ -824,7 +844,7 @@ fias2cc0(
 //
 #implfun
 i0dcl_timp$xc0emit
-(dcl0, env0) =
+(dcl0, timp, env0) =
 (
   i0dcl_xc0emit(dcl0, env0))
 //

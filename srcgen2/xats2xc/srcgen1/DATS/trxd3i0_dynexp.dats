@@ -1214,6 +1214,11 @@ D3Etimp
 //
 val loc0 = d3e0.lctn((*0*))
 val t2p0 = d3e0.styp((*0*))
+//
+val tmps =
+(
+  envd3i0_tmps$get( env0 ))
+//
 val i0t0 =
 (
   s2typ_trxd3i0(t2p0, env0))
@@ -1221,14 +1226,24 @@ val i0t0 =
 val i0e1 = // HX: d2cst
 (
   d3exp_trxd3i0(d3e1, env0))
+//
 val timp =
 (
   timpl_trxd3i0(timp, env0))
+where
+{
+val (  ) =
+(
+  envd3i0_timp$psh(env0,timp))}
 //
 in//let
 //
-i0exp(
-loc0, i0t0, I0Etimp(i0e1, timp))
+(
+i0exp(loc0,
+  i0t0, I0Etimp(i0e1,timp,tmps))
+) where
+{
+val (  ) = envd3i0_timp$pop(env0)}
 //
 end(*let*)//end-of-[f0_timp(d3e0,env0)]
 //
