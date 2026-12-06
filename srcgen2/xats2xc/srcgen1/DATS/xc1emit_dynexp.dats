@@ -678,10 +678,10 @@ val () =
 if retq then () else
 let
 nindfpr(filr, nind);i1tnmcc1(filr, itnm);
-strnfpr(filr, " = ");i1valcc1(filr, ival);endlnfpr(filr)
+strnfpr(filr, " = ");i1valcc1(filr, ival);smclnfpr(filr)
 end//let//end-of-[if(retq)]
 //
-end//let//end-of-[f0_i1tnmcmp(...)]
+end//let//end-of-[f0_i1tnmcmp(itnm,icmp,env0)]
 //
 (* ****** ****** *)
 //

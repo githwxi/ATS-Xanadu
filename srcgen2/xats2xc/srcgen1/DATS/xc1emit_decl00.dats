@@ -714,11 +714,13 @@ val ival =
 i1cmp_ival$get(icmp)
 //
 val filr =
-envxcc1_filr$get(env0)
+(
+  envxcc1_filr$get(env0))
 val nind =
-envxcc1_nind$get(env0)
+(
+  envxcc1_nind$get(env0))
 //
-val () =
+val (  ) =
 (
 nindfpr(filr, nind);
 i0typcc0(filr, ityp);endlnfpr(filr);
@@ -726,8 +728,9 @@ nindfpr(filr, nind);
 i1tnmcc1(filr, itnm);smclnfpr(filr))
 //
 // HX: for computing ival
-val () =
-f0_i1tnmcmp(itnm, icmp, env0)
+val (  ) =
+(
+  f0_i1tnmcmp(itnm, icmp, env0))
 //
 (*
 val () =

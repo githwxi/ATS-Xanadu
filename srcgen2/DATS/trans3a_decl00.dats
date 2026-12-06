@@ -136,12 +136,18 @@ in//let
 case+
 d3cl.node() of
 //
+(* ****** ****** *)
 |D3Cnone0 _ => d3cl
 |D3Cd2ecl _ => d3cl
 |D3Cerrck _ => d3cl
+(* ****** ****** *)
 //
-|D3Cstatic _ => d3cl
-|D3Cextern _ => d3cl
+|D3Cstatic _ =>
+(
+f0_static(env0, d3cl))
+|D3Cextern _ =>
+(
+f0_extern(env0, d3cl))
 //
 (* ****** ****** *)
 //
@@ -194,6 +200,60 @@ end (*let*) // end of [_(*otherwise*)] // temp
 //
 end where
 {
+//
+(* ****** ****** *)
+//
+fun
+f0_static
+( env0
+: !tr3aenv
+, d3cl: d3ecl): d3ecl =
+let
+//
+val-
+D3Cstatic
+(tknd, dcl1) = d3cl.node()
+//
+val dcl1 =
+(
+  trans3a_d3ecl(env0, dcl1))
+//
+in//let
+//
+let
+val loc0 = d3cl.lctn()
+in//let
+d3ecl(loc0, D3Cstatic(tknd, dcl1))
+end//let
+//
+end(*let*)//end-of-[f0_static(env0,d3cl)]
+//
+(* ****** ****** *)
+//
+fun
+f0_extern
+( env0
+: !tr3aenv
+, d3cl: d3ecl): d3ecl =
+let
+//
+val-
+D3Cextern
+(tknd, dcl1) = d3cl.node()
+//
+val dcl1 =
+(
+  trans3a_d3ecl(env0, dcl1))
+//
+in//let
+//
+let
+val loc0 = d3cl.lctn()
+in//let
+d3ecl(loc0, D3Cextern(tknd, dcl1))
+end//let
+//
+end(*let*)//end-of-[f0_extern(env0,d3cl)]
 //
 (* ****** ****** *)
 //
