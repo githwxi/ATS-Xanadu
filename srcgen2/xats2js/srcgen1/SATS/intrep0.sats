@@ -176,6 +176,9 @@ XATSOPT "./../../.."
 #typedef t2jaglst = $D2E.t2jaglst
 //
 (* ****** ****** *)
+#typedef d2cstdcl = $D2E.d2cstdcl
+(* ****** ****** *)
+(* ****** ****** *)
 #typedef d3patlst = $D3E.d3patlst
 (* ****** ****** *)
 #typedef d3explst = $D3E.d3explst
@@ -201,12 +204,15 @@ XATSOPT "./../../.."
 (* ****** ****** *)
 #typedef d3parsed = $D3E.d3parsed
 (* ****** ****** *)
-#typedef d3valdclist = $D3E.d3valdclist
-#typedef d3vardclist = $D3E.d3vardclist
-#typedef d3fundclist = $D3E.d3fundclist
 (* ****** ****** *)
-#typedef d3explstopt = $D3E.d3explstopt
-#typedef d3eclistopt = $D3E.d3eclistopt
+#typedef d2cstdclist = list(d2cstdcl)
+(* ****** ****** *)
+#typedef d3valdclist = list(d3valdcl)
+#typedef d3vardclist = list(d3vardcl)
+#typedef d3fundclist = list(d3fundcl)
+(* ****** ****** *)
+#typedef d3explstopt = optn(d3explst)
+#typedef d3eclistopt = optn(d3eclist)
 (* ****** ****** *)
 (* ****** ****** *)
 //
@@ -791,6 +797,12 @@ I0Dfundclst of
 I0Dimplmnt0 of
 ( token(*knd*)
 , stamp, dimpl, fiarglst, i0exp(*body*))
+//
+(* ****** ****** *)
+|
+I0Ddynconst of
+(
+token(*fnk/vlk*), t2qaglst, d2cstdclist)
 //
 (* ****** ****** *)
 //

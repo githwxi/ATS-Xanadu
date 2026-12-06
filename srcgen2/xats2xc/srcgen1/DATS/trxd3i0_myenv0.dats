@@ -766,9 +766,11 @@ val+
 ENVD3I0(
 d2vstk, trxstk, !tmplst) = env0//whr
 //
+(*
 val () =
 prerrsln("\
 envd3i0_timp$pop: tmplst = ", tmplst)
+*)
 //
 in//let
 (
@@ -794,9 +796,11 @@ val+
 ENVD3I0(
 d2vstk, trxstk, !tmplst) = env0//whr
 //
+(*
 val () =
 prerrsln("\
 envd3i0_timp$psh: tmplst = ", tmplst)
+*)
 //
 in//let
 (
@@ -917,5 +921,7 @@ endloc (*local*) // end-of-[ local(envd3i0_vtbx) ]
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_srcgen2_xats2xc_srcgen1_DATS_trxd3i0_myenv0.dats] *)
+(***********************************************************************)
 (***********************************************************************)
