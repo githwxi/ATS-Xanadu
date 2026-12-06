@@ -171,16 +171,16 @@ case+ tknd of
 //
 |TRCDflt0() =>
 (
-strnfpr(filr, "XC0Tflt0"))
+strnfpr(filr, "XCITflt0"))
 |TRCDbox0() =>
 (
-strnfpr(filr, "XC0Tbox0"))
+strnfpr(filr, "XCITbox0"))
 |TRCDbox1() =>
 (
-strnfpr(filr, "XC0Tbox1"))
+strnfpr(filr, "XCITbox1"))
 |TRCDbox2() =>
 (
-strnfpr(filr, "XC0Tbox2"))
+strnfpr(filr, "XCITbox2"))
 //
 | _(*else*) =>
 (
@@ -215,7 +215,7 @@ s2varcc0(filr, svar))
 (   i0t1   ) =>
 (
 strnfpr(
-filr, "XC0Ttop0(");
+filr, "XCITtop0(");
 i0typcc0
 (filr, i0t1);strnfpr(filr, ")"))
 //
@@ -223,7 +223,7 @@ i0typcc0
 (   i0t1   ) =>
 (
 strnfpr(
-filr, "XC0Ttop1(");
+filr, "XCITtop1(");
 i0typcc0
 (filr, i0t1);strnfpr(filr, ")"))
 //
@@ -291,7 +291,7 @@ f2clknd_fprint(f2cl, filr)
 ,i0ts, tres) =>
 (
 strnfpr
-(filr, "XC0Tfun1(");
+(filr, "XCITfun1(");
 i0typcc0(filr, f2cl);
 strnfpr(filr, ", (");
 f0_npf1_i0ts(0(*npos*), npf1, i0ts);

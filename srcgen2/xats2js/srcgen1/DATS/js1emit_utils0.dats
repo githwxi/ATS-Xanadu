@@ -113,13 +113,13 @@ _(*DATS*)="./../DATS/js1emit.dats"
 //
 (*
 fun
-xsymjs1
+xsymfpr
 ( filr: FILR
 , xsym: symbl): void =
 symbl_fprint(xsym, filr)
 *)
 fun
-xsymjs1
+xsymfpr
 ( filr: FILR
 , xsym: symbl): void =
 let
@@ -143,7 +143,7 @@ in//let
 (
   char_fprint(c0, filr)) end
 }(*where*)
-end(*let*)//endof[xsymjs1(filr,xsym)]
+end(*let*)//endof[xsymfpr(filr,xsym)]
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -210,7 +210,7 @@ name = dcon.name((*0*))
 //
 in//let
 (
-xsymjs1
+xsymfpr
 (filr, name);
 strnfpr(filr, "_");
 fprint_loctn_as_stamp
@@ -253,12 +253,13 @@ fun
 f0_none
 (dcst: d2cst): void =
 let
+//
 val lctn = dcst.lctn((*0*))
 val name = dcst.name((*0*))
 //
 in//let
 (
-xsymjs1
+xsymfpr
 (filr, name);
 strnfpr(filr, "_");
 fprint_loctn_as_stamp(filr,lctn))
@@ -280,7 +281,7 @@ in//let
 (
 case+ gnam of
 |
-_(* else *) => xsymjs1(filr, name))
+_(* else *) => xsymfpr(filr, name))
 end(*let*)//endof[f0_some(dcst,dexp)]
 //
 }(*where*)
@@ -300,7 +301,7 @@ val name = dvar.name((*0*))
 //
 in//let
 (
-xsymjs1
+xsymfpr
 (filr, name);
 strnfpr(filr, "_");
 fprint_loctn_as_stamp
@@ -312,7 +313,7 @@ end(*let*)//endof[d2varjs1(filr,dvar)]
 //
 #implfun
 i1tnmjs1
-( filr,itnm ) =
+(filr, itnm) =
 (
 prints
 ("jsx", "tnm", stmp)) where
