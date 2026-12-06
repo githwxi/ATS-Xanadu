@@ -45,7 +45,7 @@ char_lt
 XATS2JS_char_lt
   (c1, c2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_lt
 (c1: char, c2: char): bool = $extnam()
@@ -61,7 +61,7 @@ char_gt
 XATS2JS_char_gt
   (c1, c2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_gt
 (c1: char, c2: char): bool = $extnam()
@@ -77,7 +77,7 @@ char_eq
 XATS2JS_char_eq
   (c1, c2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_eq
 (c1: char, c2: char): bool = $extnam()
@@ -93,7 +93,7 @@ char_lte
 XATS2JS_char_lte
   (c1, c2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_lte
 (c1: char, c2: char): bool = $extnam()
@@ -109,7 +109,7 @@ char_gte
 XATS2JS_char_gte
   (c1, c2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_gte
 (c1: char, c2: char): bool = $extnam()
@@ -125,7 +125,7 @@ char_neq
 XATS2JS_char_neq
   (c1, c2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_neq
 (c1: char, c2: char): bool = $extnam()
@@ -142,7 +142,7 @@ char_add$sint
 XATS2JS_char_add$sint
   (c1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_add$sint
 (c1: char, i2: sint): char = $extnam()
@@ -158,7 +158,7 @@ char_sub$char
 XATS2JS_char_sub$char
   (c1, c2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_sub$char
 (c1: char, c2: char): sint = $extnam()
@@ -180,7 +180,7 @@ char_print
 XATS2JS_char_print
   ( c0 )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_print(c0: char): void = $extnam()
 }
@@ -199,7 +199,7 @@ sint_make_char(ch) =
 XATS2JS_sint_make_char(ch))
 where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_make_char(ch: char): sint = $extnam()
 }
@@ -216,7 +216,7 @@ char_make_sint(i0) =
 XATS2JS_char_make_sint(i0))
 where
 {
-#extern
+#extern0
 fun
 XATS2JS_char_make_sint(i0: sint): char = $extnam()
 }
@@ -225,5 +225,7 @@ XATS2JS_char_make_sint(i0: sint): char = $extnam()
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_JS_char000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

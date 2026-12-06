@@ -49,7 +49,7 @@ strn_length
 XATS000_strn_length
   ( cs )) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_length
   (cs: strn): nint = $extnam()
@@ -71,7 +71,7 @@ strn_cmp
 XATS000_strn_cmp
   (x1, x2)) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_cmp
 (x1: strn, x2: strn): nint = $extnam()
@@ -93,7 +93,7 @@ strn_print
 XATS000_strn_print
   ( cs )) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_print(cs: strn): void = $extnam()
 }
@@ -109,7 +109,7 @@ $UN.strn_get$at$raw
 XATS000_strn_get$at$raw
   (cs, i0)) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_get$at$raw
   (cs: strn, i0: nint): cgtz = $extnam()
@@ -131,7 +131,7 @@ strn_make_fwork
 XATS000_strn_make_fwork
   (fwork)) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_make_fwork
 ( fwork
@@ -154,7 +154,7 @@ strn_make_env$fwork
 XATS000_strn_make_env$fwork
   (env, fwork)) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_make_env$fwork
 ( env: env
@@ -169,7 +169,7 @@ strn_make1_env$fwork
 XATS000_strn_make1_env$fwork
   (env, fwork)) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_make1_env$fwork
 ( env: !env
@@ -180,5 +180,8 @@ XATS000_strn_make1_env$fwork
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_strn000.dats] *)
 (***********************************************************************)
+(***********************************************************************)
+

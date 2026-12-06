@@ -37,7 +37,7 @@ Authoremail: gmhwxiATgmailDOTcom
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_vt_foritm0$f1un
 {x0:vt}
@@ -45,7 +45,7 @@ XATS2PY_list_vt_foritm0$f1un
 : list_vt(x0)
 , work
 : (~x0) -> void): void
-= $extnam()//extern(./list000.cats)
+= $extnam()//endof(extern(./list000.cats))
 //
 (* ****** ****** *)
 //
@@ -60,12 +60,12 @@ work(x0: ~x0): void =
   foritm$work0<x0>(x0))
 in//let
 XATS2PY_list_vt_foritm0$f1un{x0}(xs, work)
-end(*let*)//end-of-[ list_vt_foritm0<x0>(xs) ]
+end(*let*)//end-of-[list_vt_foritm0<x0>(xs)]
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_vt_forall0$f1un
 {x0:vt}
@@ -75,7 +75,7 @@ XATS2PY_list_vt_forall0$f1un
 : (~x0) -> bool
 , free
 : (~x0) -> void): bool
-= $extnam()//extern(./list000.cats)
+= $extnam()//endof(extern(./list000.cats))
 //
 (* ****** ****** *)
 //
@@ -98,5 +98,7 @@ end(*let*)//end-of-[list_vt_forall0<x0>(xs)]
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3-XANADU/prelude/DATS/CATS/PY/list000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

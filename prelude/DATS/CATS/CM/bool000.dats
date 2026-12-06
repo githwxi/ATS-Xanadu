@@ -45,7 +45,7 @@ bool_lt
 XATS2CM_bool_lt
   (b1, b2)) where
 {
-#extern
+#extern0
 fun
 XATS2CM_bool_lt
 (b1: bool, b2: bool): bool = $extnam()
@@ -61,7 +61,7 @@ bool_gt
 XATS2CM_bool_gt
   (b1, b2)) where
 {
-#extern
+#extern0
 fun
 XATS2CM_bool_gt
 (b1: bool, b2: bool): bool = $extnam()
@@ -77,7 +77,7 @@ bool_eq
 XATS2CM_bool_eq
   (b1, b2)) where
 {
-#extern
+#extern0
 fun
 XATS2CM_bool_eq
 (b1: bool, b2: bool): bool = $extnam()
@@ -93,7 +93,7 @@ bool_lte
 XATS2CM_bool_lte
   (b1, b2)) where
 {
-#extern
+#extern0
 fun
 XATS2CM_bool_lte
 (b1: bool, b2: bool): bool = $extnam()
@@ -109,7 +109,7 @@ bool_gte
 XATS2CM_bool_gte
   (b1, b2)) where
 {
-#extern
+#extern0
 fun
 XATS2CM_bool_gte
 (b1: bool, b2: bool): bool = $extnam()
@@ -125,7 +125,7 @@ bool_neq
 XATS2CM_bool_neq
   (b1, b2)) where
 {
-#extern
+#extern0
 fun
 XATS2CM_bool_neq
 (b1: bool, b2: bool): bool = $extnam()
@@ -138,7 +138,7 @@ XATS2CM_bool_neq
 <(*tmp*)>
 bool_print(b0) =
 (
-if b0
+if (b0)
 then strn_print<>("true")
 else strn_print<>("false"))//end(impl)
 //
@@ -146,5 +146,7 @@ else strn_print<>("false"))//end(impl)
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_CM_bool000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

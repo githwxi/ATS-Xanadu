@@ -55,7 +55,7 @@ a1sz_length
 XATS2JS_a1sz_length
  {a}{n}( A )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_a1sz_length
 {a:vt}
@@ -74,7 +74,7 @@ a1sz_lget$at
 XATS2JS_a1sz_lget$at
   (A, i)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_a1sz_lget$at
 {a:vt}
@@ -91,7 +91,7 @@ a1sz_lset$at
 XATS2JS_a1sz_lset$at
   (f | A, i, x)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_a1sz_lset$at
 {a:vt}
@@ -115,7 +115,7 @@ a1sz_make_none
 XATS2JS_a1sz_make_none
   ( asz )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_a1sz_make_none
 {n:nat}
@@ -133,7 +133,7 @@ a1sz_make_ncpy
 XATS2JS_a1sz_make_ncpy
   (n, x)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_a1sz_make_ncpy
 {a:t0}(n:nint, x:a): a1sz(a) = $extnam()
@@ -149,7 +149,7 @@ a1sz_make_nfun
 XATS2JS_a1sz_make_nfun
   (n, f)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_a1sz_make_nfun
 {a:vt}
@@ -172,7 +172,7 @@ a1sz_make_fwork
 XATS2JS_a1sz_make_fwork
   (fwork)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_a1sz_make_fwork
 { x0:vt }
@@ -185,5 +185,7 @@ fwork:
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_JS_axsz000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

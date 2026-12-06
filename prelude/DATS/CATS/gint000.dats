@@ -45,7 +45,7 @@ sint_neg
 XATS000_sint_neg
   ( i1 )) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_neg
 (i1: sint): sint = $extnam() }
@@ -61,7 +61,7 @@ sint_lt$sint
 XATS000_sint_lt$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_lt$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -75,7 +75,7 @@ sint_gt$sint
 XATS000_sint_gt$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_gt$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -89,7 +89,7 @@ sint_eq$sint
 XATS000_sint_eq$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_eq$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -105,7 +105,7 @@ sint_lte$sint
 XATS000_sint_lte$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_lte$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -119,7 +119,7 @@ sint_gte$sint
 XATS000_sint_gte$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_gte$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -133,7 +133,7 @@ sint_neq$sint
 XATS000_sint_neq$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_neq$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -150,7 +150,7 @@ sint_add$sint
 XATS000_sint_add$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_add$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -164,7 +164,7 @@ sint_sub$sint
 XATS000_sint_sub$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_sub$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -178,7 +178,7 @@ sint_mul$sint
 XATS000_sint_mul$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_mul$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -192,7 +192,7 @@ sint_div$sint
 XATS000_sint_div$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_div$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -206,7 +206,7 @@ sint_mod$sint
 XATS000_sint_mod$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_mod$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -228,7 +228,7 @@ sint_print
 XATS000_sint_print
   ( i0 )) where
 {
-#extern
+#extern0
 fun
 XATS000_sint_print(i0: sint): void = $extnam()
 }
@@ -237,5 +237,7 @@ XATS000_sint_print(i0: sint): void = $extnam()
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_gint000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

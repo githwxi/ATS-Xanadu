@@ -45,7 +45,7 @@ strn_length
 XATS2PY_strn_length
   ( cs )) where
 {
-#extern
+#extern0
 fun
 XATS2PY_strn_length
   (cs: strn): nint = $extnam()
@@ -62,7 +62,7 @@ strn_cmp
 XATS2PY_strn_cmp
   (x1, x2)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_strn_cmp
 (x1: strn, x2: strn): nint = $extnam()
@@ -79,7 +79,7 @@ strn_print
 XATS2PY_strn_print
   ( cs )) where
 {
-#extern
+#extern0
 fun
 XATS2PY_strn_print(cs: strn): void = $extnam()
 }
@@ -100,7 +100,7 @@ XATS2PY_strn_get$at$raw
 (     cs   ,   i0     ))
 where
 {
-#extern
+#extern0
 fun
 XATS2PY_strn_get$at$raw
 (    cs: strn, i0: nint    ): char = $extnam()
@@ -110,5 +110,7 @@ XATS2PY_strn_get$at$raw
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3-XANADU/prelude/DATS/CATS/PY/strn000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

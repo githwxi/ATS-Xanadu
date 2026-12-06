@@ -45,7 +45,7 @@ bool_assert$errmsg
 XATS2JS_bool_assert$errmsg
   (cond, emsg)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_bool_assert$errmsg
 (cond: bool, emsg: strn): void = $extnam()
@@ -55,5 +55,7 @@ XATS2JS_bool_assert$errmsg
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_JS_gdbg000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

@@ -143,7 +143,7 @@ Thu 05 Sep 2024 11:11:27 AM EDT
 <(*tmp*)>
 bool_print(b0) =
 (
-if b0
+if (b0)
 then strn_print<>("true")
 else strn_print<>("false"))//end(impl)
 //

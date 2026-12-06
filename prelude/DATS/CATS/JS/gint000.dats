@@ -45,7 +45,7 @@ sint_neg
 XATS2JS_sint_neg
   ( i1 )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_neg
 (i1: sint): sint = $extnam() }
@@ -61,7 +61,7 @@ sint_lt$sint
 XATS2JS_sint_lt$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_lt$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -75,7 +75,7 @@ sint_gt$sint
 XATS2JS_sint_gt$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_gt$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -89,7 +89,7 @@ sint_eq$sint
 XATS2JS_sint_eq$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_eq$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -105,7 +105,7 @@ sint_lte$sint
 XATS2JS_sint_lte$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_lte$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -119,7 +119,7 @@ sint_gte$sint
 XATS2JS_sint_gte$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_gte$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -133,7 +133,7 @@ sint_neq$sint
 XATS2JS_sint_neq$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_neq$sint
 (i1: sint, i2: sint): bool = $extnam()
@@ -150,7 +150,7 @@ sint_add$sint
 XATS2JS_sint_add$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_add$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -164,7 +164,7 @@ sint_sub$sint
 XATS2JS_sint_sub$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_sub$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -178,7 +178,7 @@ sint_mul$sint
 XATS2JS_sint_mul$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_mul$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -192,7 +192,7 @@ sint_div$sint
 XATS2JS_sint_div$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_div$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -206,7 +206,7 @@ sint_mod$sint
 XATS2JS_sint_mod$sint
   (i1, i2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_mod$sint
 (i1: sint, i2: sint): sint = $extnam()
@@ -228,7 +228,7 @@ sint_print
 XATS2JS_sint_print
   ( i0 )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_print(i0: sint): void = $extnam()
 }
@@ -252,7 +252,7 @@ sint_to$uint
 XATS2JS_sint_to$uint
   ( i0 )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_sint_to$uint
   (i0: sint): uint = $extnam() }
@@ -265,7 +265,7 @@ uint_to$sint
 XATS2JS_uint_to$sint
   ( u0 )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_uint_to$sint
   (u0: uint): sint = $extnam() }
@@ -280,7 +280,7 @@ uint_print
 XATS2JS_uint_print
   ( u0 )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_uint_print(u0: uint): void = $extnam()
 }
@@ -291,7 +291,7 @@ XATS2JS_uint_print(u0: uint): void = $extnam()
 <(*tmp*)>
 uint_pre(u0) =
 XATS2JS_uint_pre(u0) where
-{ #extern
+{ #extern0
   fun
   XATS2JS_uint_pre(u0: uint): uint = $extnam() }
 //
@@ -299,7 +299,7 @@ XATS2JS_uint_pre(u0) where
 <(*tmp*)>
 uint_suc(u0) =
 XATS2JS_uint_suc(u0) where
-{ #extern
+{ #extern0
   fun
   XATS2JS_uint_suc(u0: uint): uint = $extnam() }
 //
@@ -309,7 +309,7 @@ XATS2JS_uint_suc(u0) where
 <(*tmp*)>
 uint_lnot(u0) =
 XATS2JS_uint_lnot(u0) where
-{ #extern
+{ #extern0
   fun
   XATS2JS_uint_lnot(u0: uint): uint = $extnam() }
 //
@@ -323,7 +323,7 @@ uint_ladd
 XATS2JS_uint_ladd
   (u1, u2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_uint_ladd(u1: uint, u2: uint): uint = $extnam()
 }
@@ -336,7 +336,7 @@ uint_lmul
 XATS2JS_uint_lmul
   (u1, u2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_uint_lmul(u1: uint, u2: uint): uint = $extnam()
 }
@@ -349,7 +349,7 @@ uint_lneq
 XATS2JS_uint_lneq
   (u1, u2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_uint_lneq(u1: uint, u2: uint): uint = $extnam()
 }
@@ -358,5 +358,7 @@ XATS2JS_uint_lneq(u1: uint, u2: uint): uint = $extnam()
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_JS_gint000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

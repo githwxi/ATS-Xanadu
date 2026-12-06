@@ -45,7 +45,7 @@ bool_assert$errmsg
 XATS2PY_bool_assert$errmsg
   (cond, emsg)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_bool_assert$errmsg
 (cond: bool, emsg: strm): void = $extnam()
@@ -55,5 +55,7 @@ XATS2PY_bool_assert$errmsg
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3-XANADU/prelude/DATS/CATS/PY/gdbg000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

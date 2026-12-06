@@ -37,7 +37,7 @@ Authoremail: gmhwxiATgmailDOTcom
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun<>
 strn_sint$parse$fwork
 ( rep0: strn
@@ -62,7 +62,7 @@ strn_sint$parse$fwork
 XATS000_strn_sint$parse$fwork
   (rep0, work)) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_sint$parse$fwork
 (rep0: strn, work:(sint)->void): void = $extnam()
@@ -70,7 +70,7 @@ XATS000_strn_sint$parse$fwork
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun<>
 strn_dflt$parse$fwork
 ( rep0: strn
@@ -95,7 +95,7 @@ strn_dflt$parse$fwork
 XATS000_strn_dflt$parse$fwork
   (rep0, work)) where
 {
-#extern
+#extern0
 fun
 XATS000_strn_dflt$parse$fwork
 (rep0: strn, work:(dflt)->void): void = $extnam()
@@ -105,5 +105,7 @@ XATS000_strn_dflt$parse$fwork
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_gbas000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

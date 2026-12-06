@@ -64,7 +64,7 @@ a0rf_lget
 XATS2PY_a0rf_lget
   ( A )) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a0rf_lget
 {a:vt}
@@ -81,7 +81,7 @@ a0rf_lset
 XATS2PY_a0rf_lset
   (f | A, x)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a0rf_lset
 {a:vt}
@@ -100,7 +100,7 @@ a0rf_make_1val
 XATS2PY_a0rf_make_1val
   ( x1 )) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a0rf_make_1val
 {a:vt}( x1: a ): a0rf(a) = $extnam()
@@ -117,7 +117,7 @@ a1rf_lget$at
 XATS2PY_a1rf_lget$at
   (A, i)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1rf_lget$at
 {a:vt}
@@ -134,7 +134,7 @@ a1rf_lset$at
 XATS2PY_a1rf_lset$at
   (f | A, i, x)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1rf_lset$at
 {a:vt}
@@ -153,7 +153,7 @@ a1rf_make_ncpy
 XATS2PY_a1rf_make_ncpy
   (n, x)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1rf_make_ncpy
 {a:t0}(n:nint, x:a): a1rf(a) = $extnam()
@@ -169,7 +169,7 @@ a1rf_make_nfun
 XATS2PY_a1rf_make_nfun
   (n, f)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1rf_make_nfun
 {a:vt}
@@ -180,5 +180,7 @@ XATS2PY_a1rf_make_nfun
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3-XANADU/prelude/DATS/CATS/PY/axrf000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

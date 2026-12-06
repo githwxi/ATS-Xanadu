@@ -62,7 +62,7 @@ strn_length
 XATS2JS_strn_length
   ( cs )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_strn_length
   (cs: strn): nint = $extnam()
@@ -84,7 +84,7 @@ strn_cmp
 XATS2JS_strn_cmp
   (x1, x2)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_strn_cmp
 (x1: strn, x2: strn): nint = $extnam()
@@ -106,7 +106,7 @@ strn_print
 XATS2JS_strn_print
   ( cs )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_strn_print(cs: strn): void = $extnam()
 }
@@ -128,7 +128,7 @@ XATS2JS_strn_get$at$raw
 (     cs   ,   i0     ))
 where
 {
-#extern
+#extern0
 fun
 XATS2JS_strn_get$at$raw
 (    cs: strn, i0: nint    ): char = $extnam()
@@ -146,7 +146,7 @@ XATS2JS_strn_fset$at$raw
 (    cs,   i0,   c0    ))
 where
 {
-#extern
+#extern0
 fun
 XATS2JS_strn_fset$at$raw
 (cs: strn, i0: nint, c0: cgtz): strn = $extnam()
@@ -157,5 +157,7 @@ XATS2JS_strn_fset$at$raw
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_JS_strn000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

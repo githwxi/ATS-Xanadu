@@ -55,7 +55,7 @@ a1sz_length
 XATS2PY_a1sz_length
  {a}{n}( A )) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1sz_length
 {a:vt}
@@ -74,7 +74,7 @@ a1sz_lget$at
 XATS2PY_a1sz_lget$at
   (A, i)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1sz_lget$at
 {a:vt}
@@ -91,7 +91,7 @@ a1sz_lset$at
 XATS2PY_a1sz_lset$at
   (f | A, i, x)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1sz_lset$at
 {a:vt}
@@ -110,7 +110,7 @@ a1sz_make_ncpy
 XATS2PY_a1sz_make_ncpy
   (n, x)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1sz_make_ncpy
 {a:t0}(n:nint, x:a): a1sz(a) = $extnam()
@@ -126,7 +126,7 @@ a1sz_make_nfun
 XATS2PY_a1sz_make_nfun
   (n, f)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1sz_make_nfun
 {a:vt}
@@ -149,7 +149,7 @@ a1sz_make_fwork
 XATS2PY_a1sz_make_fwork
   (fwork)) where
 {
-#extern
+#extern0
 fun
 XATS2PY_a1sz_make_fwork
 { x0:vt }
@@ -162,5 +162,7 @@ fwork:
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3-XANADU/prelude/DATS/CATS/PY/axsz000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

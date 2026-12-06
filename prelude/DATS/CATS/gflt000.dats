@@ -44,7 +44,7 @@ g_si<dflt>
 XATS000_si2dflt
   ( i1 )) where
 {
-#extern
+#extern0
 fcast
 XATS000_si2dflt
 (i1: sint): dflt = $extnam() }
@@ -60,7 +60,7 @@ dflt_neg
 XATS000_dflt_neg
   ( f1 )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_neg
 (f1: dflt): dflt = $extnam() }
@@ -75,7 +75,7 @@ dflt_abs
 XATS000_dflt_abs
   ( f1 )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_abs
 (f1: dflt): dflt = $extnam() }
@@ -91,7 +91,7 @@ dflt_sqrt
 XATS000_dflt_sqrt
   ( f1 )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_sqrt
 (f1: dflt): dflt = $extnam() }
@@ -106,7 +106,7 @@ dflt_cbrt
 XATS000_dflt_cbrt
   ( f1 )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_cbrt
 (f1: dflt): dflt = $extnam() }
@@ -122,7 +122,7 @@ dflt_lt$dflt
 XATS000_dflt_lt$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_lt$dflt
 (f1: dflt, f2: dflt): bool = $extnam()
@@ -136,7 +136,7 @@ dflt_gt$dflt
 XATS000_dflt_gt$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_gt$dflt
 (f1: dflt, f2: dflt): bool = $extnam()
@@ -150,7 +150,7 @@ dflt_eq$dflt
 XATS000_dflt_eq$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_eq$dflt
 (f1: dflt, f2: dflt): bool = $extnam()
@@ -166,7 +166,7 @@ dflt_lte$dflt
 XATS000_dflt_lte$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_lte$dflt
 (f1: dflt, f2: dflt): bool = $extnam()
@@ -180,7 +180,7 @@ dflt_gte$dflt
 XATS000_dflt_gte$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_gte$dflt
 (f1: dflt, f2: dflt): bool = $extnam()
@@ -194,7 +194,7 @@ dflt_neq$dflt
 XATS000_dflt_neq$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_neq$dflt
 (f1: dflt, f2: dflt): bool = $extnam()
@@ -211,7 +211,7 @@ dflt_add$dflt
 XATS000_dflt_add$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_add$dflt
 (f1: dflt, f2: dflt): dflt = $extnam()
@@ -225,7 +225,7 @@ dflt_sub$dflt
 XATS000_dflt_sub$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_sub$dflt
 (f1: dflt, f2: dflt): dflt = $extnam()
@@ -239,7 +239,7 @@ dflt_mul$dflt
 XATS000_dflt_mul$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_mul$dflt
 (f1: dflt, f2: dflt): dflt = $extnam()
@@ -253,7 +253,7 @@ dflt_div$dflt
 XATS000_dflt_div$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_div$dflt
 (f1: dflt, f2: dflt): dflt = $extnam()
@@ -267,7 +267,7 @@ dflt_mod$dflt
 XATS000_dflt_mod$dflt
   (f1, f2)) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_mod$dflt
 (f1: dflt, f2: dflt): dflt = $extnam()
@@ -289,7 +289,7 @@ dflt_print
 XATS000_dflt_print
   ( f0 )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_print(f0: dflt): void = $extnam()
 }
@@ -310,7 +310,7 @@ dflt_ceil
 XATS000_dflt_ceil
   ( df )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_ceil(df: dflt): dflt = $extnam()
 }
@@ -323,7 +323,7 @@ dflt_floor
 XATS000_dflt_floor
   ( df )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_floor(df: dflt): dflt = $extnam()
 }
@@ -336,7 +336,7 @@ dflt_round
 XATS000_dflt_round
   ( df )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_round(df: dflt): dflt = $extnam()
 }
@@ -349,7 +349,7 @@ dflt_trunc
 XATS000_dflt_trunc
   ( df )) where
 {
-#extern
+#extern0
 fun
 XATS000_dflt_trunc(df: dflt): dflt = $extnam()
 }
@@ -358,5 +358,7 @@ XATS000_dflt_trunc(df: dflt): dflt = $extnam()
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_gflt000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

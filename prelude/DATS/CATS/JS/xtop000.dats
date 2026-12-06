@@ -45,7 +45,7 @@ console = console_type
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun<>
 console_log
 {t0:t0}(x0: t0): void
@@ -58,7 +58,7 @@ console_log
 XATS2JS_console_log
   ( x0 )) where
 {
-#extern
+#extern0
 fun
 XATS2JS_console_log
 {t0:t0}(x0: t0): void = $extnam()
@@ -67,11 +67,11 @@ XATS2JS_console_log
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun<>
 the_print_store_log(): void
 //
-#extern
+#extern0
 fun<>
 the_print_store_flush(): strn
 //
@@ -92,7 +92,7 @@ the_print_store_flush
 XATS2JS_the_print_store_flush
   ((*void*))) where
 {
-#extern
+#extern0
 fun
 XATS2JS_the_print_store_flush(): strn = $extnam()
 }
@@ -101,5 +101,7 @@ XATS2JS_the_print_store_flush(): strn = $extnam()
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_JS_xtop000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

@@ -44,7 +44,7 @@ g_tostr<x0>(x0) =
 XATS2JS_g_tostr(x0)
 ) where
 {
-#extern
+#extern0
 fun
 XATS2JS_g_tostr
 {x0:t0}(x0: x0): strn = $extnam()
@@ -53,7 +53,7 @@ XATS2JS_g_tostr
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun<>
 strn_sint$parse$fwork
 ( rep0: strn
@@ -78,7 +78,7 @@ strn_sint$parse$fwork
 XATS2JS_strn_sint$parse$fwork
   (rep0, work)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_strn_sint$parse$fwork
 (rep0: strn, work:(sint)->void): void = $extnam()
@@ -86,7 +86,7 @@ XATS2JS_strn_sint$parse$fwork
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun<>
 strn_dflt$parse$fwork
 ( rep0: strn
@@ -111,7 +111,7 @@ strn_dflt$parse$fwork
 XATS2JS_strn_dflt$parse$fwork
   (rep0, work)) where
 {
-#extern
+#extern0
 fun
 XATS2JS_strn_dflt$parse$fwork
 (rep0: strn, work:(dflt)->void): void = $extnam()
@@ -121,5 +121,7 @@ XATS2JS_strn_dflt$parse$fwork
 (* ****** ****** *)
 //
 (***********************************************************************)
+(***********************************************************************)
 (* end of [ATS3/XANADU_prelude_DATS_CATS_JS_gbas000.dats] *)
+(***********************************************************************)
 (***********************************************************************)

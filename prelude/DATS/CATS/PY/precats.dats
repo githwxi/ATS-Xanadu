@@ -58,14 +58,14 @@ Already inside
 [xats2py_py1emit.py]!
 *)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_nil
 {a:t0}
 ((*0*)): optn(a) = $extnam()
 #implfun
 XATS2PY_optn_nil() = optn_nil()
-#extern
+#extern0
 fun
 XATS2PY_optn_cons
 {a:t0}
@@ -78,7 +78,7 @@ XATS2PY_optn_cons(x0) = optn_cons(x0)
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_nilq
 {a:t0}
@@ -90,7 +90,7 @@ XATS2PY_optn_nilq(xs) =
 case+ xs of
 |optn_nil() => true |optn_cons _ => false)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_consq
 {a:t0}
@@ -104,7 +104,7 @@ case+ xs of
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_head$raw
 {a:t0}
@@ -115,7 +115,7 @@ XATS2PY_optn_head$raw(xs) =
 (
 case- xs of optn_cons(x0) => (x0))
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_uncons$raw
 {a:t0}
@@ -137,14 +137,14 @@ Already inside
 [xats2py_py1emit.py]!
 *)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_nil
 {a:t0}
 ((*0*)): list(a) = $extnam()
 #implfun
 XATS2PY_list_nil() = list_nil()
-#extern
+#extern0
 fun
 XATS2PY_list_cons
 {a:t0}
@@ -159,7 +159,7 @@ XATS2PY_list_cons(x1,xs) = list_cons(x1,xs)
 (* ****** ****** *)
 //
 //
-#extern
+#extern0
 fun
 XATS2PY_list_nilq
 {a:t0}
@@ -171,7 +171,7 @@ XATS2PY_list_nilq(xs) =
 case+ xs of
 |list_nil() => true |list_cons _ => false)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_consq
 {a:t0}
@@ -185,7 +185,7 @@ case+ xs of
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_head$raw
 {a:t0}
@@ -199,7 +199,7 @@ case- xs of list_cons(x1, xs) => (x1))
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_lazy_make_f0un
 {a:t0}
@@ -211,7 +211,7 @@ XATS2PY_lazy_make_f0un(f0) = $lazy(f0())
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_nil
 {a:t0}
@@ -219,7 +219,7 @@ XATS2PY_strmcon_nil
 #implfun
 XATS2PY_strmcon_nil() = strmcon_nil()
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_cons
 {a:t0}
@@ -230,7 +230,7 @@ XATS2PY_strmcon_cons(x1,xs) = strmcon_cons(x1,xs)
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_nilq
 {a:t0}
@@ -242,7 +242,7 @@ XATS2PY_strmcon_nilq(xs) =
 case+ xs of
 |strmcon_nil() => true |strmcon_cons _ => false)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_consq
 {a:t0}
@@ -256,7 +256,7 @@ case+ xs of
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_head$raw
 {a:t0}
@@ -284,14 +284,14 @@ Already inside
 [xats2py_py1emit.py]!
 *)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_vt_nil
 {a:vt}
 ((*0*)): optn_vt(a) = $extnam()
 #implfun
 XATS2PY_optn_vt_nil() = optn_vt_nil()
-#extern
+#extern0
 fun
 XATS2PY_optn_vt_cons
 {a:vt}
@@ -303,7 +303,7 @@ XATS2PY_optn_vt_cons(x0) = optn_vt_cons(x0)
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_vt_nilq1
 {a:vt}
@@ -315,7 +315,7 @@ XATS2PY_optn_vt_nilq1(xs) =
 case+ xs of
 |optn_vt_nil()=>true|optn_vt_cons(x0)=>false)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_vt_consq1
 {a:vt}
@@ -329,7 +329,7 @@ case+ xs of
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_vt_head$raw0
 {a:vt}
@@ -340,7 +340,7 @@ XATS2PY_optn_vt_head$raw0(xs) =
 (
 case- xs of ~optn_vt_cons(x0) => (x0))
 //
-#extern
+#extern0
 fun
 XATS2PY_optn_vt_uncons$raw0
 {a:vt}
@@ -362,14 +362,14 @@ Already inside
 [xats2py_py1emit.py]!
 *)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_vt_nil
 {a:vt}
 ((*0*)): list_vt(a) = $extnam()
 #implfun
 XATS2PY_list_vt_nil() = list_vt_nil()
-#extern
+#extern0
 fun
 XATS2PY_list_vt_cons
 {a:vt}
@@ -382,7 +382,7 @@ XATS2PY_list_vt_cons(x1,xs) = list_vt_cons(x1,xs)
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_vt_nilq1
 {a:vt}
@@ -394,7 +394,7 @@ XATS2PY_list_vt_nilq1(xs) =
 case+ xs of
 |list_vt_nil()=>true|list_vt_cons _ => false)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_vt_consq1
 {a:vt}
@@ -408,7 +408,7 @@ case+ xs of
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_vt_head$raw1
 {a:vt}
@@ -425,7 +425,7 @@ let
 val x1 =
 $UN.datacopy(x1) in $UN.enlinear(x1) end)
 //
-#extern
+#extern0
 fun
 XATS2PY_list_vt_tail$raw0
 {a:vt}
@@ -443,7 +443,7 @@ list_vt_cons
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_lazy_vt_eval
 {a:vt}
@@ -452,7 +452,7 @@ XATS2PY_lazy_vt_eval
 #implfun
 XATS2PY_lazy_vt_eval(lz) = $eval(lz)
 //
-#extern
+#extern0
 fun
 XATS2PY_lazy_vt_free
 {a:vt}
@@ -463,7 +463,7 @@ XATS2PY_lazy_vt_free(lz) = $free(lz)
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_lazy_vt_make_f0un
 {a:vt}
@@ -475,7 +475,7 @@ XATS2PY_lazy_vt_make_f0un(f0) = $llazy(f0())
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_vt_nil
 {a:vt}
@@ -483,7 +483,7 @@ XATS2PY_strmcon_vt_nil
 #implfun
 XATS2PY_strmcon_vt_nil() = strmcon_vt_nil()
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_vt_cons
 {a:vt}
@@ -495,7 +495,7 @@ XATS2PY_strmcon_vt_cons
 XATS2PY_strmcon_vt_cons(x1,xs) = strmcon_vt_cons(x1,xs)
 //
 //
-#extern
+#extern0
 fun
 XATS2PY_strxcon_vt_cons
 {a:vt}
@@ -508,7 +508,7 @@ XATS2PY_strxcon_vt_cons(x1,xs) = strxcon_vt_cons(x1,xs)
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_vt_nilq1
 {a:vt}
@@ -520,7 +520,7 @@ XATS2PY_strmcon_vt_nilq1(xs) =
 case+ xs of
 |strmcon_vt_nil()=>true|strmcon_vt_cons _ =>false)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_vt_consq1
 {a:vt}
@@ -534,7 +534,7 @@ case+ xs of
 //
 (* ****** ****** *)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_vt_head$raw1
 {a:vt}
@@ -551,7 +551,7 @@ let
 val x1 =
 $UN.datacopy(x1) in $UN.enlinear(x1) end)
 //
-#extern
+#extern0
 fun
 XATS2PY_strmcon_vt_tail$raw0
 {a:vt}
@@ -571,7 +571,7 @@ strmcon_vt_cons
 (*
 HX: no failure!
 *)
-#extern
+#extern0
 fun
 XATS2PY_strxcon_vt_head$raw1
 {a:vt}
@@ -591,7 +591,7 @@ $UN.datacopy(x1) in $UN.enlinear(x1) end)
 (*
 HX: no failure!
 *)
-#extern
+#extern0
 fun
 XATS2PY_strxcon_vt_tail$raw0
 {a:vt}
