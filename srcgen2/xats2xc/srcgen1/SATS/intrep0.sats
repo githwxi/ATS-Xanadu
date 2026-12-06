@@ -657,7 +657,7 @@ i0exp_node =
 |I0Etimp of
 (
 i0exp(*tapp*),
-t0imp(*impl*), timplist)
+t0imp(*impl*), d3explst)
 //
 (* ****** ****** *)
 //

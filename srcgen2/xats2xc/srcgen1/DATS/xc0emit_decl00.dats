@@ -108,7 +108,29 @@ loctn_fprint(loc0,filr))//endfun
 (* ****** ****** *)
 //
 fun
-tlamscc0
+i0tmpfpr
+(
+filr: FILR,
+i0f0: i0exp): void =
+let
+val loc0 = i0f0.lctn()
+in//let
+fprint_lctn1_as_stamp(filr,loc0)
+end//let
+//
+fun
+t3mpsfpr
+(
+filr: FILR,
+tmps: d3explst): void =
+(
+fprint_t3mps_as_stamp(filr,tmps))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
+tlamsfpr
 (filr: FILR
 ,npos: nint
 ,ityp: i0typ): nint =
@@ -118,7 +140,7 @@ ityp.node() of
 |I0Tlam1
 (s2vs, i0t1) =>
 (
-tlamscc0
+tlamsfpr
 (filr, npos, i0t1))
 where{
 val npos =
@@ -233,10 +255,12 @@ f0_dclenv
 dcl0: i0dcl,
 env0: !envxcc0): void =
 let
+//
 val-
 I0Ddclenv
 (dcl1, i0ws) = dcl0.node()
-in
+//
+in//let
 //
 (
 case+ i0ws of
@@ -245,7 +269,7 @@ i0dcl_xc0emit(dcl1, env0)
 |list_cons _ =>
 i0dclenv_xc0emit(dcl1, i0ws, env0))
 //
-end(*let*)//end-of-[f0_dclenv(dcl0,i0ws)]
+end(*let*)//end-of-[f0_dclenv(dcl0,env0)]
 //
 (* ****** ****** *)
 //
@@ -267,7 +291,7 @@ in
 i0dclsub_xc0emit(dcl1, svts, env0))
 *)
 //
-end(*let*)//end-of-[f0_tmpsub(dcl0,i0ws)]
+end(*let*)//end-of-[f0_tmpsub(dcl0,env0)]
 //
 (* ****** ****** *)
 //
@@ -310,7 +334,7 @@ val (  ) =
 strnfpr(filr, "(")
 val npos =
 (
-  tlamscc0(filr,0(*n*),ityp))
+  tlamsfpr(filr,0(*n*),ityp))
 val (  ) = strnfpr(filr, ")") }
 | _
 (*otherwise*) => (    (*void*)    ) );
@@ -692,6 +716,8 @@ in//let
 case+
 dcl0.node() of
 //
+(* ****** ****** *)
+//
 |I0Dfundclst _ =>
 (
   f0_fundclst(dcl0, i0ws, env0))
@@ -700,6 +726,7 @@ dcl0.node() of
 (
   f0_implmnt0(dcl0, i0ws, env0))
 //
+(* ****** ****** *)
 |
 _(*otherwise*) => i0dcl_xc0emit(dcl0, env0)
 //
@@ -844,9 +871,164 @@ fias2cc0(
 //
 #implfun
 i0dcl_timp$xc0emit
-(dcl0, timp, env0) =
 (
-  i0dcl_xc0emit(dcl0, env0))
+dcl0, itmp, env0) =
+let
+//
+(* ****** ****** *)
+//
+fun
+f0_dclenv
+(
+dcl0: i0dcl,
+env0: !envxcc0): void =
+let
+//
+val-
+I0Ddclenv
+(dcl1, i0ws) = dcl0.node()
+//
+in//let
+//
+(
+case+ i0ws of
+|list_nil() =>
+i0dcl_timp$xc0emit
+(
+  dcl1, itmp(*I0Etimp*), env0)
+|list_cons _ =>
+i0dclenv_timp$xc0emit
+(
+  dcl1, itmp(*I0Etimp*), i0ws, env0))
+//
+end(*let*)//end-of-[f0_dclenv(dcl0,env0)]
+//
+(* ****** ****** *)
+//
+fun
+f0_tmpsub
+(
+dcl0: i0dcl,
+env0: !envxcc0): void =
+let
+val-
+I0Dtmpsub
+(svts, dcl1) = dcl0.node()
+in
+//
+(
+i0dcl_timp$xc0emit(dcl1, itmp, env0))
+//
+end(*let*)//end-of-[f0_tmpsub(dcl0,env0)]
+//
+(* ****** ****** *)
+//
+fun
+f0_implmnt0
+(
+dcl0: i0dcl,
+env0: !envxcc0): void =
+(
+i0exp_xc0emit(iexp, env0))
+where
+{
+//
+val loc0 =
+  dcl0.lctn((*void*))
+//
+val filr =
+(
+  envxcc0_filr$get(env0))
+val nind =
+(
+  envxcc0_nind$get(env0))
+//
+val-
+I0Dimplmnt0
+( lvl0
+, tknd, stmp
+, dimp, fias
+, iexp, i0vs) = dcl0.node()
+//
+(*
+val (  ) =
+prerrsln("\
+f0_implmnt0(xcc0): dcl0 = ", dcl0)
+val (  ) =
+prerrsln("\
+f0_implmnt0(xcc0): i0vs = ", i0vs)
+*)
+//
+fun
+tresfpr
+(filr: FILR
+,iexp: i0exp): void =
+let
+val
+tres =
+i0exp_ityp$get(iexp)
+in//let
+nindfpr(filr, nind);
+i0typcc0(filr, tres);endlnfpr(filr)
+end(*let*)//end-of-[tresfpr(filr,iexp)]
+//
+val (  ) =
+(
+nindfpr(filr, nind);
+strnfpr(filr, "// I0DCLIMP\n");
+nindfpr(filr, nind);
+strnfpr(filr, "// ");
+loctn_fprint(loc0, filr);endlnfpr(filr))
+//
+val (  ) =
+(
+tresfpr(filr, iexp);
+nindfpr(filr, nind);
+dicstcc0(filr, dimp);strnfpr(filr, "_");
+i0tmpfpr(filr, i0f0);t3mpsfpr(filr, tmps);endlnfpr(filr);
+fias1cc0(filr, nind, fias);smclnfpr(filr))
+//
+}(*where*)//end-of-[f0_implmnt0(dcl0,env0)]
+//
+(* ****** ****** *)
+//
+in//let
+//
+case+
+dcl0.node() of
+//
+(* ****** ****** *)
+//
+|I0Ddclenv _ => f0_dclenv(dcl0, env0)
+//
+|I0Dtmpsub _ => f0_tmpsub(dcl0, env0)
+//
+(* ****** ****** *)
+//
+|I0Dimplmnt0 _ => f0_implmnt0(dcl0, env0)
+//
+(* ****** ****** *)
+//
+|
+_(*otherwise*) => i0dcl_xc0emit(dcl0, env0)
+//
+end where
+{
+//
+(* ****** ****** *)
+//
+val-
+I0Etimp
+(i0f0, timp, tmps) = itmp.node((*0*))
+//
+(* ****** ****** *)
+//
+val () =
+prerrsln("i0dcl_timp$xc0emit: dcl0 = ", dcl0)
+//
+(* ****** ****** *)
+//
+}(*where*)//end(i0dcl_timp$xc0emit(dcl0,i0ws,env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)

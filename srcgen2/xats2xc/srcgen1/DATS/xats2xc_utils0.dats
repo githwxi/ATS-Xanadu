@@ -69,6 +69,9 @@ Authoremail: gmhwxiATgmailDOTcom
 #staload // D2E =
 "./../../../SATS/dynexp2.sats"
 //
+#staload // D3E =
+"./../../../SATS/dynexp3.sats"
+//
 #staload // XGL =
 "./../../../SATS/xglobal.sats"
 //
@@ -307,36 +310,76 @@ end(*let*)//end-of-[d2varfpr(filr,dvar)]
 //
 #implfun
 fprint_lctn1_as_stamp
-  (out, loc) =
+  (out0, loc0) =
 (
   prints(nbeg)) where
 {
 //
   #impltmp
-  g_print$out<>() = out
+  g_print$out<>() = out0
 //
-  val pbeg = loc.pbeg()
+  val pbeg = loc0.pbeg()
   val nbeg = postn_get_ntot(pbeg)
 //
-}(*where*) // end of [fprint_lctn1_as_stamp]
+}(*where*) // end-of-[fprint_lctn1_as_stamp]
 //
 #implfun
 fprint_lctn2_as_stamp
-  (out, loc) =
+  (out0, loc0) =
 (
 prints(nbeg, "$", nend)
 ) where
 {
 //
   #impltmp
-  g_print$out<>() = out
+  g_print$out<>() = out0
 //
-  val pbeg = loc.pbeg()
+  val pbeg = loc0.pbeg()
   val nbeg = postn_get_ntot(pbeg)
-  val pend = loc.pend()
+  val pend = loc0.pend()
   val nend = postn_get_ntot(pend)
 //
-}(*where*) // end of [fprint_lctn2_as_stamp]
+}(*where*) // end-of-[fprint_lctn2_as_stamp]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+fprint_t3mps_as_stamp
+  (out0, tmps) =
+(
+  loop(tmps)) where
+{
+//
+#impltmp
+g_print$out
+< (*void*) >
+( (*void*) ) = out0
+//
+fun
+loop
+(
+tmps: d3explst): void =
+(
+case+ tmps of
+|
+list_nil
+( (*void*) ) => ()
+|
+list_cons
+(tmp1, tmps) =>
+(
+prints
+("$", tot1); loop(tmps)
+) where
+{
+//
+  val loc1 = tmp1.lctn()
+  val beg1 = loc1.pbeg()
+  val tot1 = postn_get_ntot(beg1) }
+)(*case+*)//end-of-[loop(   tmps   )]
+//
+}(*where*) // end-of-[fprint_t3mps_as_stamp]
 //
 (* ****** ****** *)
 (* ****** ****** *)

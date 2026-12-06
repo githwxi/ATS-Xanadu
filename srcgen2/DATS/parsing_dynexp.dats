@@ -3053,11 +3053,16 @@ let
 end
 //
 |
-_(*non-RBRACE/ENDWHR*) =>
+_(*otherwise*) => tkend_WHERE_cons1(tok)
+(*
+HX-2026-12-05:
+Sat Dec  5 06:08:26 PM EST 2026
+The error is to be reported by pread00!
 let
 val () =
 (err := e00 + 1) in tkend_WHERE_cons1(tok)
 end
+*)
 end (*let*) // end of [p1_tkend_WHERE(buf,err)]
 //
 (* ****** ****** *)
@@ -3090,13 +3095,14 @@ list_cons
 ( d0c0
 , p1_d0eclseq_WHERE(buf, err)) where
 {
+//
 val d0c0 =
 d0eclseq_WHERE(twhr, topt, d0cs, tend) }
 //
 end
 | _(* non-T_WHERE *) => list_nil((*void*))
 //
-end(*let*)//end(pseq_d0eclseq_WHERE(buf,err))
+end(*let*)//end-of-(p1_d0eclseq_WHERE(buf,err))
 
 (* ****** ****** *)
 (* ****** ****** *)

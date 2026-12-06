@@ -142,6 +142,28 @@ dicstcc1
 (* ****** ****** *)
 (* ****** ****** *)
 //
+fun
+i0tmpfpr
+(
+filr: FILR,
+i0f0: i0exp): void =
+let
+val loc0 = i0f0.lctn()
+in//let
+fprint_lctn1_as_stamp(filr,loc0)
+end//let
+//
+fun
+t3mpsfpr
+(
+filr: FILR,
+tmps: d3explst): void =
+(
+fprint_t3mps_as_stamp(filr,tmps))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 #implfun
 xtrcdcc1
 (filr, tknd) =
@@ -348,10 +370,10 @@ val dcst = timp.dcst()
 //
 in//let
 //
-d2cstcc1
-(filr, dcst);
-strnfpr(filr, "_");
-fprint_lctn1_as_stamp(filr,loc0)
+d2cstcc1(
+filr, dcst);strnfpr(filr, "_");
+i0tmpfpr(
+filr, i0f0);t3mpsfpr(filr, tmps)
 //
 end(*let*)//end-of-[I1Vtimp(...)]
 //

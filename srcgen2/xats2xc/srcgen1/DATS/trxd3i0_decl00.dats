@@ -650,6 +650,27 @@ D3Cimplmnt0
 , tias, f3as
 , sres, dexp) = d3cl.node()
 //
+val tempq =
+dimpl_tempq(dimp)
+val tempq =
+(
+if // if
+tempq
+then // then
+envd3i0_tmpsnilq
+(     env0     ) else false
+)
+//
+in//let
+//
+if // if
+tempq
+then//then
+(
+i0dcl(
+  loc0, I0Dd3ecl(  d3cl  )))
+else let//else
+//
 val lvl0 =
 (
   envd3i0_getlvl0(  env0  ))
@@ -665,10 +686,10 @@ envd3i0_ical$insert
 //
 val fias =
 (
-f3arglst_trxd3i0(f3as, env0))
+  f3ags_trxd3i0(f3as, env0))
 val iexp =
 (
-  d3rex_trxd3i0( dexp, env0 ))
+  d3rex_trxd3i0(dexp, env0))
 //
 val i0vs =
 (
@@ -706,8 +727,13 @@ I0Dimplmnt0(lvl0,
 tknd, stmp, dimp, fias, iexp, i0vs)))
 end//let
 //
-end where // end-of-[f0_implmnt0(d3cl,env0)]
+end//let//else//end-of-[if(tempq)]
+//
+end where//end-of-[f0_implmnt0(d3cl,env0)]
 {
+//
+#define f3ags_trxd3i0 f3arglst_trxd3i0
+//
 (*
 //
 val loc0 = d3cl.lctn((*void*))

@@ -215,7 +215,7 @@ i1val_timp
 , loc0: loc_t
 , i0f0: i0exp
 , timp: t1imp
-, tmps: timplist): i1val =
+, tmps: d3explst): i1val =
 (
 i1val_make_node(
   loc0, I1Vtimp(i0f0, timp, tmps)))

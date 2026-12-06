@@ -1941,7 +1941,7 @@ val dcls =
 pread00_d0eclseq_WHERE(dcls, err)
 //
 in//let
-if
+if // if
 (err=e00)
 then (d0e) else
 d0exp_where_errck(d0e.lctn(),d0e1,dcls)
@@ -3225,7 +3225,8 @@ pread00_d0eclseq_WHERE
 case- dcls of
 |
 d0eclseq_WHERE
-(tbeg, topt, d0cs, tend) =>
+(tbeg
+,topt, d0cs, tend) =>
 let
 //
 val e00 = err
@@ -3278,14 +3279,16 @@ pread00_d0eclseq_WHERE: tend = ", tend)
 //
 }(*where*)//(*case+*)//end-of-[ val(  ) ]
 //
-in
-if
+in//let
+//
+if // if
 (err=e00)
 then (dcls)
 else
 (
   d0eclseq_WHERE(tbeg, topt, d0cs, tend))
 endlet // end of [d0eclseq_WHERE(_,_,_,_)]
+//
 ) (*case+*)//end(pread00_d0eclseq_WHERE(dcls,err))
 //  
 (* ****** ****** *)

@@ -993,11 +993,13 @@ in//let
 case+
 dcl0.node() of
 //
-|
-I1Dfundclst _ =>
+(* ****** ****** *)
+//
+|I1Dfundclst _ =>
 (
   f0_fundclst(dcl0, i0ws, env0))
 //
+(* ****** ****** *)
 |
 _(*otherwise*) => i1dcl_xc1emit(dcl0, env0)
 //

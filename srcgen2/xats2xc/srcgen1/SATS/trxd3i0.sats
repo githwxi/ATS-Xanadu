@@ -190,14 +190,14 @@ envd3i0_timp$pop
 fun
 envd3i0_timp$psh
 ( env0:
-! envd3i0, timp: timpl): void
+! envd3i0, t3mp: d3exp): void
 //
 fun
 envd3i0_tmpsnilq
   ( env0: !envd3i0 ): (bool)
 fun
 envd3i0_tmps$get
-  ( env0: !envd3i0 ): timplist
+  ( env0: !envd3i0 ): d3explst
 //
 (* ****** ****** *)
 //

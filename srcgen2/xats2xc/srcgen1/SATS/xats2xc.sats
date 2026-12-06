@@ -171,6 +171,10 @@ fun
 fprint_lctn2_as_stamp
 (filr: FILR, lctn: loctn): void
 //
+fun
+fprint_t3mps_as_stamp
+(filr:FILR, tmps:d3explst): void
+//
 (* ****** ****** *)
 (* ****** ****** *)
 //

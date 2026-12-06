@@ -192,7 +192,7 @@ i0dcl_xc0emit(
 fun
 i0dcl_timp$xc0emit(
   idcl: i0dcl
-, iexp: i0exp, env0: !envxcc0): void
+, itmp: i0exp, env0: !envxcc0): void
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -235,6 +235,12 @@ i0dclenv_xc0emit(
   dcl0: i0dcl,
   i0ws: i0varlst, env0: !envxcc0): void
 //
+fun
+i0dclenv_timp$xc0emit(
+  idcl: i0dcl,
+  itmp: i0exp,
+  i0ws: i0varlst, env0: !envxcc0): void  
+//  
 (* ****** ****** *)
 (* ****** ****** *)
 //

@@ -145,7 +145,7 @@ envd3i0 =
 ENVD3I0 of
 (
 d2vstk,
-trxstk, timplist)
+trxstk, d3explst)
 #absimpl envd3i0_vtbx = envd3i0
 //
 (* ****** ****** *)
@@ -404,15 +404,19 @@ ENVD3I0
 envd3i0_free_nil
   (  env0  ) =
 let
+//
 val+
 ENVD3I0
 (
 ! d2vstk
 , trxstk
 , tmplst) = env0
+//
 val nerr =
 stkmap_poptop0(d2vstk)
+//
 in//let
+//
 (
 stkmap_free_nil(d2vstk)
 ;
@@ -422,6 +426,7 @@ val+ ~
 ENVD3I0(
 d2vstk, trxstk, tmplst) = env0
 }(*where*)
+//
 end(*let*)//end-of-(envd3i0_free_nil())
 //
 (* ****** ****** *)
@@ -601,8 +606,8 @@ trxstk_getlvl0(trxstk))
 where
 {
 val+
-ENVD3I0
-(d2vstk, trxstk, tmplst) = env0 }//whr
+ENVD3I0(
+d2vstk, trxstk, tmplst) = env0 }//whr
 (*where*)//end-of-(envd3i0_getlvl0(env0))
 //
 #implfun
@@ -613,8 +618,8 @@ trxstk_getbvk0(trxstk))
 where
 {
 val+
-ENVD3I0
-(d2vstk, trxstk, tmplst) = env0 }//whr
+ENVD3I0(
+d2vstk, trxstk, tmplst) = env0 }//whr
 (*where*)//end-of-(envd3i0_getbvk0(env0))
 //
 #implfun
@@ -625,8 +630,8 @@ trxstk_getical(trxstk))
 where
 {
 val+
-ENVD3I0
-(d2vstk, trxstk, tmplst) = env0 }//whr
+ENVD3I0(
+d2vstk, trxstk, tmplst) = env0 }//whr
 (*where*)//end-of-(envd3i0_getbvk0(env0))
 //
 (* ****** ****** *)
@@ -702,8 +707,8 @@ where
 {
 //
 val+
-ENVD3I0
-(d2vstk, trxstk, tmplst) = env0//whr
+ENVD3I0(
+d2vstk, trxstk, tmplst) = env0//whr
 //
 }(*where*)//end-of-(envd3i0_lamenv$get(...))
 //
@@ -717,8 +722,8 @@ where
 {
 //
 val+
-ENVD3I0
-(d2vstk, trxstk, tmplst) = env0//whr
+ENVD3I0(
+d2vstk, trxstk, tmplst) = env0//whr
 //
 }(*where*)//end-of-(envd3i0_letenv$get(...))
 //
@@ -732,8 +737,8 @@ envd3i0_tmps$get
   tmplst) where
 {
 val+
-ENVD3I0
-(d2vstk, trxstk, tmplst) = env0//whr
+ENVD3I0(
+d2vstk, trxstk, tmplst) = env0//whr
 }(*where*)//end-of-[envd3i0_tmps$get(...)]
 //
 (* ****** ****** *)
@@ -746,8 +751,8 @@ list_nilq(tmplst))
 where
 {
 val+
-ENVD3I0
-(d2vstk, trxstk, tmplst) = env0//whr
+ENVD3I0(
+d2vstk, trxstk, tmplst) = env0//whr
 }(*where*)//end-of-[envd3i0_tmpsnilq(...)]
 //
 (* ****** ****** *)
@@ -756,17 +761,26 @@ ENVD3I0
 envd3i0_timp$pop
   (  env0  ) =
 let
+//
 val+
-ENVD3I0
-(d2vstk, trxstk, !tmplst) = env0//whr
+ENVD3I0(
+d2vstk, trxstk, !tmplst) = env0//whr
+//
+val () =
+prerrsln("\
+envd3i0_timp$pop: tmplst = ", tmplst)
+//
 in//let
 (
   $fold(env0)) where
 {
 val () =
 (
-case- !tmplst of
-| list_cons(x1, xs) => (tmplst := xs))
+case-
+tmplst of
+|list_cons
+(tmp1, tmps) => (tmplst := tmps))//val
+}
 end(*let*)//end-of-[envd3i0_timp$pop(...)]
 //
 (* ****** ****** *)
@@ -775,16 +789,23 @@ end(*let*)//end-of-[envd3i0_timp$pop(...)]
 envd3i0_timp$psh
   (env0, tmp0) =
 let
+//
 val+
-ENVD3I0
-(d2vstk, trxstk, !tmplst) = env0//whr
+ENVD3I0(
+d2vstk, trxstk, !tmplst) = env0//whr
+//
+val () =
+prerrsln("\
+envd3i0_timp$psh: tmplst = ", tmplst)
+//
 in//let
 (
   $fold(env0)) where
 {
 val () =
 (
-  tmplst := list_cons(tmp0, tmplst)) }
+  tmplst := list_cons( tmp0, tmplst ))
+}
 end(*let*)//end-of-[envd3i0_timp$psh(...)]
 //
 (* ****** ****** *)
@@ -800,8 +821,8 @@ where
 {
 //
 val+
-ENVD3I0
-(d2vstk, !trxstk, tmplst) = env0//whr
+ENVD3I0(
+d2vstk, !trxstk, tmplst) = env0//whr
 //
 }(*where*)//end-of-(envd3i0_ical$insert(...))
 //
@@ -818,8 +839,8 @@ where
 {
 //
 val+
-ENVD3I0
-(d2vstk, !trxstk, tmplst) = env0//whr
+ENVD3I0(
+d2vstk, !trxstk, tmplst) = env0//whr
 //
 }(*where*)//end-of-(envd3i0_i0vs$insert(...))
 //
@@ -866,8 +887,8 @@ stkmap_insert$any
 val sym1 = dvar.unam()
 //
 val+
-ENVD3I0
-(!d2vstk, trxstk, tmplst) = ( env0 )
+ENVD3I0(
+!d2vstk, trxstk, tmplst) = ( env0 )
 }(*where*)//end-of-(envd3i0_dvar$insert(...))
 //
 (* ****** ****** *)
@@ -882,8 +903,8 @@ where
 {
 //
 val+
-ENVD3I0
-(d2vstk, !trxstk, tmplst) = ( env0 )
+ENVD3I0(
+d2vstk, !trxstk, tmplst) = ( env0 )
 //
 }(*where*)//end-of-(envd3i0_denv$insert(...))
 //
