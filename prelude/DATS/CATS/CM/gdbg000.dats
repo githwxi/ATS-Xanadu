@@ -48,7 +48,7 @@ XATS2CM_bool_assert$errmsg
 #extern0
 fun
 XATS2CM_bool_assert$errmsg
-(cond: bool, emsg: strm): void = $extnam()
+(cond: bool, emsg: strn): void = $extnam()
 }
 //
 (* ****** ****** *)
