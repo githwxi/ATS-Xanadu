@@ -176,8 +176,6 @@ XATSOPT "./../../.."
 #typedef t2jaglst = $D2E.t2jaglst
 //
 (* ****** ****** *)
-#typedef d2cstdcl = $D2E.d2cstdcl
-(* ****** ****** *)
 (* ****** ****** *)
 #typedef d3patlst = $D3E.d3patlst
 (* ****** ****** *)
@@ -204,8 +202,6 @@ XATSOPT "./../../.."
 (* ****** ****** *)
 #typedef d3parsed = $D3E.d3parsed
 (* ****** ****** *)
-(* ****** ****** *)
-#typedef d2cstdclist = list(d2cstdcl)
 (* ****** ****** *)
 #typedef d3valdclist = list(d3valdcl)
 #typedef d3vardclist = list(d3vardcl)
@@ -769,41 +765,30 @@ I0Dinclude of
 (* ****** ****** *)
 (* ****** ****** *)
 //
-|
-I0Ddyninit of (token, g1exp)
-|
-I0Dextcode of (token, g1exp)
+|I0Ddyninit of (token, g1exp)
+|I0Dextcode of (token, g1exp)
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
-|
-I0Dvaldclst of
+|I0Dvaldclst of
 (token(*VAL(vlk)*), i0valdclist)
-|
-I0Dvardclst of
+|I0Dvardclst of
 (token(*VAR(vlk)*), i0vardclist)
 //
 (* ****** ****** *)
 //
-|
-I0Dfundclst of
-( token(*FUN(fnk)*)
-, t2qaglst, d2cstlst, i0fundclist)
+|I0Dfundclst of
+(token(*FUN(fnk)*)
+,t2qaglst, d2cstlst, i0fundclist)
 //
 (* ****** ****** *)
 //
-|
-I0Dimplmnt0 of
-( token(*knd*)
-, stamp, dimpl, fiarglst, i0exp(*body*))
+|I0Dimplmnt0 of
+(token(*knd*)
+,stamp, dimpl, fiarglst, i0exp(*body*))
 //
 (* ****** ****** *)
-|
-I0Ddynconst of
-(
-token(*fnk/vlk*), t2qaglst, d2cstdclist)
-//
 (* ****** ****** *)
 //
 |I0Dnone0 of ((*0*)) |I0Dnone1 of (d3ecl)

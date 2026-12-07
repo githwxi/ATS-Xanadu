@@ -198,6 +198,7 @@ trcdknd = trcdknd(*0*)
 #typedef t2iaglst = list(t2iag)
 #typedef t2jaglst = list(t2jag)
 (* ****** ****** *)
+(* ****** ****** *)
 #typedef d3patlst = list(d3pat)
 #typedef l3d3plst = list(l3d3p)
 (* ****** ****** *)
@@ -214,6 +215,9 @@ trcdknd = trcdknd(*0*)
 (* ****** ****** *)
 #typedef d3eclist = list(d3ecl)
 (* ****** ****** *)
+(* ****** ****** *)
+#typedef d2cstdcl = $D2E.d2cstdcl
+(* ****** ****** *)
 #typedef teqd3exp = $D3E.teqd3exp
 (* ****** ****** *)
 #typedef d3valdcl = $D3E.d3valdcl
@@ -221,6 +225,9 @@ trcdknd = trcdknd(*0*)
 #typedef d3fundcl = $D3E.d3fundcl
 (* ****** ****** *)
 #typedef d3parsed = $D3E.d3parsed
+(* ****** ****** *)
+(* ****** ****** *)
+#typedef d2cstdclist = list(d2cstdcl)
 (* ****** ****** *)
 #typedef d3valdclist = list(d3valdcl)
 #typedef d3vardclist = list(d3vardcl)
@@ -1151,6 +1158,11 @@ I0Dinclude of
 (sint(*lvl0*)
 ,token(*knd*)
 ,stamp, dimpl, fiarglst, i0exp, i0varlst)
+//
+(* ****** ****** *)
+//
+|I0Ddynconst of
+(token(*fnk/vlk*), t2qaglst, d2cstdclist)
 //
 (* ****** ****** *)
 (* ****** ****** *)

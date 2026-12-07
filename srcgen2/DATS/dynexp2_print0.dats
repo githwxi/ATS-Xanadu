@@ -1091,6 +1091,8 @@ D2Cfundclst
 print("D2Cfundclst(");
 prints(tknd,";",tqas,";",d2cs,";",d2fs,")"))
 //
+(* ****** ****** *)
+//
 |
 D2Cimplmnt0
 (tknd
@@ -1113,22 +1115,23 @@ print("D2Cimplmnt1(");
 prints(tknd,";",sqas,";",tqas,";");
 prints(dqid,";",tias,";",farg,";",sres,";",body,")"))
 *)
+(* ****** ****** *)
 //
-|
-D2Cexcptcon
+|D2Cexcptcon
 ( d1cl , d2cs ) =>
 prints("D2Cexcptcon(",d1cl,";",d2cs,")")
-|
-D2Cdatatype
+|D2Cdatatype
 ( d1cl , s2cs ) =>
 prints("D2Cdatatype(",d1cl,";",s2cs,")")
 //
-|
-D2Cdynconst
+(* ****** ****** *)
+//
+|D2Cdynconst
 (tknd,tqas,d2cs) =>
 prints
 ("D2Cdynconst(",tknd,";",tqas,";",d2cs,")")
 //
+(* ****** ****** *)
 (* ****** ****** *)
 //
 |
@@ -1137,6 +1140,7 @@ D2Cnone0((*0*)) => prints("D2Cnone0(", ")")
 |D2Cnone1(d1cl) => prints("D2Cnone1(", d1cl, ")")
 |D2Cnone2(d2cl) => prints("D2Cnone2(", d2cl, ")")
 //
+(* ****** ****** *)
 (* ****** ****** *)
 //
 (*

@@ -1103,6 +1103,16 @@ prints(fias, ";", iexp, ";", i0vs, ")"))
 (* ****** ****** *)
 (* ****** ****** *)
 //
+|I0Ddynconst
+(tknd
+,tqas, d2cs) =>
+(
+prints("D2Cdynconst(");
+prints(tknd, ";", tqas, ";", d2cs, ")"))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 |I0Dnone0() =>
 let
 val
