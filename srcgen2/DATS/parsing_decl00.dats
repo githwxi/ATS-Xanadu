@@ -904,7 +904,11 @@ T_SRP_STAVAL() => let
 //
   val tknd = tok
   val (  ) = buf.skip1()
+(*
   val dcl0 = p1_dynconst(buf, err)
+*)
+  val f00 = 0
+  val dcl0 = fp_d0ecl(f00,buf,err)
   val lres = tknd.lctn()+dcl0.lctn()
 in//let
 (
@@ -920,7 +924,11 @@ T_SRP_EXTVAL() => let
 //
   val tknd = tok
   val (  ) = buf.skip1()
+(*
   val dcl0 = p1_dynconst(buf, err)
+*)
+  val f00 = 0
+  val dcl0 = fp_d0ecl(f00,buf,err)
   val lres = tknd.lctn()+dcl0.lctn()
 in//let
 (

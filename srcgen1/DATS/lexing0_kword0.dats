@@ -594,9 +594,22 @@ val () = myins("#nonfix", T_SRP_NONFIX)
 //
 val () = myins("#static", T_SRP_STATIC)
 val () = myins("#extern", T_SRP_EXTERN)
+(*
+val () = myins("#staval", T_SRP_STAVAL)
+val () = myins("#extval", T_SRP_EXTVAL)
+*)
 //
 val () = myins("#define", T_SRP_DEFINE)
 val () = myins("#macdef", T_SRP_MACDEF)
+//
+(* ****** ****** *)
+//
+val () = myins("#static0", T_SRP_STAVAL)
+val () = myins("#extern0", T_SRP_EXTVAL)
+val () = myins("#static1", T_SRP_STATIC)
+val () = myins("#extern1", T_SRP_EXTERN)
+//
+(* ****** ****** *)
 //
 val () = myins("#include", T_SRP_INCLUDE)
 (*

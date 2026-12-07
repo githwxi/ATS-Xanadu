@@ -3427,12 +3427,6 @@ local
 
 (* ****** ****** *)
 //
-(*
-static
-fun
-p_dynconst : parser(d0ecl)
-*)
-//
 static
 fun
 p_d0cstdecl: parser(d0cstdecl)
@@ -3491,8 +3485,8 @@ p_d0cstdeclseq_AND
 (
 //
 list_vt2t
-(pstar_AND_fun
- {d0cstdecl}(buf, err, p_d0cstdecl))
+(
+pstar_AND_fun{d0cstdecl}(buf,err,p_d0cstdecl))
 //
 ) (* end of [p_d0cstdeclseq_AND] *)
 //
@@ -3948,12 +3942,32 @@ end // end of [local]
 //
 (* ****** ****** *)
 //
+(*
+extern
+fun
+p_dynconst:
+( tok: token
+, buf:
+& tokbuf >> _): d0ecl
+*)
 extern
 fun
 ptok_dynconst
 ( tok: token
-, buf: &tokbuf >> _
+, buf:
+& tokbuf >> _
 , err: &int >> _): d0ecl
+//
+(*
+implement
+p_dynconst
+(buf, err) =
+let
+val tok = buf.get1()
+in//let
+ptok_dynconst(tok, buf, err)
+end//let//end-of-(p_dynconst)
+*)
 //
 implement
 ptok_dynconst
@@ -4360,10 +4374,6 @@ T_SRP_EXTERN() => let
 //
   val () = buf.incby1()
 //
-(*
-  val d0c =
-    p_d0ecl_sta(buf, err)
-*)
   val d0c =
     fp_d0ecl(f0, buf, err)
   // end of [val]
@@ -4372,6 +4382,40 @@ in
 err := e0;
 d0ecl_make_node(loc_res, D0Cextern(tok, d0c))
 end // end of [T_SRP_EXTERN]
+//
+(* ****** ****** *)
+//
+|
+T_SRP_STAVAL() => let
+//
+  val () = buf.incby1()
+//
+  val f0 = 0    
+  val d0c =
+    fp_d0ecl(f0, buf, err)
+  // end of [val]
+  val loc_res = loc+d0c.loc()
+in
+err := e0;
+d0ecl_make_node(loc_res, D0Cstatic(tok, d0c))
+end // end of [T_SRP_STAVAL]
+//
+|
+T_SRP_EXTVAL() => let
+//
+  val () = buf.incby1()
+//
+  val f0 = 0    
+  val d0c =
+    fp_d0ecl(f0, buf, err)
+  // end of [val]
+  val loc_res = loc+d0c.loc()
+in
+err := e0;
+d0ecl_make_node(loc_res, D0Cextern(tok, d0c))
+end // end of [T_SRP_EXTVAL]
+//
+(* ****** ****** *)
 //
 |
 T_SRP_DEFINE() => let

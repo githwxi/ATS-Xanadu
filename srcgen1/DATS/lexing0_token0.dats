@@ -355,8 +355,12 @@ case+ tnd of
 | T_SRP_FIXITY(knd) =>
   fprint!(out, "#FIXIXTY(", knd, ")")
 //
+(* ****** ****** *)
 | T_SRP_STATIC() => fprint(out, "#STATIC")
 | T_SRP_EXTERN() => fprint(out, "#EXTERN")
+| T_SRP_STAVAL() => fprint(out, "#STAVAL")
+| T_SRP_EXTVAL() => fprint(out, "#EXTVAL")
+(* ****** ****** *)
 //
 | T_SRP_DEFINE() => fprint(out, "#DEFINE")
 | T_SRP_MACDEF() => fprint(out, "#MACDEF")
@@ -646,8 +650,12 @@ case+ tnd of
 | T_SRP_FIXITY(knd) =>
   fprint!(out, "#fixity(", knd, ")")
 //
+(* ****** ****** *)
 | T_SRP_STATIC() => fprint(out, "#static")
 | T_SRP_EXTERN() => fprint(out, "#extern")
+| T_SRP_STAVAL() => fprint(out, "#staval")
+| T_SRP_EXTVAL() => fprint(out, "#extval")
+(* ****** ****** *)
 //
 | T_SRP_DEFINE() => fprint!(out, "#define")
 | T_SRP_MACDEF() => fprint!(out, "#macdef")
