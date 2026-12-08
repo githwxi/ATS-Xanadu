@@ -462,6 +462,7 @@ F2ENV
 endloc (*local*) // end-of-[ local(f2env) ]
 //
 (* ****** ****** *)
+(* ****** ****** *)
 //
 local
 //
@@ -509,7 +510,8 @@ the_d2var_stamp_new
 endloc(*local*)//end-of[the_d2var_stamp_new]
 //
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 (* ****** ****** *)
@@ -840,9 +842,10 @@ end (*let*) // end-of-[d2con_make_idtp]
 (* ****** ****** *)
 //
 end (*local*) // end-of-[local(d2con_tbox)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 (* ****** ****** *)
@@ -1115,9 +1118,10 @@ D2CST
 end (*let*) // end-of-[d2cst_make_idtp]
 //
 end (*local*) // end-of-[local(d2cst_tbox)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 (* ****** ****** *)
@@ -1288,10 +1292,10 @@ D2VAR
 end (*let*) // end-of-[d2var_new2_name]
 //
 end (*local*) // end-of-[local(d2var_tbox)]
-
+//
 (* ****** ****** *)
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1359,7 +1363,8 @@ end (*let*) // end-of-[d2pat_set_styp]
 (* ****** ****** *)
 //
 endloc (*local*) // end-of-[local(d2pat)]
-
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 local
@@ -1431,7 +1436,8 @@ end (*let*) // end-of-[d2exp_set_styp]
 endloc (*local*) // end-of-[local(d2exp)]
 //
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1469,9 +1475,9 @@ val+
 end (*let*) // end-of-[d2rpt_set_dpat]
 //
 endloc (*local*) // end-of-[local(d2rpt)]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1509,9 +1515,10 @@ val+
 end (*let*) // end-of-[d2rxp_set_dexp]
 //
 endloc (*local*) // end-of-[local(d2rxp)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1540,9 +1547,10 @@ let
 end
 //
 endloc (*local*) // end-of-[local(f2arg)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1571,9 +1579,9 @@ let
 end
 //
 endloc (*local*) // end-of-[local(d2gua)]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1602,9 +1610,9 @@ let
 end
 //
 endloc (*local*) // end-of-[local(d2gpt)]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1633,7 +1641,8 @@ let
 end
 //
 endloc (*local*) // end-of-[local(d2cls)]
-
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 #implfun
@@ -1648,7 +1657,7 @@ d2ecl_make_node
 (d2cl.lctn(),D2Cnone1(d2cl))
 //
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1676,9 +1685,10 @@ let
 end
 //
 endloc (*local*) // end-of-[local(d2ecl)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1710,9 +1720,9 @@ s2qag_make_s2vs
 ( loc0 , s2vs ) = S2QAG(loc0, s2vs)
 //
 end (*local*) // end-of-[local(s2qag)]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1744,9 +1754,10 @@ t2qag_make_s2vs
 ( loc0 , s2vs ) = T2QAG(loc0, s2vs)
 //
 end (*local*) // end-of-[local(t2qag)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1798,9 +1809,9 @@ end (*let*) // end-of-[t2iag_set_s2es]
 (* ****** ****** *)
 //
 end (*local*) // end-of-[local(t2iag)]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1852,9 +1863,10 @@ end (*let*) // end-of-[t2jag_set_t2ps]
 (* ****** ****** *)
 //
 end (*local*) // end-of-[local(t2jag)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1883,9 +1895,9 @@ let
 end
 //
 end (*local*) // end-of-[local(simpl)]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -1937,9 +1949,10 @@ end (*let*) // end-of-[dimpl_set_node]
 (* ****** ****** *)
 //
 end (*local*) // end-of-[local(dimpl)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1968,9 +1981,10 @@ let
 end
 //
 endloc (*local*) // end-of-[local(d2arg)]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -1984,7 +1998,7 @@ D2VALDCL of
 d2valdcl_tbox = d2valdcl
 //
 in//local
-
+//
 #implfun
 d2valdcl_get_lctn
   (  dval  ) = let
@@ -1993,7 +2007,7 @@ D2VALDCL
 ( lctn
 , dpat
 , tdxp, wsxp) = dval in lctn end
-
+//
 #implfun
 d2valdcl_get_dpat
   (  dval  ) = let
@@ -2002,7 +2016,7 @@ D2VALDCL
 ( lctn
 , dpat
 , tdxp, wsxp) = dval in dpat end
-
+//
 #implfun
 d2valdcl_get_tdxp
   (  dval  ) = let
@@ -2011,7 +2025,7 @@ D2VALDCL
 ( lctn
 , dpat
 , tdxp, wsxp) = dval in tdxp end
-
+//
 #implfun
 d2valdcl_get_wsxp
   (  dval  ) = let
@@ -2020,20 +2034,20 @@ D2VALDCL
 ( lctn
 , dpat
 , tdxp, wsxp) = dval in wsxp end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2valdcl_make_args
 (lctn, dpat, tdxp, wsxp) =
 (
   D2VALDCL(lctn, dpat, tdxp, wsxp)
 )
-
+//
 endloc (*local*) // end-of-[local(d2valdcl)]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -2048,7 +2062,9 @@ D2VARDCL of
 d2vardcl_tbox = d2vardcl
 //
 in//local
-
+//
+(* ****** ****** *)
+//
 #implfun
 d2vardcl_get_lctn
   (  dvar  ) = let
@@ -2057,7 +2073,7 @@ D2VARDCL
 ( lctn
 , dpid, vpid
 , sres, dini) = dvar in lctn end
-
+//
 #implfun
 d2vardcl_get_dpid
   (  dvar  ) = let
@@ -2066,7 +2082,7 @@ D2VARDCL
 ( lctn
 , dpid, vpid
 , sres, dini) = dvar in dpid end
-
+//
 #implfun
 d2vardcl_get_vpid
   (  dvar  ) = let
@@ -2075,7 +2091,7 @@ D2VARDCL
 ( lctn
 , dpid, vpid
 , sres, dini) = dvar in vpid end
-
+//
 #implfun
 d2vardcl_get_sres
   (  dvar  ) = let
@@ -2084,7 +2100,7 @@ D2VARDCL
 ( lctn
 , dpid, vpid
 , sres, dini) = dvar in sres end
-
+//
 #implfun
 d2vardcl_get_dini
   (  dvar  ) = let
@@ -2093,9 +2109,9 @@ D2VARDCL
 ( lctn
 , dpid, vpid
 , sres, dini) = dvar in dini end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2vardcl_make_args
 ( lctn
@@ -2103,11 +2119,11 @@ d2vardcl_make_args
 (
 D2VARDCL(lctn, dpid, vpid, sres, dini)
 )
-
+//
 endloc (*local*) // end-of-[ local(d2vardcl) ]
-
+//
 (* ****** ****** *)
-
+//
 local
 //
 datatype
@@ -2123,7 +2139,9 @@ D2FUNDCL of
 d2fundcl_tbox = d2fundcl
 //
 in//local
-
+//
+(* ****** ****** *)
+//
 #implfun
 d2fundcl_get_lctn
   (  dfun  ) = let
@@ -2133,7 +2151,7 @@ D2FUNDCL
 , dpid
 , farg, sres
 , tdxp, wsxp) = dfun in lctn end
-
+//
 #implfun
 d2fundcl_get_dpid
   (  dfun  ) = let
@@ -2143,7 +2161,7 @@ D2FUNDCL
 , dpid
 , farg, sres
 , tdxp, wsxp) = dfun in dpid end
-
+//
 #implfun
 d2fundcl_get_farg
   (  dfun  ) = let
@@ -2153,7 +2171,7 @@ D2FUNDCL
 , dpid
 , farg, sres
 , tdxp, wsxp) = dfun in farg end
-
+//
 #implfun
 d2fundcl_get_sres
   (  dfun  ) = let
@@ -2163,9 +2181,9 @@ D2FUNDCL
 , dpid
 , farg, sres
 , tdxp, wsxp) = dfun in sres end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2fundcl_get_tdxp
   (  dfun  ) = let
@@ -2175,7 +2193,7 @@ D2FUNDCL
 , dpid
 , farg, sres
 , tdxp, wsxp) = dfun in tdxp end
-
+//
 #implfun
 d2fundcl_get_wsxp
   (  dfun  ) = let
@@ -2185,9 +2203,9 @@ D2FUNDCL
 , dpid
 , farg, sres
 , tdxp, wsxp) = dfun in wsxp end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2fundcl_make_args
 ( lctn
@@ -2195,11 +2213,12 @@ d2fundcl_make_args
 (
 D2FUNDCL
 (lctn, dpid, farg, sres, tdxp, wsxp))
-
+//
 endloc (*local*) // end-of-[ local(d2fundcl) ]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -2214,7 +2233,9 @@ D2CSTDCL of
 d2cstdcl_tbox = d2cstdcl
 //
 in//local
-
+//
+(* ****** ****** *)
+//
 #implfun
 d2cstdcl_get_lctn
   (  dcst  ) = let
@@ -2224,9 +2245,9 @@ D2CSTDCL
 , dpid
 , darg
 , sres, dres) = dcst in lctn end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2cstdcl_get_dpid
   (  dcst  ) = let
@@ -2236,9 +2257,9 @@ D2CSTDCL
 , dpid
 , darg
 , sres, dres) = dcst in dpid end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2cstdcl_get_darg
   (  dcst  ) = let
@@ -2248,9 +2269,9 @@ D2CSTDCL
 , dpid
 , darg
 , sres, dres) = dcst in darg end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2cstdcl_get_sres
   (  dcst  ) = let
@@ -2260,9 +2281,9 @@ D2CSTDCL
 , dpid
 , darg
 , sres, dres) = dcst in sres end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2cstdcl_get_dres
   (  dcst  ) = let
@@ -2272,18 +2293,19 @@ D2CSTDCL
 , dpid
 , darg
 , sres, dres) = dcst in dres end
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2cstdcl_make_args
 (loc0, d2c1, d2as, sres, dres) =
 D2CSTDCL(loc0, d2c1, d2as, sres, dres)
-
+//
 endloc (*local*) // end-of-[ local(d2cstdcl) ]
-
+//
 (* ****** ****** *)
-
+(* ****** ****** *)
+//
 local
 //
 datatype
@@ -2306,9 +2328,9 @@ d2eclistopt)//program
 d2parsed_tbox = d2parsed
 //
 in//local
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2parsed_get_stadyn
   (dpar) =
@@ -2321,9 +2343,9 @@ D2PARSED
 , nerror, source
 , t1penv, t2penv, parsed) = dpar
 } (*where*)//end-of-[d2parsed_get_stadyn]
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2parsed_get_nerror
   (dpar) =
@@ -2336,9 +2358,9 @@ D2PARSED
 , nerror, source
 , t1penv, t2penv, parsed) = dpar
 } (*where*)//end-of-[d2parsed_get_nerror]
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2parsed_get_source
   (dpar) =
@@ -2351,9 +2373,9 @@ D2PARSED
 , nerror, source
 , t1penv, t2penv, parsed) = dpar
 } (*where*)//end-of-[d2parsed_get_source]
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2parsed_get_t1penv
   (dpar) =
@@ -2366,9 +2388,9 @@ D2PARSED
 , nerror, source
 , t1penv, t2penv, parsed) = dpar
 } (*where*)//end-of-[d2parsed_get_t1penv]
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2parsed_get_t2penv
   (dpar) =
@@ -2381,9 +2403,9 @@ D2PARSED
 , nerror, source
 , t1penv, t2penv, parsed) = dpar
 } (*where*)//end-of-[d2parsed_get_t2penv]
-
+//
 (* ****** ****** *)
-
+//
 #implfun
 d2parsed_get_parsed
   (dpar) =
@@ -2396,7 +2418,7 @@ D2PARSED
 , nerror, source
 , t1penv, t2penv, parsed) = dpar
 } (*where*)//end-of-[d2parsed_get_parsed]
-
+//
 (* ****** ****** *)
 //
 #implfun
@@ -2418,9 +2440,9 @@ prerrsln
 } (*where*) // end-of-[d2parsed_make_args]
 //
 (* ****** ****** *)
-
+//
 endloc (*local*) // end-of-[ local(d2parsed) ]
-
+//
 (* ****** ****** *)
 (* ****** ****** *)
 //

@@ -539,11 +539,32 @@ f0_fundclst
 let
 //
 val loc0 = d3cl.lctn()
+//
 val-
 D3Cfundclst
 ( tknd
 , tqas
 , d2cs, d3fs) = d3cl.node()
+//
+val tempq =
+list_consq(tqas)
+val tempq =
+(
+if // if
+tempq
+then // then
+envd3i0_tmpsnilq
+(     env0     ) else false)
+//
+in//let
+//
+if // if
+tempq
+then (* if-then *)
+(
+  i0dcl(loc0, I0Dd3ecl(d3cl)))
+else (* if-else *)
+let
 //
 val
 i0fs =
@@ -554,6 +575,8 @@ in//let
 i0dcl_make_node
 ( loc0
 , I0Dfundclst(tknd, tqas, d2cs, i0fs)))
+//
+end//let
 //
 end where
 {

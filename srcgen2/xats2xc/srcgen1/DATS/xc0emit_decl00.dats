@@ -238,6 +238,10 @@ end(*let*)//end-of-[I0Dlocal0(...)]
 //
 (* ****** ****** *)
 //
+|I0Dimplmnt0 _ => f0_dynconst(dcl0, env0)
+//
+(* ****** ****** *)
+//
 |
 _(*otherwise*) => f0_otherwise(dcl0, env0)
 //

@@ -278,6 +278,17 @@ end(*let*)//end-of-[D2Cabstype()]
 //
 (* ****** ****** *)
 //
+|D2Cdynconst
+(tknd
+,tqas, d2cs) =>
+let
+(
+i0dcl(loc0,
+  I0Ddynconst(tknd, tqas, d2cs)))
+end(*let*)//end-of-[D2Cdynconst()]
+//
+(* ****** ****** *)
+//
 |
 _(*otherwise*) =>
 (
