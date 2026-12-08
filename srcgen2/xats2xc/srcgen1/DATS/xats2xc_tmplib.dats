@@ -234,6 +234,10 @@ i1dcl_fprint(idcl, g_print$out<>())
 (* ****** ****** *)
 //
 #impltmp
+g_print<dicstdcl>(dcst) =
+dicstdcl_fprint(dcst, g_print$out<>())
+//
+#impltmp
 g_print<i0valdcl>(ival) =
 i0valdcl_fprint(ival, g_print$out<>())
 #impltmp

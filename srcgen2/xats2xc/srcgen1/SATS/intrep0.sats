@@ -152,6 +152,12 @@ trcdknd = trcdknd(*0*)
 (* ****** ****** *)
 #typedef d2ecl = $D2E.d2ecl
 (* ****** ****** *)
+#typedef d2res = $D2E.d2res
+(* ****** ****** *)
+(* ****** ****** *)
+#abstbox diarg_tbox // ptr
+#typedef diarg = diarg_tbox
+(* ****** ****** *)
 (* ****** ****** *)
 #staload D3E = "./\
 ../../../SATS/dynexp3.sats"
@@ -197,6 +203,8 @@ trcdknd = trcdknd(*0*)
 #typedef t2qaglst = list(t2qag)
 #typedef t2iaglst = list(t2iag)
 #typedef t2jaglst = list(t2jag)
+(* ****** ****** *)
+#typedef diarglst = list(diarg)
 (* ****** ****** *)
 (* ****** ****** *)
 #typedef d3patlst = list(d3pat)
@@ -302,6 +310,7 @@ For funsets of i0var
 #abstbox i0valdcl_tbox//p0tr
 #abstbox i0vardcl_tbox//p0tr
 #abstbox i0fundcl_tbox//p0tr
+#abstbox dicstdcl_tbox//p0tr
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -344,10 +353,12 @@ HX: fst: functional set
 #typedef i0valdcl = i0valdcl_tbox
 #typedef i0vardcl = i0vardcl_tbox
 #typedef i0fundcl = i0fundcl_tbox
+#typedef dicstdcl = dicstdcl_tbox
 (* ****** ****** *)
 #typedef i0valdclist = list(i0valdcl)
 #typedef i0vardclist = list(i0vardcl)
 #typedef i0fundclist = list(i0fundcl)
+#typedef dicstdclist = list(dicstdcl)
 (* ****** ****** *)
 #typedef i0dclistopt = optn(i0dclist)
 (* ****** ****** *)
@@ -1162,7 +1173,7 @@ I0Dinclude of
 (* ****** ****** *)
 //
 |I0Ddynconst of
-(token(*fnk/vlk*), t2qaglst, d2cstdclist)
+(token(*fnk/vlk*), t2qaglst, dicstdclist)
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -1208,6 +1219,43 @@ fun
 i0dcl_make_node(
 loc0:loctn, node:i0dcl_node): i0dcl
 #symload i0dcl with i0dcl_make_node
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+datatype
+diarg_node =
+//
+|DIARGsta0 of
+(s2varlst, i0typlst(*prop*))
+|DIARGdyn1 of (i0typ(*dpid*))
+|DIARGdyn2 of
+(sint(*npf*), i0typlst(*args*))
+//
+(* ****** ****** *)
+//
+fun
+diarg_fprint
+(darg: diarg, out0: FILR): void
+//
+(* ****** ****** *)
+//
+fun
+diarg_lctn$get:(diarg)->loc_t
+fun
+diarg_node$get:(diarg)->diarg_node
+//
+(* ****** ****** *)
+//
+fun
+diarg_make_node
+(loc:loc_t,nod:diarg_node): diarg
+//
+(* ****** ****** *)
+//
+#symload lctn with diarg_lctn$get
+#symload node with diarg_node$get
+#symload diarg with diarg_make_node
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -1300,6 +1348,42 @@ i0fundcl_make_args
 #symload dpid with i0fundcl_dpid$get
 #symload farg with i0fundcl_farg$get(*lst*)
 #symload tdxp with i0fundcl_tdxp$get(*opt*)
+//
+(* ****** ****** *)
+//
+fun
+dicstdcl_fprint
+(dcst: dicstdcl, out: FILR): void
+//
+(* ****** ****** *)
+//
+fun
+dicstdcl_lctn$get:(dicstdcl)->loc_t
+fun
+dicstdcl_get_dpid:(dicstdcl)->d2cst
+fun
+dicstdcl_get_darg:(dicstdcl)->diarglst
+fun
+dicstdcl_get_sres:(dicstdcl)->i0typ(*opt*)
+fun
+dicstdcl_get_dres:(dicstdcl)->d2res(*opt*)
+//
+(* ****** ****** *)
+//
+fun
+dicstdcl_make_args
+( lctn: loc_t
+, dpid: d2cst
+, darg: diarglst, i0typ, d2res):dicstdcl
+//
+#symload dicstdcl with dicstdcl_make_args
+//
+(* ****** ****** *)
+//
+#symload dpid with dicstdcl_get_dpid
+#symload darg with dicstdcl_get_darg(*lst*)
+#symload sres with dicstdcl_get_sres(*opt*)
+#symload dres with dicstdcl_get_dres(*opt*)
 //
 (* ****** ****** *)
 (* ****** ****** *)

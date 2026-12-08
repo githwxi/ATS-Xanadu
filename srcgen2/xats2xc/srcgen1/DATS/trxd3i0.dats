@@ -243,6 +243,14 @@ d3eclist_trxd3i0
 (* ****** ****** *)
 //
 #implfun
+d2cstdclist_trxd3i0
+( env0, d2cs ) =
+(
+  list_trxd3i0_fnp(env0, d2cs, d2cstdcl_trxd3i0))
+//
+(* ****** ****** *)
+//
+#implfun
 d3valdclist_trxd3i0
 ( env0, d3vs ) =
 (

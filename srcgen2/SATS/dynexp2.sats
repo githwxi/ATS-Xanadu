@@ -1738,19 +1738,20 @@ datatype
 d2arg_node =
 //
 (*
-| D1ARGnone of token
+|D2ARGnone of token
 *)
-|
-D2ARGsta0 of
+|D2ARGsta0 of
 (s2varlst, s2explst(*prop*))
-|
-D2ARGdyn1 of (s2exp(*dpid*))
-|
-D2ARGdyn2 of (sint(*npf*), s2explst)
+|D2ARGdyn1 of (s2exp(*dpid*))
+|D2ARGdyn2 of
+(sint(*npf*), s2explst(*args*))
 //
 (* ****** ****** *)
+//
 fun
-d2arg_fprint:(d2arg, FILR)->void
+d2arg_fprint
+(darg: d2arg, out0: FILR): void
+//
 (* ****** ****** *)
 //
 fun

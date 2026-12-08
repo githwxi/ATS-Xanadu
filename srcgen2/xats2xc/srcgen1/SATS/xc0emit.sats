@@ -272,6 +272,12 @@ i0fundcl_xc0emit(
   ifun: i0fundcl, env0: !envxcc0): void
 //
 (* ****** ****** *)
+//
+fun
+dicstdcl_xc0emit(
+  dcst: dicstdcl, env0: !envxcc0): void
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 fun

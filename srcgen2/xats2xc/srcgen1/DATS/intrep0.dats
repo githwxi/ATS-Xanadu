@@ -732,6 +732,38 @@ endloc(*local*)//end-of-[local(i0dcl)]
 local
 //
 datatype
+diarg =
+DIARG of
+(
+loctn, diarg_node)
+#absimpl
+diarg_tbox = diarg
+//
+in (* in-of-local *)
+//
+#implfun
+diarg_make_node
+(loc0, node) = DIARG(loc0, node)
+//
+#implfun
+diarg_lctn$get(darg) =
+let
+val+DIARG(loc0,node) = darg in loc0
+end
+#implfun
+diarg_node$get(darg) =
+let
+val+DIARG(loc0,node) = darg in node
+end
+//
+endloc (*local*) // end-of-[local(diarg)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+local
+//
+datatype
 i0valdcl =
 I0VALDCL of
 ( loc_t

@@ -1105,10 +1105,10 @@ prints(fias, ";", iexp, ";", i0vs, ")"))
 //
 |I0Ddynconst
 (tknd
-,tqas, d2cs) =>
+,tqas, dics) =>
 (
 prints("D2Cdynconst(");
-prints(tknd, ";", tqas, ";", d2cs, ")"))
+prints(tknd, ";", tqas, ";", dics, ")"))
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -1141,6 +1141,26 @@ prints(
 (* ****** ****** *)
 //
 end(*let*)//end-of-[i0dcl_fprint(idcl,out0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+diarg_fprint
+(darg, out0) =
+let
+//
+#impltmp
+g_print$out
+<(*0*)>((*0*)) = out0
+//
+in//let
+//
+case+
+darg.node() of
+
+//
+end(*let*)//end-of-[diarg_fprint(darg,out0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

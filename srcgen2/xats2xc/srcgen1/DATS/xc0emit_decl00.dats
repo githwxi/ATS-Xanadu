@@ -70,6 +70,8 @@ XATSOPT "./../../.."
 //
 #staload // S2E =
 "./../../../SATS/staexp2.sats"
+#staload // D2E =
+"./../../../SATS/dynexp2.sats"
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -238,7 +240,9 @@ end(*let*)//end-of-[I0Dlocal0(...)]
 //
 (* ****** ****** *)
 //
-|I0Dimplmnt0 _ => f0_dynconst(dcl0, env0)
+(*
+|I0Ddyncons _ => f0_dynconst(dcl0, env0)
+*)
 //
 (* ****** ****** *)
 //
@@ -564,6 +568,34 @@ end(*let*)//end-of-[f0_otherwise(dcl0,env0)]
 (* ****** ****** *)
 //
 }(*where*)//end-of-[i0dcl_xc0emit(dcl0,env0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_xc0emit
+  (dcst, env0) =
+let
+//
+val filr =
+envxcc0_filr$get(env0)
+val nind =
+envxcc0_nind$get(env0)
+//
+in//let
+//
+//
+end where
+{
+//
+val ityp = dcst.sres((*0*))
+//
+val () =
+prerrsln("dicstdcl_xc0emit: dcst = ", dcst)
+val () =
+prerrsln("dicstdcl_xc0emit: ityp = ", ityp)
+//
+}(*where*)//end-of-(dicstdcl_xc0emit(dcst,...))
 //
 (* ****** ****** *)
 (* ****** ****** *)

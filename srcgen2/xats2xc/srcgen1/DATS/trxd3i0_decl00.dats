@@ -282,9 +282,14 @@ end(*let*)//end-of-[D2Cabstype()]
 (tknd
 ,tqas, d2cs) =>
 let
+//
+val dics =
+d2cstdclist_trxd3i0(d2cs, env0)
+//
+in//let
 (
 i0dcl(loc0,
-  I0Ddynconst(tknd, tqas, d2cs)))
+  I0Ddynconst(tknd, tqas, dics)))
 end(*let*)//end-of-[D2Cdynconst()]
 //
 (* ****** ****** *)
@@ -584,6 +589,26 @@ D3Cfundclst
 , tqas
 , d2cs, d3fs) = d3cl.node()
 //
+val tempq =
+list_consq(tqas)
+val tempq =
+(
+if // if
+tempq
+then // then
+envd3i0_tmpsnilq
+(     env0     ) else false)
+//
+in//let
+//
+if // if
+tempq
+then//then
+(
+i0dcl(
+  loc0, I0Dd3ecl( d3cl )))
+else let//else
+//
 val (  ) =
 (
  f0_d3fs$insert(env0, d3fs))
@@ -603,6 +628,8 @@ i0dcl
 loc0,
 I0Dfundclst(
   lvl0, tknd, tqas, d2cs, i0fs)))
+//
+end//let
 //
 end where
 {
@@ -669,8 +696,7 @@ if // if
 tempq
 then // then
 envd3i0_tmpsnilq
-(     env0     ) else false
-)
+(     env0     ) else false)
 //
 in//let
 //
@@ -679,7 +705,7 @@ tempq
 then//then
 (
 i0dcl(
-  loc0, I0Dd3ecl(  d3cl  )))
+  loc0, I0Dd3ecl( d3cl )))
 else let//else
 //
 val lvl0 =
@@ -775,7 +801,7 @@ TEQD3EXPsome(teq1, d3e2) =>
 TEQI0EXPsome(teq1, i0e2) where
 { val
   i0e2 = d3exp_trxd3i0(d3e2, env0) }
-)(*case+*)//end-of-(teqd3exp_trxd3i0(tdxp...))
+)(*case+*)//end(teqd3exp_trxd3i0(tdxp,env0))
 //
 #implfun
 teqd3rex_trxd3i0
@@ -790,7 +816,46 @@ TEQD3EXPsome(teq1, d3e2) =>
 TEQI0EXPsome(teq1, i0e2) where
 { val
   i0e2 = d3rex_trxd3i0(d3e2, env0) }
-)(*case+*)//end-of-(teqd3rex_trxd3i0(tdxp...))
+)(*case+*)//end(teqd3rex_trxd3i0(tdxp,env0))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+d2cstdcl_trxd3i0
+  (dcst, env0) = let
+//
+val loc0 =
+dcst.lctn((*void*))
+val d2c0 =
+dcst.dpid((*void*))
+//
+val sres =
+(
+case+
+dcst.sres() of
+|S2RESnone
+( (*void*) ) =>
+i0typ_none0((*void*))
+|S2RESsome
+(seff, sexp) =>
+(
+s2typ_trxd3i0(styp, env0)
+) where
+{
+val
+styp = s2exp_stpize(sexp)}
+): i0typ//end-of-[val(sres)]
+//
+val dres = dcst.dres((*void*))
+//
+val dags =
+d2arglst_trxd3i0(dcst.darg(), env0)
+//
+in//let
+(
+dicstdcl(loc0, d2c0, dags, sres, dres))
+end(*let*)//end(d2cstdcl_trxd3i0(dcst,env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)

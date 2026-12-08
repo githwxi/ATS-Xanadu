@@ -285,6 +285,12 @@ t2jag_trxd3i0
 (tjag: t2jag, env0: !envd3i0): i0jag
 //
 (* ****** ****** *)
+//
+fun
+d2arg_trxd3i0
+(darg: d2arg, env0: !envd3i0): diarg
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 fun
@@ -293,6 +299,8 @@ d2var_trxd3i0
 fun
 d2fix_trxd3i0
 (dvar: d2var, env0: !envd3i0): i0var
+//
+(* ****** ****** *)
 //
 fun
 d3pat_trxd3i0
@@ -374,6 +382,12 @@ t2jaglst_trxd3i0
 (tjgs: t2jaglst, env0: !envd3i0): i0jaglst
 //
 (* ****** ****** *)
+//
+fun
+d2arglst_trxd3i0
+(dags: d2arglst, env0: !envd3i0): diarglst
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 fun
@@ -442,6 +456,12 @@ teqd3rex_trxd3i0
 (* ****** ****** *)
 //
 fun
+d2cstdcl_trxd3i0
+(dcst: d2cstdcl, env0: !envd3i0): dicstdcl
+//
+(* ****** ****** *)
+//
+fun
 d3valdcl_trxd3i0
 (dval: d3valdcl, env0: !envd3i0): i0valdcl
 fun
@@ -454,6 +474,10 @@ d3fundcl_trxd3i0
 //
 (* ****** ****** *)
 (* ****** ****** *)
+//
+fun
+d2cstdclist_trxd3i0
+(d2cs: d2cstdclist, env0: !envd3i0): dicstdclist
 //
 fun
 d3valdclist_trxd3i0
