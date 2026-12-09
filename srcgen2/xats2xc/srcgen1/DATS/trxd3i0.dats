@@ -153,6 +153,16 @@ l2t2plst_trxd3i0
   list_trxd3i0_fnp(env0, ltps, l2t2p_trxd3i0))
 //
 (* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+d2arglst_trxd3i0
+( env0, dags ) =
+(
+  list_trxd3i0_fnp(env0, dags, d2arg_trxd3i0))
+//
+(* ****** ****** *)
+(* ****** ****** *)
 //
 #implfun
 d3patlst_trxd3i0

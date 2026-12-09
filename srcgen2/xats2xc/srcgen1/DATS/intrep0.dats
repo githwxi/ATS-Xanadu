@@ -999,6 +999,96 @@ endloc (*local*) // end of [ local(i0fundcl) ]
 (* ****** ****** *)
 (* ****** ****** *)
 //
+//
+local
+//
+datatype
+dicstdcl =
+DICSTDCL of
+( loc_t
+, d2cst
+, diarglst
+, i0typ, d2res)
+//
+#absimpl
+dicstdcl_tbox = dicstdcl
+//
+in//local
+//
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_lctn$get
+  (  dcst  ) = let
+val+
+DICSTDCL
+( lctn
+, dpid
+, darg
+, sres, dres) = dcst in lctn end
+//
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_dpid$get
+  (  dcst  ) = let
+val+
+DICSTDCL
+( lctn
+, dpid
+, darg
+, sres, dres) = dcst in dpid end
+//
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_darg$get
+  (  dcst  ) = let
+val+
+DICSTDCL
+( lctn
+, dpid
+, darg
+, sres, dres) = dcst in darg end
+//
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_sres$get
+  (  dcst  ) = let
+val+
+DICSTDCL
+( lctn
+, dpid
+, darg
+, sres, dres) = dcst in sres end
+//
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_dres$get
+  (  dcst  ) = let
+val+
+DICSTDCL
+( lctn
+, dpid
+, darg
+, sres, dres) = dcst in dres end
+//
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_make_args
+(loc0, d2c1, dias, sres, dres) =
+DICSTDCL(loc0, d2c1, dias, sres, dres)
+//
+(* ****** ****** *)
+//
+endloc (*local*) // end-of-[ local(dicstdcl) ]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 local
 //
 datatype

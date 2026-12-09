@@ -1158,9 +1158,48 @@ in//let
 //
 case+
 darg.node() of
-
+//
+|DIARGdyn1
+(   i0t1   ) =>
+prints("DIARGdyn1(", i0t1, ")")
+//
+|DIARGdyn2
+(npf1, i0ts) =>
+prints("\
+DIARGdyn2(", npf1, ";", i0ts, ")")
+//
+|DIARGsta0
+(s2vs, s2ps) =>
+prints("\
+DIARGsta0(", s2vs, ";", s2ps, ")")
 //
 end(*let*)//end-of-[diarg_fprint(darg,out0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+dicstdcl_fprint
+ (dcst, out0) = let
+//
+val dpid =
+dicstdcl_dpid$get(dcst)
+val darg =
+dicstdcl_darg$get(dcst)
+val sres =
+dicstdcl_sres$get(dcst)
+val dres =
+dicstdcl_dres$get(dcst)
+//
+#impltmp
+g_print$out<>() = (  out0  )
+//
+in//let
+(
+print("DICSTDCL(");
+prints(
+dpid,";", darg,";", sres,";", dres,")"))
+end (*let*) // end-of-[dicstdcl_fprint(dcst,out0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

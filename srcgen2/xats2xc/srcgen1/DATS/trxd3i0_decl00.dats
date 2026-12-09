@@ -68,7 +68,10 @@ XATSOPT "./../../.."
 (* ****** ****** *)
 (* ****** ****** *)
 #symload stmp with timpl_get_stmp
-#symload node with timpl_get_node
+#symload node with timpl
+(* ****** ****** *)
+#symload lctn with d2arg_get_lctn
+#symload node with d2arg_get_node
 (* ****** ****** *)
 #symload lctn with d3ecl_get_lctn
 #symload node with d3ecl_get_node
@@ -135,6 +138,56 @@ prerrsln("timpl_trxd3i0: timp = ", timp)
 *)
 //
 }(*where*)//end-of-[timpl_trxd3i0(timp,env0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+d2arg_trxd3i0
+(darg, env0) =
+let
+//
+val loc0 =
+darg.lctn((*void*))
+//
+in//in
+//
+case+
+d2arg_get_node(darg) of
+//
+|D2ARGsta0
+(s2vs, s2ps) =>
+let
+diarg_make_node(
+  loc0, DIARGsta0(s2vs, s2ps))
+end//let
+//
+|D2ARGdyn1
+(   s2e1   ) =>
+let
+val t2p1 =
+s2exp_stpize(s2e1)
+val i0t1 =
+s2typ_trxd3i0(t2p1, env0)
+in//let
+(
+ diarg(loc0, DIARGdyn1(i0t1)))
+end//let
+//
+|D2ARGdyn2
+(npf1, s2es) =>
+let
+val t2ps =
+s2explst_stpize(s2es)
+val i0ts =
+s2typlst_trxd3i0(t2ps, env0)
+in//let
+(
+diarg_make_node(
+  loc0, DIARGdyn2(npf1, i0ts)))
+end//let
+//
+end(*let*)//end-of-[d2arg_trxd3i0(darg,env0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -850,7 +903,8 @@ styp = s2exp_stpize(sexp)}
 val dres = dcst.dres((*void*))
 //
 val dags =
-d2arglst_trxd3i0(dcst.darg(), env0)
+d2arglst_trxd3i0(
+  d2cstdcl_get_darg(dcst), env0)
 //
 in//let
 (

@@ -152,6 +152,7 @@ trcdknd = trcdknd(*0*)
 (* ****** ****** *)
 #typedef d2ecl = $D2E.d2ecl
 (* ****** ****** *)
+#typedef d2arg = $D2E.d2arg
 #typedef d2res = $D2E.d2res
 (* ****** ****** *)
 (* ****** ****** *)
@@ -204,7 +205,7 @@ trcdknd = trcdknd(*0*)
 #typedef t2iaglst = list(t2iag)
 #typedef t2jaglst = list(t2jag)
 (* ****** ****** *)
-#typedef diarglst = list(diarg)
+#typedef d2arglst = list(d2arg)
 (* ****** ****** *)
 (* ****** ****** *)
 #typedef d3patlst = list(d3pat)
@@ -1227,11 +1228,14 @@ datatype
 diarg_node =
 //
 |DIARGsta0 of
-(s2varlst, i0typlst(*prop*))
+(s2varlst, s2explst(*prop*))
+//
 |DIARGdyn1 of (i0typ(*dpid*))
 |DIARGdyn2 of
 (sint(*npf*), i0typlst(*args*))
 //
+(* ****** ****** *)
+#typedef diarglst = list(diarg)
 (* ****** ****** *)
 //
 fun
@@ -1360,13 +1364,13 @@ dicstdcl_fprint
 fun
 dicstdcl_lctn$get:(dicstdcl)->loc_t
 fun
-dicstdcl_get_dpid:(dicstdcl)->d2cst
+dicstdcl_dpid$get:(dicstdcl)->d2cst
 fun
-dicstdcl_get_darg:(dicstdcl)->diarglst
+dicstdcl_darg$get:(dicstdcl)->diarglst
 fun
-dicstdcl_get_sres:(dicstdcl)->i0typ(*opt*)
+dicstdcl_sres$get:(dicstdcl)->i0typ(*opt*)
 fun
-dicstdcl_get_dres:(dicstdcl)->d2res(*opt*)
+dicstdcl_dres$get:(dicstdcl)->d2res(*opt*)
 //
 (* ****** ****** *)
 //
@@ -1380,10 +1384,10 @@ dicstdcl_make_args
 //
 (* ****** ****** *)
 //
-#symload dpid with dicstdcl_get_dpid
-#symload darg with dicstdcl_get_darg(*lst*)
-#symload sres with dicstdcl_get_sres(*opt*)
-#symload dres with dicstdcl_get_dres(*opt*)
+#symload dpid with dicstdcl_dpid$get
+#symload darg with dicstdcl_darg$get(*lst*)
+#symload sres with dicstdcl_sres$get(*opt*)
+#symload dres with dicstdcl_dres$get(*opt*)
 //
 (* ****** ****** *)
 (* ****** ****** *)

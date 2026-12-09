@@ -97,6 +97,13 @@ g_print
 i0jag_fprint(ijag, g_print$out<>())
 //
 (* ****** ****** *)
+//
+#impltmp
+g_print
+<diarg>(diag) =
+diarg_fprint(diag, g_print$out<>())
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 #impltmp
