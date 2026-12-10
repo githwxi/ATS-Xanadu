@@ -129,7 +129,7 @@ in//let
   nind :=
   nind + ninc; $fold(env0))
 //
-end (*let*)//end-of-(envx2js_incnind(env0))
+end(*let*)//end-of-(envx2js_incnind(env0))
 //
 #implfun
 envx2js_decnind
@@ -144,7 +144,7 @@ in//let
   nind :=
   nind - ndec; $fold(env0))
 //
-end (*let*)//end-of-(envx2js_decnind(env0))
+end(*let*)//end-of-(envx2js_decnind(env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -161,7 +161,7 @@ in//let
 (
   nind := nind + 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2js_pshlam0(env0))
+end(*let*)//end-of-(envx2js_pshlam0(env0))
 //
 #implfun
 envx2js_poplam0
@@ -175,7 +175,7 @@ in//let
 (
   nind := nind - 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2js_poplam0(env0))
+end(*let*)//end-of-(envx2js_poplam0(env0))
 //
 (* ****** ****** *)
 //
@@ -191,7 +191,7 @@ in//let
 (
   nind := nind + 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2js_pshlet0(env0))
+end(*let*)//end-of-(envx2js_pshlet0(env0))
 //
 #implfun
 envx2js_poplet0
@@ -205,12 +205,12 @@ in//let
 (
   nind := nind - 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2js_poplet0(env0))
+end(*let*)//end-of-(envx2js_poplet0(env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
-end (*local*) // end of [local(envx2js_vtbx)]
+end(*local*) // end of [local(envx2js_vtbx)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

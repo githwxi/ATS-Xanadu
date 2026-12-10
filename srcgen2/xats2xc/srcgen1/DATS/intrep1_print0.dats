@@ -282,10 +282,39 @@ prints(iopr, ";", i1vs, ")"))
 (* ****** ****** *)
 //
 |I1INSdapp
-( i1f0, i1vs) =>
+(i1f0, i1vs) =>
 (
 print("I1INSdapp(");
 prints(i1f0, ";", i1vs, ")"))
+//
+(* ****** ****** *)
+//
+|I1INStimp
+(i0e1
+,timp, tmps) =>
+(
+print("I1INStimp(");
+prints
+(i0e1, ";", "...", ")"))
+where
+{
+val
+i0e1 =
+(
+  detapq(i0e1)) where
+{
+fun
+detapq
+( i0e1
+: i0exp): i0exp =
+(
+case+ i0e1.node() of
+|
+I0Etapq
+(i0e1, _) => detapq(i0e1)
+|
+_(*otherwise*) => ( i0e1 ))}
+}(*where*)//end-of(I1INStimp)
 //
 (* ****** ****** *)
 //

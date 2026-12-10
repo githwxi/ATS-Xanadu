@@ -194,10 +194,6 @@ end(*let*)//end-of-[i0ctgfpr(filr,ipat)]
 (* ****** ****** *)
 (* ****** ****** *)
 //
-//
-(* ****** ****** *)
-(* ****** ****** *)
-//
 fun
 i1valcc1_list
 ( filr: FILR
@@ -479,9 +475,11 @@ let
 //
 (* ****** ****** *)
 //
+(*
 val () =
 prerrsln
 ("i1let_xc1emit: ilet = ", ilet)
+*)
 //
 (* ****** ****** *)
 //
@@ -694,19 +692,33 @@ case+ ilet of
 (
 case+ iins of
 //
-|
-I1INSrturn
+|I1INStimp
+(i0f0
+,timp, tmps) =>
+(
+nindfpr(filr, nind);
+strnfpr(filr, "// ");
+i1inscc1(filr, iins);endlnfpr(filr))
+where
+{
+val xcfn = XCIFNtimp(iins)
+val (  ) = envxcc1_xcifn$add(env0, xcfn)
+}
+//
+|I1INSrturn
 (ical, icmp) =>
 (
 if // if
-i1cmp_tailq(icmp, ical) then
-f0_i1cmprtn(icmp, env0) else f0_i1cmpret(icmp, env0))
+i1cmp_tailq
+(icmp, ical) then
+f0_i1cmprtn
+(icmp, env0) else f0_i1cmpret(icmp, env0))
 //
 |
 _(*otherwise*) =>
 (
 nindfpr(filr, nind);i1inscc1(filr, iins);smclnfpr(filr))
-)
+)(*case+*)//end-of-[I1LETnew0(iins)]
 //
 |I1LETnew1
 (itnm, iins) =>
@@ -833,12 +845,13 @@ i0typcc0(filr, ityp);endlnfpr(filr);
 nindfpr(filr, nind);i1tnmcc1(filr, itnm);
 strnfpr(filr, " = ");i1inscc1(filr, iins);smclnfpr(filr))
 //
-
 (* ****** ****** *)
 (* ****** ****** *)
 //
 end//let
-)
+//
+)(*case+*)//end-of-[I1LETnew1(itnm,iins)]
+//
 end where
 {
 //

@@ -216,9 +216,23 @@ i1val_timp
 , i0f0: i0exp
 , timp: t1imp
 , tmps: d3explst): i1val =
+let
+//
+val iins =
+I1INStimp(i0f0, timp, tmps)
+//
+val (  ) =
+let
+val ilet = I1LETnew0(iins)
+in//let
+envi0i1_ilet$insert(env0, ilet)
+end//let
+//
+in//let
 (
 i1val_make_node(
   loc0, I1Vtimp(i0f0, timp, tmps)))
+end(*let*)//end-of-[i1val_timp(env0,...)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

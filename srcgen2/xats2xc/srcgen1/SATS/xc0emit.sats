@@ -49,6 +49,19 @@ Authoremail: gmhwxiATgmailDOTcom
 (* ****** ****** *)
 (* ****** ****** *)
 //
+#vwtpdef
+envxcc0 = envx2cc_vtbx
+//
+(*
+#absvwtp
+  envxcc0_vtbx // p0tr
+#vwtpdef
+  envxcc0 = envxcc0_vtbx
+*)
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 fun
 s2cstcc0
 ( filr: FILR
@@ -102,11 +115,6 @@ dicstcc0
 :FILR, dimp: dimpl): void
 //
 (* ****** ****** *)
-(* ****** ****** *)
-//
-#vwtpdef
-envxcc0 = envx2cc_vtbx
-//
 (* ****** ****** *)
 //
 fun

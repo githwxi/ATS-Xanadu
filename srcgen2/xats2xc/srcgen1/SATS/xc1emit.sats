@@ -53,6 +53,13 @@ Authoremail: gmhwxiATgmailDOTcom
 #vwtpdef
 envxcc1 = envx2cc_vtbx
 //
+(*
+#absvwtp
+  envxcc1_vtbx // p0tr
+#vwtpdef
+  envxcc1 = envxcc1_vtbx
+*)
+//
 (* ****** ****** *)
 (* ****** ****** *)
 //
@@ -93,50 +100,50 @@ envxcc1_decnind
 //
 fun
 envxcc1_pshlam0
-(env0: !envxcc1): void//end-fun
+(env0: !envxcc1): void
 fun
 envxcc1_pshlet0
-(env0: !envxcc1): void//end-fun
+(env0: !envxcc1): void
 //
 fun
 envxcc1_poplam0
-(env0: !envxcc1): void//end-fun
+(env0: !envxcc1): void
 fun
 envxcc1_poplet0
-(env0: !envxcc1): void//end-fun
+(env0: !envxcc1): void
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
 fun
 d2concc1
-(filr
-:FILR, dcon: d2con): void
+(
+filr:FILR,dcon:d2con): void
 fun
 d2cstcc1
-(filr
-:FILR, dcst: d2cst): void
+(
+filr:FILR,dcst:d2cst): void
 fun
 d2varcc1
-(filr
-:FILR, dvar: d2var): void
+(
+filr:FILR,dvar:d2var): void
 fun
 dicstcc1
-(filr
-:FILR, dimp: dimpl): void
+(
+filr:FILR,dimp:dimpl): void
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
 fun
 xtrcdcc1
-(filr
-:FILR, tknd: token): void
+(
+filr:FILR,tknd:token): void
 //
 fun
 labelcc1
-(filr
-:FILR, lab0: label): void
+(
+filr:FILR,lab0:label): void
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -241,6 +248,17 @@ optn_xc1emit_fnp
 xs: optn(x0),
 e1: !envxcc1,
 fopr: (x0, !envxcc1)->void): void
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
+envxcc1_xcifn$add
+( env0:
+! envxcc1, xcfn: xcifn): void
+fun
+envxcc1_xcifn$pop
+( env0: !envxcc1): xcifnlst_vt
 //
 (* ****** ****** *)
 (* ****** ****** *)

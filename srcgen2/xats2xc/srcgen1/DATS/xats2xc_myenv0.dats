@@ -48,9 +48,13 @@ XATSOPT "./../../.."
 "./../../..\
 /HATS/xatsopt_dpre.hats"
 (* ****** ****** *)
+#include
+"./../HATS/mytmplib00.hats"
+(* ****** ****** *)
 (* ****** ****** *)
 //
 #staload "./../SATS/intrep0.sats"
+#staload "./../SATS/intrep1.sats"
 #staload "./../SATS/xats2xc.sats"
 //
 (* ****** ****** *)
@@ -119,7 +123,7 @@ in//let
   nind :=
   nind + ninc; $fold(env0))
 //
-end (*let*)//end-of-(envx2cc_incnind(env0))
+end(*let*)//end-of-(envx2cc_incnind(env0))
 //
 #implfun
 envx2cc_decnind
@@ -134,7 +138,7 @@ in//let
   nind :=
   nind - ndec; $fold(env0))
 //
-end (*let*)//end-of-(envx2cc_decnind(env0))
+end(*let*)//end-of-(envx2cc_decnind(env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -151,7 +155,7 @@ in//let
 (
   nind := nind + 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2cc_pshlam0(env0))
+end(*let*)//end-of-(envx2cc_pshlam0(env0))
 //
 #implfun
 envx2cc_poplam0
@@ -165,7 +169,7 @@ in//let
 (
   nind := nind - 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2cc_poplam0(env0))
+end(*let*)//end-of-(envx2cc_poplam0(env0))
 //
 (* ****** ****** *)
 //
@@ -181,7 +185,7 @@ in//let
 (
   nind := nind + 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2cc_pshlet0(env0))
+end(*let*)//end-of-(envx2cc_pshlet0(env0))
 //
 #implfun
 envx2cc_poplet0
@@ -195,12 +199,33 @@ in//let
 (
   nind := nind - 2; $fold(env0))
 //
-end (*let*)//end-of-(envx2cc_poplet0(env0))
+end(*let*)//end-of-(envx2cc_poplet0(env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
-end (*local*) // end of [local(envx2cc_vtbx)]
+end(*local*)//end-of-[local(envx2cc_vtbx)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+xcifn_fprint
+(xcfn, out0) =
+(
+//
+case+ xcfn of
+|XCIFNtimp(iins) =>
+(
+prints("XCIFNtimp(", iins, ")"))
+|XCIFNfundclst(idcl) =>
+(
+prints("XCIFNfundclst(", idcl, ")"))
+|XCIFNimplmnt0(idcl) =>
+(
+prints("XCIFNimplmnt0(", idcl, ")"))
+//
+)(*case+*)//end-of-[xcifn_fprint(xcfn,out0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

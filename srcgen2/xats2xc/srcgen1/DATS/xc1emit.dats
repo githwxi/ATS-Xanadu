@@ -107,6 +107,15 @@ envxcc1_poplet0 =
 envx2cc_poplet0(* env0 *)
 //
 (* ****** ****** *)
+//
+#implfun
+envxcc1_xcifn$add =
+envx2cc_xcifn$add(*env0*)
+#implfun
+envxcc1_xcifn$pop =
+envx2cc_xcifn$pop(*env0*)
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 #implfun

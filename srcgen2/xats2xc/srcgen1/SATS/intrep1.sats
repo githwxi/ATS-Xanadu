@@ -168,15 +168,26 @@ I1CMPcons of (
 //
 and i1ins =
 //
+(* ****** ****** *)
 (*
 |I1INSopr of
 (i1opr(*opnm*)
 ,i1valist(*args*))//primopr
 *)
+(* ****** ****** *)
 //
 |I1INSdapp of
 (i1val(*fun0*)
 ,i1valist(*args*))//funcall
+//
+(* ****** ****** *)
+//
+|I1INStimp of
+(i0exp(*tapp*)
+,t1imp(*tmpinst*)
+,d3explst(*tmps*))//impltmp
+//
+(* ****** ****** *)
 //
 |I1INSpcon of
 (label(*int/sym*)
@@ -554,7 +565,7 @@ fjarg_node$get(fjarg): fjarg_node
 (* ****** ****** *)
 fun
 fjarg_make_node
-(loc0:loc_t, node:fjarg_node):fjarg
+(loc0:loc_t,node:fjarg_node):fjarg
 #symload fjarg with fjarg_make_node
 (* ****** ****** *)
 (* ****** ****** *)

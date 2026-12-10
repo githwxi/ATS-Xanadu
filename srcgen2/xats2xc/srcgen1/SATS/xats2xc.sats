@@ -49,8 +49,10 @@ Authoremail: gmhwxiATgmailDOTcom
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#absvwtp envx2cc_vtbx // p0tr
-#vwtpdef envx2cc = envx2cc_vtbx
+#absvwtp
+  envx2cc_vtbx // p0tr
+#vwtpdef
+  envx2cc = envx2cc_vtbx
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -61,11 +63,6 @@ fun
 funtok_prfq(token): bool
 //
 (* ****** ****** *)
-(* ****** ****** *)
-//
-fun
-endlfpr(filr: FILR): void
-//
 (* ****** ****** *)
 //
 fun
@@ -160,6 +157,31 @@ envx2cc_poplam0
 fun
 envx2cc_poplet0
 (env0: !envx2cc): void//end-fun
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+datatype
+xcifn =
+|XCIFNtimp of i1ins//timp
+|XCIFNfundclst of i1dcl//funs
+|XCIFNimplmnt0 of i1dcl//impl
+//
+(* ****** ****** *)
+//
+fun
+envx2cc_xcifn$add
+( env0:
+! envx2cc, xcfn: xcifn): void
+fun
+envx2cc_xcifn$pop
+( env0: !envx2cc): xcifnlst_vt
+//
+(* ****** ****** *)
+//
+fun
+xcifn_fprint
+(xcfn: xcifn, out0: FILR): void
 //
 (* ****** ****** *)
 (* ****** ****** *)
