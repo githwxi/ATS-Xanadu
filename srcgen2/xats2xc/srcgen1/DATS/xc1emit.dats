@@ -75,6 +75,28 @@ envx2cc_free_nil(*env0*)
 (* ****** ****** *)
 //
 #implfun
+envxcc1_topq
+(   env0   ) =
+(
+nind <= 0)
+where
+{
+val nind =
+envxcc1_nind$get(env0) }
+//
+#implfun
+envxcc1_lamq
+(   env0   ) =
+(
+nind >= 1)
+where
+{
+val nind =
+envxcc1_nind$get(env0) }
+//
+(* ****** ****** *)
+//
+#implfun
 envxcc1_filr$get =
 envx2cc_filr$get(*env0*)
 #implfun

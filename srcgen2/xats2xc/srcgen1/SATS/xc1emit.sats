@@ -64,6 +64,16 @@ envxcc1 = envx2cc_vtbx
 (* ****** ****** *)
 //
 fun
+envxcc1_topq
+(env0: !envxcc1): (bool)
+fun
+envxcc1_lamq
+(env0: !envxcc1): (bool)
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
 envxcc1_filr$get
 (env0: !envxcc1): FILEref
 fun

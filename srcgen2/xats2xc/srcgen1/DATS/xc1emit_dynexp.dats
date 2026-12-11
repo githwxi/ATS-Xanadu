@@ -695,15 +695,20 @@ case+ iins of
 |I1INStimp
 (i0f0
 ,timp, tmps) =>
+let
+//
+val xcfn =
+XCIFNtimp(iins)
+val (  ) =
+envxcc1_xcifn$add(env0, xcfn)
+//
+in//let
+//
 (
 nindfpr(filr, nind);
 strnfpr(filr, "// ");
 i1inscc1(filr, iins);endlnfpr(filr))
-where
-{
-val xcfn = XCIFNtimp(iins)
-val (  ) = envxcc1_xcifn$add(env0, xcfn)
-}
+end//let
 //
 |I1INSrturn
 (ical, icmp) =>

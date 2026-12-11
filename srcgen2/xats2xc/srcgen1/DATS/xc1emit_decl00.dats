@@ -191,14 +191,38 @@ if lvl0 >= 1 then
 //
 |I1Dfundclst _ =>
 (
+if
+envxcc1_topq(env0)
+then
+(
   f0_fundclst(dcl0, env0))
+else
+let
+val icfn =
+XCIFNfundclst(dcl0)
+in//let
+envxcc1_xcifn$add(env0, icfn)
+end//let//end-of-[else]
+)
 //
 (* ****** ****** *)
 (* ****** ****** *)
 //
 |I1Dimplmnt0 _ =>
 (
+if
+envxcc1_topq(env0)
+then
+(
   f0_implmnt0(dcl0, env0))
+else
+let
+val icfn =
+XCIFNimplmnt0(dcl0)
+in//let
+envxcc1_xcifn$add(env0, icfn)
+end//let//end-of-[else]
+)
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -766,10 +790,10 @@ val (  ) =
 let
 val filr =
 (
-envxcc1_filr$get(env0))
+  envxcc1_filr$get(env0))
 val nind =
 (
-envxcc1_nind$get(env0))
+  envxcc1_nind$get(env0))
 in//let
 (
   nindstrnfpr(filr, nind, "// I1VALDCL\n"))
@@ -974,6 +998,13 @@ d2varfpr(filr, dvar);strnfpr(filr, ")\n")
 end//let
 //
 (* ****** ****** *)
+(* ****** ****** *)
+//
+val (  ) =
+xcifnlst_xc1emit(ifns, env0)//HX:innerfuns
+//
+(* ****** ****** *)
+(* ****** ****** *)
 //
 end where
 {
@@ -981,10 +1012,12 @@ end where
 val (  ) =
 let
 //
-val
-filr = envxcc1_filr$get(env0)
-val
-nind = envxcc1_nind$get(env0)
+val filr =
+(
+  envxcc1_filr$get(env0))
+val nind =
+(
+  envxcc1_nind$get(env0))
 //
 in//let
 (
@@ -1017,7 +1050,18 @@ dcl0.node() of
 //
 |I1Dfundclst _ =>
 (
+if // if
+envxcc1_lamq(env0)
+then
+let
+val icfn =
+XCIFNfundclst(dcl0)
+in
+  envxcc1_xcifn$add(env0, icfn)
+end//let//end-of-[then]
+else(
   f0_fundclst(dcl0, i0ws, env0))
+)
 //
 (* ****** ****** *)
 |
@@ -1261,6 +1305,11 @@ nindstrnfpr(filr, nind, "} // endfun(");
 d2varfpr(filr, dvar);strnfpr(filr, ")\n")
 //
 end//let
+//
+(* ****** ****** *)
+//
+val (  ) =
+xcifnlst_xc1emit(ifns, env0)//HX:innerfuns
 //
 (* ****** ****** *)
 //
