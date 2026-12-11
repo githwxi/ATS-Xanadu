@@ -175,12 +175,13 @@ xcifnlst_vt = list_vt(xcifn)
 (* ****** ****** *)
 //
 fun
+envx2cc_xcifn$pop
+(env0: !envx2cc): xcifnlst
+//
+fun
 envx2cc_xcifn$add
 ( env0:
 ! envx2cc, xcfn: xcifn): void
-fun
-envx2cc_xcifn$pop
-( env0: !envx2cc): xcifnlst_vt
 //
 (* ****** ****** *)
 //

@@ -113,6 +113,17 @@ envxcc1_poplet0
 (env0: !envxcc1): void
 //
 (* ****** ****** *)
+//
+fun
+envxcc1_xcifn$pop
+(env0: !envxcc1): xcifnlst
+//
+fun
+envxcc1_xcifn$add
+(env0:
+!envxcc1, xcfn: xcifn): void
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 fun
@@ -253,12 +264,8 @@ fopr: (x0, !envxcc1)->void): void
 (* ****** ****** *)
 //
 fun
-envxcc1_xcifn$add
-( env0:
-! envxcc1, xcfn: xcifn): void
-fun
-envxcc1_xcifn$pop
-( env0: !envxcc1): xcifnlst_vt
+i1parsed_xc1emit(
+ipar: i1parsed, filr: FILR): void
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -314,6 +321,16 @@ i1dclenv_xc1emit(
 (* ****** ****** *)
 //
 fun
+xcifn_xc1emit(
+  ifn0: xcifn, env0: !envxcc1): void
+fun
+xcifnlst_xc1emit(
+  ifns: xcifnlst, env0: !envxcc1): void
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
 i1dclist_xc1emit(
   dcls: i1dclist, env0: !envxcc1): void
 //
@@ -335,13 +352,6 @@ i1fundcl_xc1emit(
 fun
 i1tfndcl_xc1emit(
   ifun: i1fundcl, env0: !envxcc1): void
-//
-(* ****** ****** *)
-(* ****** ****** *)
-//
-fun
-i1parsed_xc1emit
-(ipar: i1parsed, filr: FILR): void
 //
 (* ****** ****** *)
 (* ****** ****** *)

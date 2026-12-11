@@ -43,10 +43,9 @@ Authoremail: gmhwxiATgmailDOTcom
 (* ****** ****** *)
 (* ****** ****** *)
 //
-#staload
-"./../SATS/intrep0.sats"
-#staload
-"./../SATS/intrep1.sats"
+#staload "./../SATS/intrep0.sats"
+#staload "./../SATS/intrep1.sats"
+#staload "./../SATS/xats2xc.sats"
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -236,6 +235,14 @@ t1imp_fprint(timp, g_print$out<>())
 g_print
 <i1dcl>(idcl) =
 i1dcl_fprint(idcl, g_print$out<>())
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#impltmp
+g_print
+<xcifn>(ifn0) =
+xcifn_fprint(ifn0, g_print$out<>())
 //
 (* ****** ****** *)
 (* ****** ****** *)

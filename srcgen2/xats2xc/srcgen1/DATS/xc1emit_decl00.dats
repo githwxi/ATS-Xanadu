@@ -553,21 +553,6 @@ I1Dimplmnt0
 val ityp = icmp.ityp((*0*))
 //
 fun
-IMPLfunq
-(tknd: token): bool =
-(
-case+ iknd of
-|
-IMPLfun() => true
-|
-_(*non-IMPLfun*) => false)
-where
-{
-val-
-T_IMPLMNT(iknd) = tknd.node()
-}(*where*)//end-of-[IMPLfunq(...)]
-//
-fun
 f1_i1cmpret
 (
 icmp: i1cmp,
@@ -605,10 +590,9 @@ dimpl_tempq(dimp)
 then // template
 (
 nindfpr(filr, nind);
-strnfpr(
-filr, "// I1Dimplmnt0(");
-dimplfpr(
-filr,dimp);strnfpr(filr,"):timp\n"))
+strnfpr(filr, "// I1Dimplmnt0(");
+dimplfpr
+(filr,dimp);strnfpr(filr,"):timp\n"))
 else // nontmplt
 (
 //
@@ -668,6 +652,33 @@ end(*let*)//end-of-[f0_otherwise(dcl0,env0)]
 (* ****** ****** *)
 //
 }(*where*)//end-of-[i1dcl_xc1emit(dcl0,env0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+xcifn_xc1emit
+(ifn0, env0) =
+(
+case+ ifn0 of
+|XCIFNtimp
+(   iins   ) => ()
+|XCIFNfundclst
+(   dcl1   ) =>
+(
+  i1dcl_xc1emit(dcl1, env0))
+|XCIFNimplmnt0
+(   dcl1   ) =>
+(
+  i1dcl_xc1emit(dcl1, env0))
+//
+) where
+{
+//
+val () =
+prerrsln("xcifn_xc1emit: ifn0 = ", ifn0)
+//
+}(*where*)//end-of-[xcifn_xc1emit(ifn0,env0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -1229,6 +1240,10 @@ end//let
 end//let
 (* ****** ****** *)
 ) (*case+*) // end-of-(teqi1exp)
+//
+val ifns =
+(
+  envxcc1_xcifn$pop(env0))
 //
 val (  ) = envxcc1_poplam0(env0)//leave
 //

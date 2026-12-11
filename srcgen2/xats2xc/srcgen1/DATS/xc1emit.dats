@@ -131,14 +131,25 @@ i1parsed_source$get(ipar)
 val parsed =
 i1parsed_parsed$get(ipar)
 //
-val
-env0 = envxcc1_make_out(filr)
-//
 in//let
+//
 (
-  envxcc1_free_nil(env0)) where
-{ val () =
+  envxcc1_free_nil(env0))
+where
+{
+  val ifns =
+  envxcc1_xcifn$pop(env0)
+val (  ) =
+  xcifnlst_xc1emit(ifns, env0) }
+where
+{
+//
+val env0 =
+(
+  envxcc1_make_out(filr))
+val (  ) =
   i1dclistopt_xc1emit(parsed, env0) }
+//
 end(*let*)//end-of-[i1parsed_xc1emit(ipar,filr)]
 //
 (* ****** ****** *)
@@ -188,6 +199,15 @@ i1dclist_xc1emit
   (dcls, env0) =
 (
   list_xc1emit_fnp(dcls, env0, i1dcl_xc1emit))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+xcifnlst_xc1emit
+  (ifns, env0) =
+(
+  list_xc1emit_fnp(ifns, env0, xcifn_xc1emit))
 //
 (* ****** ****** *)
 (* ****** ****** *)

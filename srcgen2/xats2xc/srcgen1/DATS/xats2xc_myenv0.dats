@@ -264,14 +264,15 @@ val res0 = list_vt_reverse0(ifns)
 //
 in//let
 //
-res0 where
+(
+list_vt2t(res0)) where
 {
 val () =
 (
 ifns := list_vt_nil(*0*); $fold(env0))
 }
 //
-end(*let*)//endof(envx2cc_xcifn$add(env0))
+end(*let*)//endof(envx2cc_xcifn$pop(env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -284,7 +285,13 @@ end(*local*)//end-of-[local(envx2cc_vtbx)]
 #implfun
 xcifn_fprint
 (xcfn, out0) =
-(
+let
+//
+#impltmp
+g_print$out
+<(*0*)>((*0*)) = out0
+//
+in//let
 //
 case+ xcfn of
 |XCIFNtimp(iins) =>
@@ -297,7 +304,7 @@ prints("XCIFNfundclst(", idcl, ")"))
 (
 prints("XCIFNimplmnt0(", idcl, ")"))
 //
-)(*case+*)//end-of-[xcifn_fprint(xcfn,out0)]
+end(*let*)//end-of-[xcifn_fprint(xcfn,out0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)
