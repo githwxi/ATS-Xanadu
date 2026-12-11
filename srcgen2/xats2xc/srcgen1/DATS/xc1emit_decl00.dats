@@ -939,14 +939,20 @@ end//let
 (* ****** ****** *)
 ) (*case+*) // end-of-(teqi1exp)
 //
+val ifns =
+(
+  envxcc1_xcifn$pop(env0))
+//
 val (  ) = envxcc1_poplam0(env0)//leave
 //
 (* ****** ****** *)
 //
 val (  ) =
 let
+//
 val filr = env0.filr()
 val nind = env0.nind()
+//
 in//let
 //
 nindstrnfpr

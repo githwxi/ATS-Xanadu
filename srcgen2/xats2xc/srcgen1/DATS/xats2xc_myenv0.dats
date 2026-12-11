@@ -66,7 +66,8 @@ datavwtp
 envx2cc =
 ENVX2CC of
 ( FILR(*output*)
-, sint(*indent*))
+, sint(*indent*)
+, list_vt(xcifn))
 //
 #absimpl envx2cc_vtbx = envx2cc
 //
@@ -80,7 +81,8 @@ envx2cc_filr$get
 let
 val+
 ENVX2CC
-(filr, nind) = env0 in filr end
+(filr
+,nind, ifns) = env0 in filr end
 //
 #implfun
 envx2cc_nind$get
@@ -88,13 +90,16 @@ envx2cc_nind$get
 let
 val+
 ENVX2CC
-(filr, nind) = env0 in nind end
+(filr
+,nind, ifns) = env0 in nind end
 //
 (* ****** ****** *)
 //
 #implfun
 envx2cc_make_out
-  (out: FILR) = ENVX2CC(out, 0)
+  (out: FILR) =
+(
+  ENVX2CC(out, 0, list_vt_nil()))
 //
 (* ****** ****** *)
 //
@@ -104,8 +109,11 @@ envx2cc_free_nil
 (
 case+ env0 of
 | ~
-ENVX2CC(filr, nind) => ((*void*)))
-(*case+*)//end-of-(envx2cc_free_nil(env0))
+ENVX2CC
+(filr
+,nind, ifns) =>
+(case- ifns of ~list_vt_nil() => ())
+)(*case+*)//endof(envx2cc_free_nil(env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -115,28 +123,32 @@ envx2cc_incnind
 (  env0, ninc  ) = let
 //
 val+
-@ENVX2CC(filr, !nind) = env0
+@ENVX2CC
+(filr, !nind, ifns) = env0
 //
 in//let
 //
 (
   nind :=
-  nind + ninc; $fold(env0))
+  (nind + ninc); $fold(env0))
 //
 end(*let*)//end-of-(envx2cc_incnind(env0))
+//
+(* ****** ****** *)
 //
 #implfun
 envx2cc_decnind
 (  env0, ndec  ) = let
 //
 val+
-@ENVX2CC(filr, !nind) = env0
+@ENVX2CC
+(filr, !nind, ifns) = env0
 //
 in//let
 //
 (
   nind :=
-  nind - ndec; $fold(env0))
+  (nind - ndec); $fold(env0))
 //
 end(*let*)//end-of-(envx2cc_decnind(env0))
 //
@@ -148,7 +160,13 @@ envx2cc_pshlam0
 (     env0     ) = let
 //
 val+
-@ENVX2CC(filr, !nind) = env0
+@ENVX2CC
+(filr, !nind, ifns) = env0
+//
+val () =
+(
+case-
+ifns of list_vt_nil() => ())
 //
 in//let
 //
@@ -157,12 +175,20 @@ in//let
 //
 end(*let*)//end-of-(envx2cc_pshlam0(env0))
 //
+(* ****** ****** *)
+//
 #implfun
 envx2cc_poplam0
 (     env0     ) = let
 //
 val+
-@ENVX2CC(filr, !nind) = env0
+@ENVX2CC
+(filr, !nind, ifns) = env0
+//
+val () =
+(
+case-
+ifns of list_vt_nil() => ())
 //
 in//let
 //
@@ -178,7 +204,8 @@ envx2cc_pshlet0
 (     env0     ) = let
 //
 val+
-@ENVX2CC(filr, !nind) = env0
+@ENVX2CC
+(filr, !nind, ifns) = env0
 //
 in//let
 //
@@ -187,12 +214,15 @@ in//let
 //
 end(*let*)//end-of-(envx2cc_pshlet0(env0))
 //
+(* ****** ****** *)
+//
 #implfun
 envx2cc_poplet0
 (     env0     ) = let
 //
 val+
-@ENVX2CC(filr, !nind) = env0
+@ENVX2CC
+(filr, !nind, ifns) = env0
 //
 in//let
 //
@@ -200,6 +230,48 @@ in//let
   nind := nind - 2; $fold(env0))
 //
 end(*let*)//end-of-(envx2cc_poplet0(env0))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+envx2cc_xcifn$add
+(  env0, ifn0  ) = let
+//
+val+
+@ENVX2CC
+(filr, nind, !ifns) = env0
+//
+in//let
+//
+(
+ifns :=
+list_vt_cons(ifn0, ifns); $fold(env0))
+//
+end(*let*)//endof(envx2cc_xcifn$add(env0))
+//
+(* ****** ****** *)
+//
+#implfun
+envx2cc_xcifn$pop
+(     env0     ) = let
+//
+val+
+@ENVX2CC
+(filr, nind, !ifns) = env0
+//
+val res0 = list_vt_reverse0(ifns)
+//
+in//let
+//
+res0 where
+{
+val () =
+(
+ifns := list_vt_nil(*0*); $fold(env0))
+}
+//
+end(*let*)//endof(envx2cc_xcifn$add(env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)

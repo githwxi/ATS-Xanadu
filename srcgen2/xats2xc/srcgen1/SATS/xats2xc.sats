@@ -167,6 +167,11 @@ xcifn =
 |XCIFNfundclst of i1dcl//funs
 |XCIFNimplmnt0 of i1dcl//impl
 //
+#typedef
+xcifnlst = list(xcifn)
+#vwtpdef
+xcifnlst_vt = list_vt(xcifn)
+//
 (* ****** ****** *)
 //
 fun
