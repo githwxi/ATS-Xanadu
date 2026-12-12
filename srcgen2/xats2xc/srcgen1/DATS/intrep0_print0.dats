@@ -1107,7 +1107,7 @@ prints(fias, ";", iexp, ";", i0vs, ")"))
 (tknd
 ,tqas, dics) =>
 (
-prints("D2Cdynconst(");
+prints("I0Ddynconst(");
 prints(tknd, ";", tqas, ";", dics, ")"))
 //
 (* ****** ****** *)

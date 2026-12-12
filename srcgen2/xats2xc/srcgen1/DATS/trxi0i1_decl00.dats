@@ -166,6 +166,12 @@ end//let//end(I0Dd3ecl)
   f0_implmnt0(dcl0, env0))
 //
 (* ****** ****** *)
+//
+|I0Ddynconst _ =>
+(
+i1dcl(dcl0.lctn(), I1Di0dcl(dcl0)))
+//
+(* ****** ****** *)
 (* ****** ****** *)
 //
 |_(* otherwise *) => i1dcl_none1(dcl0)
