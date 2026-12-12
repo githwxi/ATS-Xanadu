@@ -292,11 +292,14 @@ i0exp$typcc0(filr, iexp))
 //
 (* ****** ****** *)
 //
-|I0Eift0 _ => f0_ift0(iexp, env0)
+|I0Elet0 _ => f0_let0(iexp, env0)
 //
 (* ****** ****** *)
 //
-|I0Elet0 _ => f0_let0(iexp, env0)
+|I0Eift0 _ => f0_ift0(iexp, env0)
+(*
+|I0Ecas0 _ => f0_cas0(iexp, env0)
+*)
 //
 (* ****** ****** *)
 //
@@ -477,36 +480,6 @@ end//let//else
 (* ****** ****** *)
 //
 fun
-f0_ift0
-(
-iexp: i0exp,
-env0: !envxcc0): void =
-let
-//
-val () =
-i0exp$typcc0(filr, iexp)
-//
-val-
-I0Eift0
-(i0e1
-,ithn, iels) = iexp.node()
-//
-val () =
-(
-  i0exp_xc0emit(i0e1, env0))
-//
-val () =
-(
-  i0expopt_xc0emit(ithn, env0))
-val () =
-(
-  i0expopt_xc0emit(iels, env0))
-//
-end(*let*)//end-of-[f0_ift0(iexp,env0)]
-//
-(* ****** ****** *)
-//
-fun
 f0_let0
 (
 iexp: i0exp,
@@ -530,6 +503,41 @@ val () =
 }(*where*)//end-of-[val( ... )]
 //
 end(*let*)//end-of-[f0_let0(iexp,env0)]
+//
+(* ****** ****** *)
+//
+fun
+f0_ift0
+(
+iexp: i0exp,
+env0: !envxcc0): void =
+let
+//
+val-
+I0Eift0
+(
+i0e1,
+ithn, iels) = iexp.node()
+//
+val () =
+i0exp_xc0emit(i0e1, env0)
+//
+val () =
+i0expopt_xc0emit(ithn, env0)
+val () =
+i0expopt_xc0emit(iels, env0)
+//
+end where
+{
+//
+(*
+val () =
+(
+prerr("i0exp_xc0emit:");
+prerrsln("f0_ift0: iexp = ", iexp))
+*)
+//
+}(*where*)//end-of-[f0_ift0(iexp,env0)]
 //
 (* ****** ****** *)
 //
