@@ -3342,7 +3342,6 @@ i1bs = trxi0i1_i0patlst(env0, i0ps)} end
 (* ****** ****** *)
 (* ****** ****** *)
 //
-//
 #implfun
 trxi0i1_t0imp
 ( env0, timp ) =

@@ -301,6 +301,11 @@ fun
 i1dcl_xc1emit
 (dcl0: i1dcl, env0: !envxcc1): void
 //
+fun
+i1dcl_timp$xc1emit(
+  idcl: i1dcl
+, iins: i1ins, env0: !envxcc1): void
+//
 (* ****** ****** *)
 (* ****** ****** *)
 //
@@ -333,6 +338,10 @@ i1dclenv_xc1emit(
 fun
 xcifn_xc1emit(
   ifn0: xcifn, env0: !envxcc1): void
+fun
+t1imp_xc1emit(
+  iins: i1ins, env0: !envxcc1): void
+//  
 fun
 xcifnlst_xc1emit(
   ifns: xcifnlst, env0: !envxcc1): void

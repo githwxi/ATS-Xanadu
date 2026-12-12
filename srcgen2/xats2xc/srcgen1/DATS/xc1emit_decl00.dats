@@ -686,7 +686,9 @@ xcifn_xc1emit
 (
 case+ ifn0 of
 |XCIFNtimp
-(   iins   ) => ()
+(   iins   ) =>
+(
+  t1imp_xc1emit(iins, env0))
 |XCIFNfundclst
 (   dcl1   ) =>
 (
@@ -703,6 +705,84 @@ val () =
 prerrsln("xcifn_xc1emit: ifn0 = ", ifn0)
 //
 }(*where*)//end-of-[xcifn_xc1emit(ifn0,env0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+t1imp_xc1emit
+(iins, env0) =
+let
+//
+val-
+I1INStimp
+(i0f0
+,timp, tmps) = iins
+//
+in//let
+//
+case+
+timp.node() of
+|T1IMPall1
+(dcst
+,tjas, dopt) =>
+let
+//
+val loc0 =
+i0exp_lctn$get(i0f0)
+//
+val filr =
+envxcc1_filr$get(env0)
+val nind =
+envxcc1_nind$get(env0)
+#impltmp
+g_print$out<>() = filr
+//
+in//let
+//
+nindfpr(filr, nind);
+prints("// TIMPall1(", loc0, ")\n");
+nindfpr(filr, nind);
+prints("\
+// T1IMPall1(",dcst,"<",tjas,">",")");endlnfpr(filr)
+//
+end(*let*)//end-of-[T1IMPall1(dcst,...)]
+//
+|T1IMPallx
+(dcst
+,tjas, dopt) =>
+let
+//
+(*
+val loc0 =
+i0exp_lctn$get(i0f0)
+val filr =
+envxcc1_filr$get(env0)
+val nind =
+envxcc1_nind$get(env0)
+#impltmp
+g_print$out<>() = filr
+val (  ) =
+(
+nindfpr(filr, nind);
+prints("// TIMPallx(", loc0, ")\n");
+nindfpr(filr, nind);
+prints("\
+// T1IMPallx(",dcst,"<",tjas,">",")");endlnfpr(filr))
+*)
+//
+in//let
+//
+case+ dopt of
+|optn_nil
+( (*void*) ) => ((*void*))
+|optn_cons
+(   dcl1   ) =>
+i1dcl_timp$xc1emit(dcl1, iins, env0)
+//
+end(*let*)//end-of-[T1IMPallx(dcst,...)]
+//
+end(*let*)//end-of-[t1imp_xc1emit(iins,env0)]
 //
 (* ****** ****** *)
 (* ****** ****** *)
