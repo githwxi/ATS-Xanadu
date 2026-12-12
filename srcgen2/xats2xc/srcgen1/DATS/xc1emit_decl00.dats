@@ -1242,6 +1242,103 @@ end(*let*)//end-of-[f0_fundclst(dcl0,i0ws,env0)]
 (* ****** ****** *)
 //
 #implfun
+i1dcl_timp$xc1emit
+(
+dcl0, itmp, env0) =
+let
+//
+(* ****** ****** *)
+//
+fun
+f0_dclenv
+(
+dcl0: i1dcl,
+env0: !envxcc0): void =
+let
+//
+val-
+I1Ddclenv
+(dcl1, i0ws) = dcl0.node()
+//
+in//let
+//
+(
+case+ i0ws of
+|list_nil() =>
+i1dcl_timp$xc1emit
+(
+dcl1, itmp(*I1INStimp*), env0)
+|list_cons _ =>
+i1dclenv_timp$xc1emit
+(
+dcl1, itmp(*I1INStimp*), i0ws, env0))
+//
+end(*let*)//end-of-[f0_dclenv(dcl0,env0)]
+//
+(* ****** ****** *)
+//
+fun
+f0_tmpsub
+(
+dcl0: i1dcl,
+env0: !envxcc0): void =
+let
+//
+val-
+I1Dtmpsub
+(svts, dcl1) = dcl0.node()
+//
+in//let
+//
+(
+i1dcl_timp$xc1emit(dcl1, itmp, env0))
+//
+end(*let*)//end-of-[f0_tmpsub(dcl0,env0)]
+//
+in//let
+//
+case+
+dcl0.node() of
+//
+(* ****** ****** *)
+//
+|I1Ddclenv _ => f0_dclenv(dcl0, env0)
+//
+|I1Dtmpsub _ => f0_tmpsub(dcl0, env0)
+//
+(* ****** ****** *)
+//
+(*
+|I1Dimplmnt0 _ => f0_implmnt0(dcl0, env0)
+*)
+//
+(* ****** ****** *)
+//
+|
+_(*otherwise*) => i1dcl_xc1emit(dcl0, env0)
+//
+end where
+{
+//
+(* ****** ****** *)
+//
+val-
+I1INStimp
+(i0f0, timp, tmps) = itmp
+//
+(* ****** ****** *)
+//
+val () =
+prerrsln("i1dcl_timp$xc1emit: dcl0 = ", dcl0)
+//
+(* ****** ****** *)
+//
+}(*where*)//end(i1dcl_timp$xc1emit(dcl0,timp,env0))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
 i1fundcl_i0ws$xc1emit
 ( ifun
 , i0ws, env0) = let

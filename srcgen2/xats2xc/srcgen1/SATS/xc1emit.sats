@@ -310,6 +310,20 @@ i1dcl_timp$xc1emit(
 (* ****** ****** *)
 //
 fun
+xcifn_xc1emit(
+  ifn0: xcifn, env0: !envxcc1): void
+fun
+t1imp_xc1emit(
+  iins: i1ins, env0: !envxcc1): void
+//  
+fun
+xcifnlst_xc1emit(
+  ifns: xcifnlst, env0: !envxcc1): void
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
 i1letlst_xc1emit(
   i1vs: i1letlst, env0: !envxcc1): void
 //
@@ -332,19 +346,11 @@ i1dclenv_xc1emit(
   dcl0: i1dcl,
   i0ws: i0varlst, env0: !envxcc1): void
 //
-(* ****** ****** *)
-(* ****** ****** *)
-//
 fun
-xcifn_xc1emit(
-  ifn0: xcifn, env0: !envxcc1): void
-fun
-t1imp_xc1emit(
-  iins: i1ins, env0: !envxcc1): void
-//  
-fun
-xcifnlst_xc1emit(
-  ifns: xcifnlst, env0: !envxcc1): void
+i1dclenv_timp$xc1emit(
+  idcl: i1dcl
+, iins: i1ins
+, i0ws: i0varlst, env0: !envxcc1): void
 //
 (* ****** ****** *)
 (* ****** ****** *)

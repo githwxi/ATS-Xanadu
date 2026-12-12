@@ -947,10 +947,12 @@ f0_tmpsub
 dcl0: i0dcl,
 env0: !envxcc0): void =
 let
+//
 val-
 I0Dtmpsub
 (svts, dcl1) = dcl0.node()
-in
+//
+in//let
 //
 (
 i0dcl_timp$xc0emit(dcl1, itmp, env0))
@@ -1055,7 +1057,8 @@ end where
 //
 val-
 I0Etimp
-(i0f0, timp, tmps) = itmp.node((*0*))
+(i0f0
+,timp, tmps) = itmp.node((*0*))
 //
 (* ****** ****** *)
 //
@@ -1064,7 +1067,7 @@ prerrsln("i0dcl_timp$xc0emit: dcl0 = ", dcl0)
 //
 (* ****** ****** *)
 //
-}(*where*)//end(i0dcl_timp$xc0emit(dcl0,i0ws,env0))
+}(*where*)//end(i0dcl_timp$xc0emit(dcl0,timp,env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
