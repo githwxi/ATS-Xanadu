@@ -1290,6 +1290,20 @@ end//let//end-of-[list_cons(...)]
 *)
 //
 (* ****** ****** *)
+(* ****** ****** *)
+//
+(*
+val loc0 = iexp.lctn((*0*))
+val (  ) =
+(
+  prerrsln("i0exp_trxi0i1: loc0 = ", loc0))
+val (  ) =
+(
+  prerrsln("i0exp_trxi0i1: iexp = ", iexp))
+*)
+//
+(* ****** ****** *)
+(* ****** ****** *)
 //
 }(*where*)//end-of-[i0exp_trxi0i1(iexp,env0)]
 //

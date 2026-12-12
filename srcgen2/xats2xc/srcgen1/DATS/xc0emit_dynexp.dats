@@ -300,6 +300,10 @@ i0exp$typcc0(filr, iexp))
 //
 (* ****** ****** *)
 //
+|I0Eseqn _ => f0_seqn(iexp, env0)
+//
+(* ****** ****** *)
+//
 |I0Ewhere _ => f0_where(iexp, env0)
 //
 (* ****** ****** *)
@@ -526,6 +530,60 @@ val () =
 }(*where*)//end-of-[val( ... )]
 //
 end(*let*)//end-of-[f0_let0(iexp,env0)]
+//
+(* ****** ****** *)
+//
+fun
+f0_seqn
+(
+iexp: i0exp,
+env0: !envxcc0): void =
+let
+//
+val-
+I0Eseqn
+(i0es, i0e1) = iexp.node()
+//
+val () =
+(
+  f1_i0es(i0es, env0))
+where{
+//
+fun
+f1_i0es
+( i0es: i0explst
+, env0: !envxcc0): void =
+(
+case+ i0es of
+|
+list_nil
+( (*void*) ) => ((*0*))
+|
+list_cons
+(i0e1, i0es) =>
+(
+  f1_i0es(i0es, env0))
+where{
+  val _(*i1v1*) =
+  i0exp_xc0emit(i0e1, env0) }
+)
+//
+}(*where*)//end-[val(f1_i0es)]
+//
+in//let
+(
+  i0exp_xc0emit( i0e1, env0 ))
+end where
+{
+//
+(*
+val () =
+(
+prerr("i0exp_xc0emit:");
+prerrsln("f0_seqn: iexp = ", iexp))
+*)
+//
+}(*where*)//end-of-[f0_seqn(iexp,env0)]
 //
 (* ****** ****** *)
 //

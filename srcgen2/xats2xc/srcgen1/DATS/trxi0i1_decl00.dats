@@ -641,9 +641,8 @@ prerrsln("f0_implmnt0(i0i1): dcl0 = ", dcl0)
 (* ****** ****** *)
 (* ****** ****** *)
 //
-val loc0 = dcl0.lctn((*0*))
-//
 // (*
+val loc0 = dcl0.lctn((*0*))
 val (  ) =
 (
   prerrsln("i0dcl_trxi0i1: loc0 = ", loc0))
