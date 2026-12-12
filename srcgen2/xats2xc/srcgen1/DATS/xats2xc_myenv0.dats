@@ -297,6 +297,9 @@ case+ xcfn of
 |XCIFNtimp(iins) =>
 (
 prints("XCIFNtimp(", iins, ")"))
+|XCIFNtimp(idcl) =>
+(
+prints("XCIFNdclenv(", idcl, ")"))
 |XCIFNfundclst(idcl) =>
 (
 prints("XCIFNfundclst(", idcl, ")"))

@@ -164,6 +164,7 @@ envx2cc_poplet0
 datatype
 xcifn =
 |XCIFNtimp of i1ins//timp
+|XCIFNdclenv of i1dcl//f/i
 |XCIFNfundclst of i1dcl//funs
 |XCIFNimplmnt0 of i1dcl//impl
 //

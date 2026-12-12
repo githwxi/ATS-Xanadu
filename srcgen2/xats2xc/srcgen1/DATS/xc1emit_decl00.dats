@@ -129,6 +129,28 @@ dimpl_fprint(dimp,filr))//endfun
 (* ****** ****** *)
 (* ****** ****** *)
 //
+fun
+i0tmpfpr
+(
+filr: FILR,
+i0f0: i0exp): void =
+let
+val loc0 = i0f0.lctn()
+in//let
+fprint_lctn1_as_stamp(filr,loc0)
+end//let
+//
+fun
+t3mpsfpr
+(
+filr: FILR,
+tmps: d3explst): void =
+(
+fprint_t3mps_as_stamp(filr,tmps))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 #implfun
 i1dcl_xc1emit
 (dcl0, env0) =
@@ -160,7 +182,19 @@ dcl0.node() of
 //
 |I1Ddclenv _ =>
 (
+if
+envxcc1_topq(env0)
+then
+(
   f0_dclenv(dcl0, env0))
+else
+let
+val icfn =
+XCIFNfundclst(dcl0)
+in//let
+envxcc1_xcifn$add(env0, icfn)
+end//let//end-of-[else]
+)
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -689,6 +723,10 @@ case+ ifn0 of
 (   iins   ) =>
 (
   t1imp_xc1emit(iins, env0))
+|XCIFNdclenv
+(   dcl1   ) =>
+(
+  i1dcl_xc1emit(dcl1, env0))
 |XCIFNfundclst
 (   dcl1   ) =>
 (
@@ -1130,18 +1168,13 @@ dcl0.node() of
 //
 |I1Dfundclst _ =>
 (
-if // if
-envxcc1_lamq(env0)
-then
-let
-val icfn =
-XCIFNfundclst(dcl0)
-in
-  envxcc1_xcifn$add(env0, icfn)
-end//let//end-of-[then]
-else(
   f0_fundclst(dcl0, i0ws, env0))
-)
+//
+(* ****** ****** *)
+//
+|I1Dimplmnt0 _ =>
+(
+  f0_implmnt0(dcl0, i0ws, env0))
 //
 (* ****** ****** *)
 |
@@ -1224,15 +1257,82 @@ then//then
   i1fundclist_xcaemit(i1fs, env0))
 else//else
 (
-case+ tqas of
-|list_nil() => // HX: functions
-(
 i1fundclist_i0ws$xc1emit(i1fs, i0ws, env0))
-|list_cons _ => // HX: templates
-(
-i1tfndclist_i0ws$xc1emit(i1fs, i0ws, env0)))
 //
 end(*let*)//end-of-[f0_fundclst(dcl0,i0ws,env0)]
+//
+(* ****** ****** *)
+//
+fun
+f0_implmnt0
+(
+dcl0: i1dcl,
+i0ws: i0varlst,
+env0: !envxcc0): void =
+let
+//
+val filr =
+envxcc1_filr$get(env0)
+val nind =
+envxcc1_nind$get(env0)
+//
+val-
+I1Dimplmnt0
+(lvl0
+,tknd, stmp
+,dimp, fjas
+,icmp, i0vs) = dcl0.node()
+//
+val ityp = icmp.ityp((*0*))
+//
+fun
+f1_i1cmpret
+(
+icmp: i1cmp,
+env0: !envxcc1): void =
+let
+//
+val filr =
+envxcc1_filr$get(env0)
+val nind =
+envxcc1_nind$get(env0)
+//
+val ival = icmp.ival()
+val (  ) =
+i1cmp_xc1emit(icmp, env0)
+//
+in//let
+//
+nindstrnfpr
+(filr, nind, "// return ");
+i1valcc1(filr, ival);endlnfpr(filr)
+//
+end(*let*)//end-of-[f1_i1cmpret(...)]
+//
+in//let
+//
+(
+nindfpr(filr, nind);
+strnfpr(filr, "// implement\n");
+nindfpr(filr, nind);
+i0typcc0(filr, ityp);endlnfpr(filr));
+//
+(
+nindfpr(filr, nind);
+dicstcc1(filr, dimp);endlnfpr(filr);
+fjas2cc1(filr, nind, fjas, i0ws);endlnfpr(filr));
+//
+(
+nindfpr(filr, nind);
+strnfpr(filr, "{ // impl\n");
+(
+envxcc1_incnind(env0,2(*++*))
+;fjarglst_xc1emit(fjas, env0);f1_i1cmpret(icmp, env0)
+;envxcc1_decnind(env0,2(*--*)));
+//
+nindstrnfpr(filr, nind, "} // endfun(impl)");endlnfpr(filr))
+//
+end(*let*)//end-of-[f0_implmnt0(dcl0,env0)]
 //
 (* ****** ****** *)
 //
@@ -1352,7 +1452,9 @@ i0typcc0(filr, ityp);endlnfpr(filr));
 //
 (
 nindfpr(filr, nind);
-dicstcc1(filr, dimp);endlnfpr(filr);
+dicstcc1(filr, dimp);strnfpr(filr, "_");
+i0tmpfpr(filr, i0f0);
+t3mpsfpr(filr, tmps);strnfpr(filr, "\n");
 fjas1cc1(filr, nind, fjas);endlnfpr(filr));
 //
 (
