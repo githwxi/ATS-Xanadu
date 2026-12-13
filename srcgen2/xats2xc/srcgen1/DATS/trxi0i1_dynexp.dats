@@ -1189,7 +1189,8 @@ i0exp_trxi0i1(i0e1, env0)
 ) where
 {
 val-
-I0Eannot(i0e1, _, _) = iexp.node()
+I0Eannot
+(i0e1, _, _) = iexp.node()
 }(*where*)//end-of-[f0_annot(iexp,env0)]
 //
 fun
@@ -1202,7 +1203,8 @@ i0exp_trxi0i1(i0e1, env0)
 ) where
 {
 val-
-I0Et2ped(i0e1, t2p2) = iexp.node()
+I0Et2ped
+(i0e1, t2p2) = iexp.node()
 }(*where*)//end-of-[f0_t2ped(iexp,env0)]
 //
 (* ****** ****** *)
