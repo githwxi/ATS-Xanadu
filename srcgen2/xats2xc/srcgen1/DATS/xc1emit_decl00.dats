@@ -189,8 +189,8 @@ then
   f0_dclenv(dcl0, env0))
 else
 let
-val icfn =
-XCIFNfundclst(dcl0)
+val
+icfn = XCIFNdclenv(dcl0)
 in//let
 envxcc1_xcifn$add(env0, icfn)
 end//let//end-of-[else]
@@ -233,7 +233,8 @@ then
 else
 let
 val icfn =
-XCIFNfundclst(dcl0)
+(
+  XCIFNfundclst(dcl0))
 in//let
 envxcc1_xcifn$add(env0, icfn)
 end//let//end-of-[else]
@@ -252,7 +253,8 @@ then
 else
 let
 val icfn =
-XCIFNimplmnt0(dcl0)
+(
+  XCIFNimplmnt0(dcl0))
 in//let
 envxcc1_xcifn$add(env0, icfn)
 end//let//end-of-[else]
@@ -1119,7 +1121,17 @@ end//let
 (* ****** ****** *)
 //
 val (  ) =
+let
+val (  ) =
+xcifnlst_beg$xc1emit(env0)
+in//let
+(
+xcifnlst_end$xc1emit(env0))
+end where
+{
+val (  ) =
 xcifnlst_xc1emit(ifns, env0)//HX:innerfuns
+}(*where*)//end(xcifnlst_xc1emit(ifns, env0))
 //
 (* ****** ****** *)
 (* ****** ****** *)
@@ -1660,7 +1672,17 @@ end//let
 (* ****** ****** *)
 //
 val (  ) =
+let
+val (  ) =
+xcifnlst_beg$xc1emit(env0)
+in//let
+(
+xcifnlst_end$xc1emit(env0))
+end where
+{
+val (  ) =
 xcifnlst_xc1emit(ifns, env0)//HX:innerfuns
+}(*where*)//end(xcifnlst_xc1emit(ifns, env0))
 //
 (* ****** ****** *)
 //

@@ -721,6 +721,45 @@ end(*let*)//end-of-[fjas2cc1(filr,nind,fjas,i0ws)]
 (* ****** ****** *)
 (* ****** ****** *)
 //
+#implfun
+xcifnlst_beg$xc1emit
+  (   env0   ) =
+let
+val filr =
+(
+  envxcc1_filr$get(env0))
+val nind =
+(
+  envxcc1_nind$get(env0))
+in//let
+//  
+nindfpr(filr, nind);
+strnfpr(filr, "\
+////////////////////////////////////////////////////////////////////////\n")
+//
+end(*let*)//end-of-[xcifnlst_beg$xc1emit(env0)]
+//
+#implfun
+xcifnlst_end$xc1emit
+  (   env0   ) =
+let
+val filr =
+(
+  envxcc1_filr$get(env0))
+val nind =
+(
+  envxcc1_nind$get(env0))
+in//let
+//  
+nindfpr(filr, nind);
+strnfpr(filr, "\
+////////////////////////////////////////////////////////////////////////\n")
+//
+end(*let*)//end-of-[xcifnlst_end$xc1emit(env0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 (***********************************************************************)
 (***********************************************************************)
 (* end of [ATS3-XANADU/srcgen2/xats2xc/srcgen1/DATS/xc1emit_utils0.dats] *)

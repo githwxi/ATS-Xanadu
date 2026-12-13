@@ -157,14 +157,23 @@ in//let
 //
 (
   envxcc1_free_nil(env0))
-where
-{
-  val ifns =
-  envxcc1_xcifn$pop(env0)
+where {
+//
+val ifns =
+(
+  envxcc1_xcifn$pop(env0))
+//
 val (  ) =
-  xcifnlst_xc1emit(ifns, env0) }
-where
+xcifnlst_beg$xc1emit(env0)
+val (  ) =
+(
+xcifnlst_end$xc1emit(env0)
+) where
 {
+val (  ) =
+xcifnlst_xc1emit(ifns, env0) }
+//
+} where {
 //
 val env0 =
 (

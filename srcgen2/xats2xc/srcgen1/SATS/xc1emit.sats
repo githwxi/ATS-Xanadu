@@ -317,6 +317,10 @@ t1imp_xc1emit(
   iins: i1ins, env0: !envxcc1): void
 //  
 fun
+xcifnlst_beg$xc1emit(!envxcc1): void
+fun
+xcifnlst_end$xc1emit(!envxcc1): void
+fun
 xcifnlst_xc1emit(
   ifns: xcifnlst, env0: !envxcc1): void
 //
