@@ -214,6 +214,11 @@ and i1ins =
 //
 (* ****** ****** *)
 //
+|I1INSassgn of
+(i1val(*l-val*), i1val(*r-val*))
+//
+(* ****** ****** *)
+//
 |I1INSrturn of
 (i0cal(*icalknd*), i1cmp(*rtnv*))
 //

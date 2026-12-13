@@ -312,8 +312,9 @@ i0exp$typcc0(filr, iexp))
 (* ****** ****** *)
 //
 |I0Elabck _ => f0_labck(iexp, env0)
-//
 |I0Et2pck _ => f0_t2pck(iexp, env0)
+//
+|I0Eannot _ => f0_annot(iexp, env0)
 |I0Et2ped _ => f0_t2ped(iexp, env0)
 //
 (* ****** ****** *)
@@ -623,6 +624,30 @@ end(*let*)//end-of-[f0_where(iexp,env0)]
 (* ****** ****** *)
 //
 fun
+f0_annot
+(
+iexp: i0exp,
+env0: !envxcc0): void =
+let
+//
+(*
+val () =
+i0exp$typcc0(filr, iexp)
+*)
+//
+val-
+I0Eannot
+(i0e1
+,s1e2, s2e2) = iexp.node()
+//
+val () = i0exp_xc0emit(i0e1, env0)
+//
+end(*let*)//end-of-[f0_annot(iexp,env0)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+fun
 f0_labck
 (
 iexp: i0exp,
@@ -664,6 +689,8 @@ val () = i0exp_xc0emit(i0e1, env0)
 //
 end(*let*)//end-of-[f0_t2pck(iexp,env0)]
 //
+(* ****** ****** *)
+//
 fun
 f0_t2ped
 (
@@ -684,6 +711,7 @@ val () = i0exp_xc0emit(i0e1, env0)
 //
 end(*let*)//end-of-[f0_t2ped(iexp,env0)]
 //
+(* ****** ****** *)
 (* ****** ****** *)
 //
 fun

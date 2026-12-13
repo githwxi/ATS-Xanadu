@@ -352,6 +352,13 @@ prints
 //
 (* ****** ****** *)
 //
+|I1INSassgn
+(i1vl, i1vr) =>
+( print("I1INSassgn(")
+; prints(i1vl, ";", i1vr, ")"))
+//
+(* ****** ****** *)
+//
 |I1INSrturn
 (ical, icmp) =>
 ( print("I1INSrturn(")

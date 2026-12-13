@@ -345,6 +345,28 @@ val (  ) =
 (* ****** ****** *)
 //
 fun
+i1val_assgn
+( env0:
+! envi0i1
+, loc0: loc_t
+, i1vl: (i1val)
+, i1vr: (i1val)): i1val =
+(
+i1val_nil(loc0)) where
+{
+val (  ) =
+let
+//
+val ilet =
+I1LETnew0(
+  I1INSassgn(i1vl, i1vr)) in
+//
+envi0i1_ilet$insert(env0, ilet) end
+}(*where*)//end-of-[i1val_assgn(env0,...)]
+//
+(* ****** ****** *)
+//
+fun
 i1val_rturn
 ( env0:
 ! envi0i1
@@ -374,11 +396,13 @@ i0pat_trxi0i1
 case+
 ipat.node() of
 //
+(* ****** ****** *)
 |I0Pint _ => f0_nil(ipat)
 |I0Pbtf _ => f0_nil(ipat)
 |I0Pchr _ => f0_nil(ipat)
 |I0Pflt _ => f0_nil(ipat)
 |I0Pstr _ => f0_nil(ipat)
+(* ****** ****** *)
 //
 |_(*else*) => f0_main(ipat, env0)
 //
@@ -565,6 +589,10 @@ iexp.node() of
 (* ****** ****** *)
 //
 |I0Ewhere _ => f0_where(iexp, env0)
+//
+(* ****** ****** *)
+//
+|I0Eassgn _ => f0_assgn(iexp, env0)
 //
 (* ****** ****** *)
 //
@@ -1151,6 +1179,36 @@ i1val_let0(
 end(*let*)//end-of-[f0_where(iexp,env0)]
 //
 (* ****** ****** *)
+//
+fun
+f0_assgn
+(
+iexp: i0exp,
+env0: !envi0i1): i1val =
+let
+//
+val loc0 =
+i0exp_lctn$get(iexp)
+val ityp =
+i0exp_ityp$get(iexp)
+//
+val-
+I0Eassgn
+(
+i0el, i0er) = iexp.node()
+//
+val
+i1vl =
+i0exp_trxi0i1(i0el, env0)
+val
+i1vr =
+i0exp_trxi0i1(i0er, env0)
+//
+in//let
+(
+i1val_assgn(env0,loc0,i1vl,i1vr))
+end(*let*)//end-of-[f0_assgn(iexp,env0)]
+//
 (* ****** ****** *)
 //
 fun
@@ -1192,6 +1250,8 @@ val-
 I0Eannot
 (i0e1, _, _) = iexp.node()
 }(*where*)//end-of-[f0_annot(iexp,env0)]
+//
+(* ****** ****** *)
 //
 fun
 f0_t2ped
