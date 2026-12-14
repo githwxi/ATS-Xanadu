@@ -406,6 +406,9 @@ i1tfndclist_xc1emit(
 fun
 i1dclistopt_xc1emit(
   dopt: i1dclistopt, env0: !envxcc1): void
+fun
+i1dclistopt_init$xc1emit(
+  dopt: i1dclistopt, env0: !envxcc1): void
 //
 (* ****** ****** *)
 (* ****** ****** *)

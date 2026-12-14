@@ -140,6 +140,15 @@ envx2cc_xcifn$pop(*env0*)
 (* ****** ****** *)
 (* ****** ****** *)
 //
+fun
+endlnfpr
+(filr: FILR): void =
+(
+strn_fprint("\n", filr))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
 #implfun
 i1parsed_xc1emit
   (ipar, filr) = let
@@ -153,16 +162,16 @@ i1parsed_source$get(ipar)
 val parsed =
 i1parsed_parsed$get(ipar)
 //
-in//let
-//
+val env0 =
 (
-  envxcc1_free_nil(env0))
-where {
+  envxcc1_make_out(filr))
 //
+val (  ) =
+i1dclistopt_xc1emit
+(parsed(*dclsopt*), env0)
 val ifns =
 (
   envxcc1_xcifn$pop(env0))
-//
 val (  ) =
 xcifnlst_beg$xc1emit(env0)
 val (  ) =
@@ -173,13 +182,25 @@ xcifnlst_end$xc1emit(env0)
 val (  ) =
 xcifnlst_xc1emit(ifns, env0) }
 //
-} where {
-//
-val env0 =
-(
-  envxcc1_make_out(filr))
 val (  ) =
-  i1dclistopt_xc1emit(parsed, env0) }
+i1dclistopt_init$xc1emit
+(parsed(*dclsopt*), env0)
+val ifns =
+(
+  envxcc1_xcifn$pop(env0))
+val (  ) =
+xcifnlst_beg$xc1emit(env0)
+val (  ) =
+(
+xcifnlst_end$xc1emit(env0)
+) where
+{
+val (  ) =
+xcifnlst_xc1emit(ifns, env0) }
+//
+(* ****** ****** *)
+val (  ) = envxcc1_free_nil(env0)
+(* ****** ****** *)
 //
 end(*let*)//end-of-[i1parsed_xc1emit(ipar,filr)]
 //
@@ -314,6 +335,95 @@ foritm$e1nv$work
 (
   i1tfndcl_i0ws$xc1emit(ifun, i0ws, env0))//impltmp
 }(*where*)//end-of-[i1tfndclist_i0ws$xc1emit(i1fs,...)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+i1dclistopt_init$xc1emit
+  (dopt, env0) =
+(
+case+ dopt of
+|
+optn_nil
+( (*void*) ) => ()
+|
+optn_cons
+(   dcls   ) =>
+let
+//
+val nind =
+envxcc1_nind$get(env0)
+val filr =
+envxcc1_filr$get(env0)
+//
+val (  ) =
+(
+nindfpr(filr, nind);
+strnfpr(filr, "void\n");
+nindfpr(filr, nind);
+strnfpr(filr, "dynload()\n");
+nindfpr(filr, nind);
+strnfpr(filr, "{ // init\n"))
+val (  ) = f0_i1dclist(dcls, env0)
+val (  ) =
+(
+nindfpr(filr, nind);strnfpr
+(filr, "} // endof(dynload)");endlnfpr(filr))
+//
+end(*let*)//end-of-[optn_cons(dcls)]
+//
+) where
+{
+//
+(* ****** ****** *)
+//
+fun
+f0_i1dcl
+(
+dcl0: i1dcl,
+env0: !envxcc1): void =
+(
+case+
+dcl0.node() of
+//
+|I1Dvaldclst
+(lvl0
+,tknd, i1vs) =>
+(
+  i1valdclist_xc1emit(i1vs, env0))
+|I1Dvardclst
+(lvl0
+,tknd, i1vs) =>
+(
+  i1vardclist_xc1emit(i1vs, env0))
+//
+|_(*otherwise*) => (     (*void*)     )
+//
+)(*case+*)//end-of-[f0_i1dcl(dcls,env0)]
+//
+and
+f0_i1dclist
+(
+dcls: i1dclist,
+env0: !envxcc1): void =
+(
+case+ dcls of
+|list_nil
+( (*void*) ) => ()
+|list_cons
+(dcl1, dcls) =>
+(
+f0_i1dclist(dcls, env0))
+where
+{
+  val () = f0_i1dcl(dcl1, env0) }
+//
+)(*case+*)//end-of-[f0_i1dclist(dcls,env0)]
+//
+(* ****** ****** *)
+//
+}(*where*)//end-of-[i1parsed_init$xc1emit(ipar,filr)]
 //
 (* ****** ****** *)
 (* ****** ****** *)

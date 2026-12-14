@@ -719,6 +719,9 @@ end(*let*)//end-of-[f0_otherwise(dcl0,env0)]
 #implfun
 xcifn_xc1emit
 (ifn0, env0) =
+let
+//
+val (  ) =
 (
 case+ ifn0 of
 |XCIFNtimp
@@ -736,9 +739,12 @@ case+ ifn0 of
 |XCIFNimplmnt0
 (   dcl1   ) =>
 (
-  i1dcl_xc1emit(dcl1, env0))
+  i1dcl_xc1emit(dcl1, env0)))//case+
 //
-) where
+val ifns = envxcc1_xcifn$pop(env0)
+val (  ) = xcifnlst_xc1emit(ifns, env0)
+//
+end where
 {
 //
 val () =

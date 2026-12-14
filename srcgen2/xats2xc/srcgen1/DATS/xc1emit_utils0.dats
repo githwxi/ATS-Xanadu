@@ -287,6 +287,111 @@ else print("XATSBOOL(false)")
 (* ****** ****** *)
 //
 #implfun
+i0strcc1
+(filr, tstr) =
+let
+//
+#impltmp
+g_print$out
+<(*nil*)>((*void*)) = filr
+//
+in//let
+//
+case-
+tstr.node() of
+//
+|T_STRN1_clsd
+( rep1,len2 ) =>
+( print("XATSSTRN(\"");
+  f0_strn(rep1, len2-1); print("\")"))
+|T_STRN2_ncls
+( rep1,len2 ) =>
+( print("XATSSTRN(\"");
+  f0_strn(rep1, len2-0); print("\")"))
+//
+end where
+{
+//
+fun
+f0_strn
+( rep1: strn
+, len2: sint): void =
+let
+//
+val n0 = len2
+(*
+val n0 =
+strn_length(rep1)
+*)
+//
+fnx
+loop1
+(i0: nint): void =
+if
+(i0 >= n0)
+then ((*0*)) else
+let
+//
+  val c0 = rep1[i0]
+//
+in//let
+//
+if // if1
+(c0 = '\\')
+then//then1
+(
+loop2(i0+1)
+) else//if1
+(
+if // if2
+(c0 = '\n')
+then//then2
+(
+strn_fprint
+("\\n\\\n", filr); loop1(i0+1)
+) else//if2
+(
+char_fprint(c0, filr); loop1(i0+1)))
+end//let//end-of-[loop1(i0)]
+//
+and
+loop2
+(i1: nint): void =
+if // if
+(i1 >= n0)
+then//then
+(
+char_fprint
+('\0', filr)) else
+let
+  val c1 = rep1[i1]
+in (*let*)
+if // if
+(c1 = '\n')
+then//then
+(
+  loop1(i1+1)) else
+(
+char_fprint
+('\\', filr);char_fprint(c1, filr);loop1(i1+1))
+end//let//end-of-[loop2(i1)]
+//
+in//let
+//
+let
+(*
+HX: skip the first char
+*)
+val i0 = 1 in loop1(i0) end//let
+//
+end(*let*)//end-of-(f0_strn(rep))
+//
+}(* where *)//end-of-[i0strcc1(filr,tstr)]
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
 i1valcc1
 (filr, ival) =
 let
