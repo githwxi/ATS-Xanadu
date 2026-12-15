@@ -152,6 +152,110 @@ fprint_t3mps_as_stamp(filr,tmps))
 (* ****** ****** *)
 //
 #implfun
+i1dcl_xc1e0mt
+(dcl0, env0) =
+let
+// (*
+//
+val () =
+prerrsln
+("i1dcl_xc1e0mt: dcl0 = ", dcl0)
+//
+// *)
+in//let
+//
+case+
+dcl0.node() of
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+|I1Dvaldclst
+( lvl0
+, tknd, i1vs) =>
+(
+i1valdclist_xc1e0mt(i1vs, env0))
+//
+|I1Dvardclst
+( lvl0
+, tknd, i1vs) =>
+(
+i1vardclist_xc1e0mt(i1vs, env0))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+|
+_(*otherwise*) => f0_otherwise(dcl0, env0)
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+end where
+{
+//
+fun
+f0_otherwise
+( dcl0: i1dcl
+, env0: !envxcc1): void = (  (*skipped*)  )
+//
+}(*where*)//end-of-[i1dcl_xc1e0mt(dcl0,env0)]
+//
+(* ****** ****** *)
+//
+#implfun
+i1dcl_xc1e1mt
+(dcl0, env0) =
+let
+// (*
+//
+val () =
+prerrsln
+("i1dcl_xc1e1mt: dcl0 = ", dcl0)
+//
+// *)
+in//let
+//
+case+
+dcl0.node() of
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+|I1Dvaldclst
+( lvl0
+, tknd, i1vs) =>
+(
+i1valdclist_xc1e1mt(i1vs, env0))
+//
+|I1Dvardclst
+( lvl0
+, tknd, i1vs) =>
+(
+i1vardclist_xc1e1mt(i1vs, env0))
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+|
+_(*otherwise*) => f0_otherwise(dcl0, env0)
+//
+(* ****** ****** *)
+(* ****** ****** *)
+//
+end where
+{
+//
+fun
+f0_otherwise
+( dcl0: i1dcl
+, env0: !envxcc1): void = (  (*skipped*)  )
+//
+}(*where*)//end-of-[i1dcl_xc1e1mt(dcl0,env0)]
+//
+(* ****** ****** *)
+//
+#implfun
 i1dcl_xc1emit
 (dcl0, env0) =
 let
@@ -210,15 +314,21 @@ end//let//end-of-[else]
 ( lvl0
 , tknd, i1vs) =>
 (
-if lvl0 >= 1 then
-  f0_valdclst(dcl0, env0))
+if // if
+(lvl0 >= 1)
+then(
+f0_valdclst(dcl0, env0))
+)
 (*
 |I1Dvardclst
 ( lvl0
 , tknd, i1vs) =>
 (
-if lvl0 >= 1 then
-  f0_vardclst(dcl0, env0))
+if // if
+(lvl0 >= 1)
+then(
+f0_vardclst(dcl0, env0))
+)
 *)
 //
 (* ****** ****** *)
@@ -831,6 +941,176 @@ end(*let*)//end-of-[T1IMPallx(dcst,...)]
 end(*let*)//end-of-[t1imp_xc1emit(iins,env0)]
 //
 (* ****** ****** *)
+(* ****** ****** *)
+//
+#implfun
+i1valdcl_xc1e0mt
+  (idcl, env0) = let
+//
+(* ****** ****** *)
+//
+val dpat =
+(
+i1valdcl_dpat$get(idcl))
+val tdxp =
+(
+i1valdcl_tdxp$get(idcl))
+//
+(* ****** ****** *)
+//
+val ipat =
+(
+case+ dpat of
+|I1BNDcons(_,ipat,_) => ipat)
+val itnm =
+(
+case+ dpat of
+|I1BNDcons(itnm,_,_) => itnm)
+//
+(* ****** ****** *)
+//
+val ityp = i1tnm_ityp$get(itnm)
+//
+(* ****** ****** *)
+//
+val filr = envxcc1_filr$get(env0)
+val nind = envxcc1_nind$get(env0)
+//
+(* ****** ****** *)
+//
+in//let
+//
+(
+nindfpr(filr, nind);
+i0typcc0(filr, ityp);endlnfpr(filr);
+nindfpr(filr, nind);
+i1tnmcc1(filr, itnm);smclnfpr(filr))
+//
+end(*let*)//end-of-[i1valdcl_xc1e0mt(dcl0,env0)]
+//
+(* ****** ****** *)
+//
+#implfun
+i1valdcl_xc1e1mt
+  (idcl, env0) = let
+//
+(* ****** ****** *)
+//
+val dpat =
+i1valdcl_dpat$get(idcl)
+val tdxp =
+i1valdcl_tdxp$get(idcl)
+//
+(* ****** ****** *)
+//
+val ipat =
+(
+case+ dpat of
+|I1BNDcons(_,ipat,_) => ipat)
+val itnm =
+(
+case+ dpat of
+|I1BNDcons(itnm,_,_) => itnm)
+//
+(* ****** ****** *)
+//
+val (  ) =
+(
+case+ tdxp of
+//
+|
+TEQI1CMPnone
+( (*void*) ) => ( (*void*) )
+|
+TEQI1CMPsome
+(teq1, icmp) =>
+let
+//
+val ityp =
+i1tnm_ityp$get(itnm)
+val ival =
+i1cmp_ival$get(icmp)
+//
+val filr =
+(
+  envxcc1_filr$get(env0))
+val nind =
+(
+  envxcc1_nind$get(env0))
+//
+val (  ) =
+(
+  f0_i1tnmcmp(itnm, icmp, env0))
+//
+(*
+val (  ) =
+(
+nindstrnfpr
+(filr
+,nind, "XATS000_patck(");
+i0pckcc1(filr, ival, ipat);
+strnfpr(filr, ")");endlnfpr(filr))
+*)
+//
+endlet(*TEQI1CMPsome*))(*case+(tdxp)*)
+//
+(* ****** ****** *)
+//
+end where//end-of-(i1valdcl_xc1e1mt(...)]
+{
+//
+(* ****** ****** *)
+//
+val (  ) =
+let
+val filr =
+(
+  envxcc1_filr$get(env0))
+val nind =
+(
+  envxcc1_nind$get(env0))
+in//let
+(
+  nindstrnfpr(filr, nind, "// I1VALDCL\n"))
+end//let//end-of-[val()]
+//
+fun
+f0_i1tnmcmp
+(
+itnm: i1tnm,
+icmp: i1cmp,
+env0: !envxcc1): void =
+let
+//
+val filr =
+envxcc1_filr$get(env0)
+val nind =
+envxcc1_nind$get(env0)
+//
+val
+ival =
+(
+  i1cmp_ival$get(icmp))
+val
+ilts =
+(
+  i1cmp_ilts$get(icmp))
+//
+val () =
+i1letlst_xc1emit(ilts, env0)
+//
+val () =
+let
+nindfpr(filr, nind);i1tnmcc1(filr, itnm);
+strnfpr(filr, " = ");i1valcc1(filr, ival);smclnfpr(filr)
+end//let
+//
+end//let//end-of-[f0_i1tnmcmp(...)]
+//
+(* ****** ****** *)
+//
+}(*where*)//end-of-[i1valdcl_xc1e1mt(dcl0,env0)]
+//
 (* ****** ****** *)
 //
 #implfun

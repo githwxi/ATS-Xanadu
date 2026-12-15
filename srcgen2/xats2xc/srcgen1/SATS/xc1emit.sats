@@ -298,6 +298,13 @@ i1cmp_xc1emit
 (* ****** ****** *)
 //
 fun
+i1dcl_xc1e0mt
+(dcl0: i1dcl, env0: !envxcc1): void
+fun
+i1dcl_xc1e1mt
+(dcl0: i1dcl, env0: !envxcc1): void
+//
+fun
 i1dcl_xc1emit
 (dcl0: i1dcl, env0: !envxcc1): void
 //
@@ -360,6 +367,13 @@ i1dclenv_timp$xc1emit(
 (* ****** ****** *)
 //
 fun
+i1dclist_xc1e0mt(
+  dcls: i1dclist, env0: !envxcc1): void
+fun
+i1dclist_xc1e1mt(
+  dcls: i1dclist, env0: !envxcc1): void
+//
+fun
 i1dclist_xc1emit(
   dcls: i1dclist, env0: !envxcc1): void
 //
@@ -367,8 +381,23 @@ i1dclist_xc1emit(
 (* ****** ****** *)
 //
 fun
+i1valdcl_xc1e0mt(
+  ival: i1valdcl, env0: !envxcc1): void
+fun
+i1valdcl_xc1e1mt(
+  ival: i1valdcl, env0: !envxcc1): void
+fun
 i1valdcl_xc1emit(
   ival: i1valdcl, env0: !envxcc1): void
+//
+(* ****** ****** *)
+//
+fun
+i1vardcl_xc1e0mt(
+  ivar: i1vardcl, env0: !envxcc1): void
+fun
+i1vardcl_xc1e1mt(
+  ivar: i1vardcl, env0: !envxcc1): void
 fun
 i1vardcl_xc1emit(
   ivar: i1vardcl, env0: !envxcc1): void
@@ -386,8 +415,21 @@ i1tfndcl_xc1emit(
 (* ****** ****** *)
 //
 fun
+i1valdclist_xc1e0mt(
+  i1vs: i1valdclist, env0: !envxcc1): void
+fun
+i1valdclist_xc1e1mt(
+  i1vs: i1valdclist, env0: !envxcc1): void
+fun
 i1valdclist_xc1emit(
   i1vs: i1valdclist, env0: !envxcc1): void
+//
+fun
+i1vardclist_xc1e0mt(
+  i1vs: i1vardclist, env0: !envxcc1): void
+fun
+i1vardclist_xc1e1mt(
+  i1vs: i1vardclist, env0: !envxcc1): void
 fun
 i1vardclist_xc1emit(
   i1vs: i1vardclist, env0: !envxcc1): void
@@ -403,11 +445,15 @@ i1tfndclist_xc1emit(
 //
 (* ****** ****** *)
 (* ****** ****** *)
+//
 fun
-i1dclistopt_xc1emit(
+i1dclistopt_xc1e0mt(
   dopt: i1dclistopt, env0: !envxcc1): void
 fun
-i1dclistopt_init$xc1emit(
+i1dclistopt_xc1e1mt(
+  dopt: i1dclistopt, env0: !envxcc1): void
+fun
+i1dclistopt_xc1emit(
   dopt: i1dclistopt, env0: !envxcc1): void
 //
 (* ****** ****** *)

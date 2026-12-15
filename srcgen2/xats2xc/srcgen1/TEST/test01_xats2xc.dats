@@ -65,7 +65,7 @@ factloop
 factloop(n, r) =
 if//if
 (n > 0) then factloop(n-1, n*r) else r
-//
+////
 val () =
 prints("\
 factloop(10, 1) = ", factloop(10, 1), "\n")
