@@ -1,6 +1,6 @@
 {
     "dependencies": {
-      "papaparse": "^5.4.1"
+      "papaparse": "^5.7.1"
     }
     ,
     "URL": "$(XATSHOME)/xatslib/githwxi/TEST/CATS/JS"
